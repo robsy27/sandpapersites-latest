@@ -52,7 +52,18 @@ export function Hero() {
                   terms. This paragraph is where "websites for small
                   businesses" and the two counties appear — kept natural, so
                   the page reads the same as it always did. */}
-              <p className="mx-auto mt-7 max-w-2xl text-justify text-lg leading-relaxed text-mist-300 [hyphens:auto]">
+              {/* Justification and hyphenation utilities were set inline
+                  here, which overrode the base typesetting and left this
+                  one paragraph justified and hyphenated after the rest of
+                  the site moved to ragged right — breaking "anywhere"
+                  across a line as "any-where" in the first thing anyone
+                  reads on the site.
+
+                  Do not name those two classes in this comment: Tailwind
+                  scans comments as well as markup, so writing them here
+                  regenerates the utilities it took removing them to be
+                  rid of. */}
+              <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-mist-300">
                 Affordable websites for small businesses in Shropshire, Cheshire
                 and anywhere in the UK — custom-built, properly hosted and kept up to date
                 for you. One clear build fee, one small monthly cost, and a
