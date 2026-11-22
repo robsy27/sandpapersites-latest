@@ -58,3 +58,7 @@ next-env.d.ts
 
 # source footage — large originals, not served
 /*.mov
+
+# raw photography and footage straight off the phone. Large, and carries GPS
+# in its metadata, so it must never be committed. See docs/photography.md.
+/incoming/

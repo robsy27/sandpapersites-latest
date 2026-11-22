@@ -15,6 +15,8 @@
  * Only add a place the work would genuinely be taken on.
  */
 
+import type { MosaicPhoto } from "@/components/ui/PhotoMosaic";
+
 export type Area = {
   slug: string;
   /**
@@ -42,6 +44,26 @@ export type Area = {
   close: string;
   /** Looping aerial clip behind the page header, full tier only. */
   video?: string;
+  /**
+   * A still photograph behind the page header, shown at every tier. For a
+   * place with no footage of its own: passing one stops the page falling
+   * back to the Shrewsbury clip. `video` wins if both are given.
+   */
+  image?: string;
+  /** Three photographs of the place, shown under the opening section. */
+  gallery?: [MosaicPhoto, MosaicPhoto, MosaicPhoto];
+  /**
+   * One wide photograph with a line of copy, shown before the list of
+   * places covered. Photographs only — nothing here should be a claim the
+   * rest of the page does not already make.
+   */
+  band?: {
+    src: string;
+    alt: string;
+    eyebrow: string;
+    title: string;
+    body: string;
+  };
 };
 
 export const areas: Area[] = [
@@ -143,6 +165,33 @@ export const areas: Area[] = [
     slug: "websites-whitchurch",
     kind: "town",
     place: "Whitchurch",
+    /* Photographs taken in the town. See docs/photography.md for what each
+       is, and scripts/whitchurch-images.py for how they were cut. */
+    image: "/images/whitchurch/clock-header.jpg",
+    gallery: [
+      {
+        src: "/images/whitchurch/clock-portrait.jpg",
+        alt: "The town clock in Whitchurch, dressed in a Christmas garland, with a map board for walkers beside it and shops behind",
+        caption: "The town clock",
+      },
+      {
+        src: "/images/whitchurch/tudor-frontage.jpg",
+        alt: "A black-and-white timber-framed building in Whitchurch with a traditional gold-lettered shopfront",
+        caption: "Timber and gilt lettering",
+      },
+      {
+        src: "/images/whitchurch/church-street.jpg",
+        alt: "Looking along a Whitchurch street towards the church tower, with shopfronts on one side and red-brick buildings ahead",
+        caption: "Towards the church tower",
+      },
+    ],
+    band: {
+      src: "/images/whitchurch/farmland-band.jpg",
+      alt: "Frost on farmland near Whitchurch at sunrise, with round bales wrapped in white scattered across the field",
+      eyebrow: "Around the town",
+      title: "Town on one side, farmland on the other.",
+      body: "Whitchurch sits where Shropshire meets Cheshire and Wales. Plenty of the businesses around it are land-based, and their sites get opened on a weak signal, so every build is kept light.",
+    },
     towns: [
       "Wem",
       "Prees",

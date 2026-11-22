@@ -10,6 +10,7 @@ import { CollapsibleCard } from "@/components/ui/CollapsibleCard";
 import { OutlineCard } from "@/components/ui/OutlineCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { PhotoMosaic } from "@/components/ui/PhotoMosaic";
 
 export const metadata: Metadata = {
   title: "About",
@@ -215,12 +216,11 @@ export default function AboutPage() {
       </Section>
 
       <ImageBand
-        src="/images/device-laptop.jpg"
-        alt="A laptop open on a table beside a coffee, looking out over a harbour through a rain-flecked window"
-        eyebrow="How it works in practice"
+        src="/images/whitchurch/clock-band.jpg"
+        alt="The town clock on a Whitchurch street, set against a red-brick building with white sash windows"
+        eyebrow="Based in Whitchurch"
         title="One person, one laptop, no agency."
         body="No account team, no studio overheads, no layers between you and whoever is actually doing the work. That is why it costs what it costs."
-        align="center"
       />
 
       {/* Principles */}
@@ -250,6 +250,37 @@ export default function AboutPage() {
             </Reveal>
           ))}
         </ul>
+      </Section>
+
+      {/* Where the work is done. Real photographs of the town and the
+          country around it: the site argues that the person behind it is
+          local, and this is the evidence. */}
+      <Section tone="deep">
+        <SectionHeading
+          eyebrow="Where I work"
+          title="The town and the fields around it."
+          lead="Photographed in and around Whitchurch, where I live and work."
+        />
+        <PhotoMosaic
+          className="mt-12"
+          photos={[
+            {
+              src: "/images/whitchurch/farm-gate.jpg",
+              alt: "A farm gate and hedgerow lit orange by early sun on a country lane near Whitchurch, with a frosted field beyond",
+              caption: "A lane near town, first light",
+            },
+            {
+              src: "/images/whitchurch/park-path.jpg",
+              alt: "A path running up a grassy slope in a Whitchurch park, with autumn trees and fallen leaves under a blue sky",
+              caption: "The park in autumn",
+            },
+            {
+              src: "/images/whitchurch/oak-field.jpg",
+              alt: "Early-morning frost across a field near Whitchurch, with a metal farm gate and an oak holding its autumn leaves",
+              caption: "Frost on the fields",
+            },
+          ]}
+        />
       </Section>
 
       {/* Fit */}

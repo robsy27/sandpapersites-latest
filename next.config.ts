@@ -13,6 +13,19 @@ const nextConfig: NextConfig = {
      * first encode; the result is cached afterwards.
      */
     formats: ["image/avif", "image/webp"],
+
+    /**
+     * Next 16 only serves the qualities it is told about, and the default
+     * is [75] alone. Every photograph on the site was therefore being
+     * re-encoded at 75 whatever its `quality` prop said, which is what
+     * left the finer detail — brickwork, lettering, foliage — looking
+     * blocky once a photograph was shown large.
+     *
+     * 90 is for photographs shown at a meaningful size (framed photos, the
+     * mosaic, full-width bands). Backdrops that sit under a heavy scrim
+     * stay on the default 75, where the extra bytes would buy nothing.
+     */
+    qualities: [75, 90],
   },
 
   async headers() {

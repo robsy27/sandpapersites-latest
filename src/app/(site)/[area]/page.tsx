@@ -9,6 +9,8 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { ImageBand } from "@/components/ui/ImageBand";
+import { PhotoMosaic } from "@/components/ui/PhotoMosaic";
 
 /**
  * Location landing pages: the two counties, plus Whitchurch itself.
@@ -71,6 +73,7 @@ export default async function AreaPage({
         title={area.heading}
         lead={area.lead}
         video={area.video}
+        image={area.image}
       />
 
       {/* The county in its own right — the part that has to be genuinely
@@ -89,6 +92,8 @@ export default async function AreaPage({
             </Reveal>
           ))}
         </div>
+
+        {area.gallery && <PhotoMosaic className="mt-14" photos={area.gallery} />}
       </Section>
 
       <Section tone="navy">
@@ -112,6 +117,16 @@ export default async function AreaPage({
           ))}
         </ul>
       </Section>
+
+      {area.band && (
+        <ImageBand
+          src={area.band.src}
+          alt={area.band.alt}
+          eyebrow={area.band.eyebrow}
+          title={area.band.title}
+          body={area.band.body}
+        />
+      )}
 
       <Section tone="deep">
         <SectionHeading
