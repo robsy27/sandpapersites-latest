@@ -4,7 +4,7 @@ import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { PriceLine } from "@/components/sections/PriceLine";
 import { FeatureSplit } from "@/components/ui/FeatureSplit";
-import { VideoFrame } from "@/components/ui/VideoFrame";
+import { PhotoFrame } from "@/components/ui/PhotoFrame";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
 
@@ -43,11 +43,11 @@ export default function HomePage() {
         title="The businesses on your high street."
         body="Cafés, trades, salons, garages, instructors — the ones people find by searching a trade and a town. That search is the whole job, and it is what every site I build is pointed at."
       >
-        <VideoFrame
-          src="/video/whitchurch-high-street.mp4"
-          poster="/images/whitchurch/high-street-poster.jpg"
-          alt="A quiet Whitchurch high street, filmed from the pavement: red-brick buildings, a café with a pavement sign, and the road curving away ahead"
+        <PhotoFrame
+          src="/images/whitchurch/tudor-frontage.jpg"
+          alt="A black-and-white timber-framed building in Whitchurch with a traditional gold-lettered shopfront"
           caption="Whitchurch town centre"
+          ratio="4/3"
         />
       </FeatureSplit>
       <PriceLine />
