@@ -44,7 +44,12 @@ export function SplitLines({
         <span
           key={lineIndex}
           aria-hidden="true"
-          className={cn("block", line.className)}
+          className={cn(
+            "block",
+            line.className,
+            /* Bold halves arrive light and thicken: see .weight-in. */
+            line.className?.includes("font-bold") && "weight-in",
+          )}
         >
           {line.text.split(" ").map((word, wordIndex, words) => {
             const i = index++;

@@ -1,0 +1,119 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { motion } from "@/lib/motion";
+import { currentTier } from "@/lib/mode";
+import { Frame, Eyebrow } from "./Frame";
+import { SplitLines } from "./SplitLines";
+import { Reveal } from "@/components/ui/Reveal";
+
+export type GalleryPhoto = { src: string; alt: string; caption: string; wide?: boolean };
+
+/**
+ * A row of photographs that travels sideways as you scroll down.
+ *
+ * On desktop the section holds in place and the row slides left under it,
+ * each picture easing slightly against the movement, so scrolling feels
+ * like walking past them. On a phone or tablet the row is a normal
+ * swipeable strip that snaps picture to picture; with reduced motion it is
+ * the same strip with no movement added.
+ */
+export function HorizontalGallery({
+  eyebrow,
+  title,
+  lead,
+  photos,
+}: {
+  eyebrow: string;
+  title: [string, string];
+  lead: string;
+  photos: GalleryPhoto[];
+}) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (currentTier() !== "full") return;
+    const section = sectionRef.current;
+    const track = trackRef.current;
+    if (!section || !track) return;
+    const { gsap, ScrollTrigger } = motion();
+
+    const ctx = gsap.context(() => {
+      const distance = () => track.scrollWidth - window.innerWidth;
+      gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: () => `+=${distance()}`,
+          pin: true,
+          scrub: 0.6,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
+      gsap.utils.toArray<HTMLElement>("[data-drift]", track).forEach((img) => {
+        gsap.fromTo(
+          img,
+          { xPercent: -8 },
+          {
+            xPercent: 8,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top top", end: () => `+=${distance()}`, scrub: 0.6 },
+          },
+        );
+      });
+    }, section);
+
+    ScrollTrigger.refresh();
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section ref={sectionRef} className="relative overflow-hidden border-y border-line bg-ink-2/60 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center">
+      <Frame className="pt-20 lg:pt-16">
+        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <Eyebrow>{eyebrow}</Eyebrow>
+            <SplitLines
+              className="mt-6 font-display text-4xl leading-[1.02] tracking-[-0.035em] sm:text-5xl"
+              lines={[
+                { text: title[0], className: "font-light text-bone" },
+                { text: title[1], className: "font-bold text-bone" },
+              ]}
+            />
+          </div>
+          <p className="max-w-measure text-base leading-relaxed text-mist-300 lg:col-span-4 lg:col-start-9">{lead}</p>
+        </Reveal>
+      </Frame>
+
+      <div
+        className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-20 [scrollbar-width:none] sm:px-8 lg:mt-12 lg:snap-none lg:overflow-visible lg:px-12 lg:pb-16"
+        ref={trackRef}
+      >
+        {photos.map((photo, index) => (
+          <figure
+            key={photo.src}
+            className={`relative h-[58svh] max-h-[34rem] shrink-0 snap-start overflow-hidden border border-line lg:h-[56svh] lg:max-h-none ${
+              photo.wide ? "w-[86vw] sm:w-[60vw] lg:w-[44vw]" : "w-[72vw] sm:w-[40vw] lg:w-[26vw]"
+            }`}
+          >
+            <div data-drift className="absolute -inset-x-[10%] inset-y-0">
+              <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 44vw, 86vw" quality={90} className="object-cover" />
+            </div>
+            <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/85 to-transparent" />
+            <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 font-mono text-[10px] tracking-[0.2em] text-bone uppercase sm:p-5">
+              <span>{photo.caption}</span>
+              <span className="text-bone-dim tabular-nums">
+                {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}

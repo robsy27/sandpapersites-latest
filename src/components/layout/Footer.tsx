@@ -3,7 +3,7 @@ import { booking, navLinks, site } from "@/content/site";
 import { areas } from "@/content/areas";
 import { Icon } from "@/components/ui/Icon";
 import { Frame } from "@/components/premium/Frame";
-import { Logo } from "./Logo";
+import { FooterMark } from "@/components/premium/FooterMark";
 
 const linkClass =
   "inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] text-mist-300 transition-colors hover:text-accent";
@@ -137,8 +137,8 @@ export function Footer() {
       </Frame>
 
       {/* The name, full width, as the last thing on the page. */}
-      <div aria-hidden="true" className="pointer-events-none relative -mb-[0.18em] flex items-center justify-center gap-[2vw] px-4 select-none">
-        <Logo className="size-[9vw] shrink-0 text-accent/25" />
+      <div aria-hidden="true" className="relative -mb-[0.18em] flex items-center justify-center gap-[2vw] px-4 select-none">
+        <FooterMark className="size-[9vw] shrink-0 text-accent/40" />
         <span className="font-poster text-[13.5vw] leading-[0.8] tracking-[0.01em] whitespace-nowrap text-bone/[0.06] uppercase">
           {site.name}
         </span>

@@ -66,8 +66,10 @@ export function SandGrain({
     }
 
     const CELL = 14;
-    const CAP = 0.3; /* how rough it may grow back to */
-    const REGROW = 0.0009; /* per frame */
+    /* How rough it may grow back to, and how fast. Kept low and slow: a
+       light dusting you notice, not static you have to clear. */
+    const CAP = 0.16;
+    const REGROW = 0.00035;
     let cols = 0;
     let rows = 0;
     let field = new Float32Array(0);

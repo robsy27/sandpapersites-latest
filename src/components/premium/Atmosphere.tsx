@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { currentTier } from "@/lib/mode";
+import { FlowSurface } from "./FlowSurface";
 
 /**
  * The air the page sits in: two soft light sources, slow drifting haze, and
@@ -128,9 +129,12 @@ export function Atmosphere() {
       <div className="absolute -top-1/4 -left-1/4 size-[80vmax] rounded-full bg-[radial-gradient(closest-side,rgba(30,58,102,0.55),transparent)]" />
       <div className="absolute top-1/3 -right-1/3 size-[70vmax] rounded-full bg-[radial-gradient(closest-side,rgba(45,212,191,0.07),transparent)]" />
 
-      {/* Haze: large, very soft shapes drifting on long loops. */}
-      <div className="absolute top-[10%] left-[15%] size-[45vmax] rounded-full bg-[radial-gradient(closest-side,rgba(236,230,218,0.035),transparent)] motion:animate-drift-a" />
-      <div className="absolute top-[45%] left-[50%] size-[55vmax] rounded-full bg-[radial-gradient(closest-side,rgba(120,150,190,0.05),transparent)] motion:animate-drift-b" />
+      {/* Haze: large, very soft shapes drifting on long loops. On desktop the
+          live flowing surface below replaces it. */}
+      <div className="absolute top-[10%] left-[15%] size-[45vmax] rounded-full bg-[radial-gradient(closest-side,rgba(236,230,218,0.035),transparent)] motion:animate-drift-a full:hidden" />
+      <div className="absolute top-[45%] left-[50%] size-[55vmax] rounded-full bg-[radial-gradient(closest-side,rgba(120,150,190,0.05),transparent)] motion:animate-drift-b full:hidden" />
+
+      <FlowSurface />
 
       <canvas ref={canvasRef} className="absolute inset-0 size-full" />
     </div>

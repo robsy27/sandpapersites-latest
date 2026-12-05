@@ -19,7 +19,7 @@ export function FinalCta({
   lead?: string;
 }) {
   return (
-    <section id="get-started" className="relative isolate overflow-hidden">
+    <section id="get-started" data-light="warm" className="relative isolate overflow-hidden">
       <div className="absolute inset-0 -z-10">
         <Image
           src="/images/graded/cta-oak.jpg"

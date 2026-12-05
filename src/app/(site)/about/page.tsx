@@ -10,7 +10,7 @@ import { CollapsibleCard } from "@/components/ui/CollapsibleCard";
 import { OutlineCard } from "@/components/ui/OutlineCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
-import { PhotoMosaic } from "@/components/ui/PhotoMosaic";
+import { HorizontalGallery } from "@/components/premium/HorizontalGallery";
 
 export const metadata: Metadata = {
   title: "About",
@@ -257,33 +257,47 @@ export default function AboutPage() {
       {/* Where the work is done. Real photographs of the town and the
           country around it: the site argues that the person behind it is
           local, and this is the evidence. */}
-      <Section tone="deep">
-        <SectionHeading
-          eyebrow="Where I work"
-          title="The town and the fields around it."
-          lead="Photographed in and around Whitchurch, where I live and work."
-        />
-        <PhotoMosaic
-          className="mt-12"
-          photos={[
-            {
-              src: "/images/graded/farm-gate.jpg",
-              alt: "A farm gate and hedgerow lit orange by early sun on a country lane near Whitchurch, with a frosted field beyond",
-              caption: "A lane near town, first light",
-            },
-            {
-              src: "/images/graded/park-path.jpg",
-              alt: "A path running up a grassy slope in a Whitchurch park, with autumn trees and fallen leaves under a blue sky",
-              caption: "The park in autumn",
-            },
-            {
-              src: "/images/graded/oak-field.jpg",
-              alt: "Early-morning frost across a field near Whitchurch, with a metal farm gate and an oak holding its autumn leaves",
-              caption: "Frost on the fields",
-            },
-          ]}
-        />
-      </Section>
+      <HorizontalGallery
+        eyebrow="Where I work"
+        title={["The town and the", "fields around it."]}
+        lead="Photographed in and around Whitchurch, where I live and work."
+        photos={[
+          {
+            src: "/images/graded/clock-portrait.jpg",
+            alt: "The town clock in Whitchurch beside a map board for walkers, with shops behind",
+            caption: "The town clock",
+          },
+          {
+            src: "/images/graded/tudor-frontage.jpg",
+            alt: "A black-and-white timber-framed building in Whitchurch with a traditional gold-lettered shopfront",
+            caption: "Timber and gilt lettering",
+            wide: true,
+          },
+          {
+            src: "/images/graded/farm-gate.jpg",
+            alt: "A farm gate and hedgerow lit orange by early sun on a country lane near Whitchurch, with a frosted field beyond",
+            caption: "A lane near town, first light",
+          },
+          {
+            src: "/images/graded/park-path.jpg",
+            alt: "A path running up a grassy slope in a Whitchurch park, with autumn trees and fallen leaves",
+            caption: "The park in autumn",
+            wide: true,
+          },
+          {
+            src: "/images/graded/church-street.jpg",
+            alt: "Looking along a Whitchurch street towards the church tower, with shopfronts on one side",
+            caption: "Towards the church tower",
+            wide: true,
+          },
+          {
+            src: "/images/graded/oak-field.jpg",
+            alt: "Early-morning frost across a field near Whitchurch, with a metal farm gate and an oak holding its autumn leaves",
+            caption: "Frost on the fields",
+            wide: true,
+          },
+        ]}
+      />
 
       {/* Fit */}
       <Section tone="light">

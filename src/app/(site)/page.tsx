@@ -7,6 +7,7 @@ import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { HighStreet } from "@/components/sections/HighStreet";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { CurveDivider } from "@/components/premium/CurveDivider";
 
 /**
  * The brand name is written out in full here on purpose: without it the
@@ -36,9 +37,11 @@ export default function HomePage() {
     <>
       <Hero />
       <ServicesOverview />
+      <CurveDivider />
       <WorkShowcase />
       <WhyChooseUs />
       <HighStreet />
+      <CurveDivider flip />
       <PriceLine />
       <Testimonials />
       <FinalCta />

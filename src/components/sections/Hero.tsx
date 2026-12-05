@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { booking } from "@/content/site";
+import { booking, googleRating, site } from "@/content/site";
+import { Icon } from "@/components/ui/Icon";
 import { plans } from "@/content/pricing";
 import { ButtonLink } from "@/components/ui/Button";
 import { SplitLines } from "@/components/premium/SplitLines";
@@ -24,7 +25,7 @@ export function Hero() {
     <section id="top" className="relative -mt-header flex min-h-[100svh] flex-col overflow-hidden">
       <div className="relative grid flex-1 lg:grid-cols-12">
         {/* Photograph */}
-        <div className="relative order-1 h-[52svh] min-h-[20rem] lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-auto lg:min-h-0">
+        <div data-cursor="sand" className="relative order-1 h-[52svh] min-h-[20rem] lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-auto lg:min-h-0">
           <div className="absolute inset-0 overflow-hidden lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
             <Image
               src="/images/graded/hero-clock.jpg"
@@ -131,6 +132,21 @@ export function Hero() {
                 {booking.label}
               </ButtonLink>
             </div>
+            {site.social.google && (
+              <a
+                href={site.social.google}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex min-h-11 items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-bone-dim uppercase transition-colors hover:text-accent"
+              >
+                <span className="flex text-accent" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Icon key={i} name="star" className="size-3.5" />
+                  ))}
+                </span>
+                Rated {googleRating.score} on Google · {googleRating.count} reviews
+              </a>
+            )}
           </div>
         </div>
       </div>

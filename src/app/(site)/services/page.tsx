@@ -219,7 +219,8 @@ export default function ServicesPage() {
         <ol className="mt-16 grid gap-px border border-line bg-line lg:mt-20 lg:grid-cols-3">
           {process.map((item, index) => (
             <li key={item.step} className="group relative bg-ink">
-              <Reveal delay={index * 110} className="relative h-full p-8 sm:p-10">
+              <Reveal delay={index * 110} className="relative h-full">
+                <div data-tilt className="relative h-full p-8 sm:p-10">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
@@ -229,6 +230,7 @@ export default function ServicesPage() {
                 </span>
                 <h3 className="mt-8 font-display text-xl font-medium text-bone">{item.title}</h3>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-mist-400">{item.body}</p>
+                </div>
               </Reveal>
             </li>
           ))}

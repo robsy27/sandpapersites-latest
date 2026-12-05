@@ -4,6 +4,8 @@ import { BrandSchema, StructuredData } from "@/components/layout/StructuredData"
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 import { Atmosphere } from "@/components/premium/Atmosphere";
 import { IntroLoader } from "@/components/premium/IntroLoader";
+import { PointerEffects } from "@/components/premium/PointerEffects";
+import { PageTransition } from "@/components/premium/PageTransition";
 import { Choreography } from "@/components/chrome/Choreography";
 import { ModeWatcher } from "@/components/chrome/ModeWatcher";
 
@@ -35,6 +37,8 @@ export default function SiteLayout({
       </a>
       <IntroLoader />
       <Atmosphere />
+      <PageTransition />
+      <PointerEffects />
       <ModeWatcher />
       <SmoothScroll />
       <Choreography />

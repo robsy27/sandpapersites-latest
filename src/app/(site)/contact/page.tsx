@@ -10,6 +10,7 @@ import { CollapsibleCard } from "@/components/ui/CollapsibleCard";
 import { Icon } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { Promises } from "@/components/sections/Promises";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -133,6 +134,8 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
+
+      <Promises />
 
       {/* FAQs run the full width beneath the form. In the sidebar they left
           the entire left of the page empty and were squeezed into a column

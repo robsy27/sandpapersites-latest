@@ -70,6 +70,7 @@ export function ButtonLink({
         target="_blank"
         rel="noopener noreferrer"
         className={classes}
+        data-magnetic
       >
         {content}
       </a>
@@ -77,7 +78,7 @@ export function ButtonLink({
   }
 
   return (
-    <Link href={href} className={classes}>
+    <Link href={href} className={classes} data-magnetic>
       {content}
     </Link>
   );
@@ -93,6 +94,7 @@ export function Button({
 }: CommonProps & React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
+      data-magnetic
       className={cn(base, variants[variant], sizes[size], className)}
       {...props}
     >

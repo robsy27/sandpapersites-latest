@@ -24,11 +24,27 @@ export function Header() {
   const pathname = usePathname();
   const toggleRef = useRef<HTMLButtonElement>(null);
 
+  const headerRef = useRef<HTMLElement>(null);
+
+  /* Condense the bar once you leave the top, and fill the logo's outline as
+     a reading-progress ring (see Logo's `progress`). */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let frame = 0;
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        headerRef.current?.style.setProperty("--p", p.toFixed(4));
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   /* Close on navigation, adjusted during render rather than in an effect. */
@@ -52,6 +68,7 @@ export function Header() {
   return (
     <>
       <header
+        ref={headerRef}
         className={cn(
           "fixed inset-x-0 top-0 z-[70] transition-[background-color,border-color,backdrop-filter] duration-500",
           scrolled && !open
@@ -65,7 +82,11 @@ export function Header() {
             className="group flex min-h-11 items-center gap-3 text-bone"
             aria-label={`${site.name}, home`}
           >
-            <Logo className="size-8 text-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-[-8deg]" />
+            <Logo
+              id="site-logo-mark"
+              progress
+              className="size-8 text-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-[-8deg]"
+            />
             <span className="flex flex-col">
               <span className="font-poster text-[1.3rem] leading-none tracking-[0.03em] uppercase">
                 {site.name}
@@ -110,6 +131,7 @@ export function Header() {
             <SoundToggle />
             <Link
               href="/contact"
+              data-magnetic
               className="group hidden min-h-11 items-center gap-3 border border-line-strong py-2 pr-2 pl-4 font-mono text-[11px] tracking-[0.18em] text-bone uppercase transition-colors duration-300 hover:border-accent sm:inline-flex"
             >
               Get in touch

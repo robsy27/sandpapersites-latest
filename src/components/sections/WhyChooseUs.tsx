@@ -63,7 +63,8 @@ export function WhyChooseUs() {
         <ul className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {reasons.map((reason, index) => (
             <li key={reason.title} className="group relative bg-ink">
-              <Reveal delay={(index % 3) * 90} className="relative h-full p-8 sm:p-10">
+              <Reveal delay={(index % 3) * 90} className="relative h-full">
+                <div data-tilt className="relative h-full p-8 sm:p-10">
                 <span
                   aria-hidden="true"
                   className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
@@ -81,6 +82,7 @@ export function WhyChooseUs() {
                 <p className="relative mt-3 text-[0.9375rem] leading-relaxed text-mist-400">
                   {reason.body}
                 </p>
+                </div>
               </Reveal>
             </li>
           ))}

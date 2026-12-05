@@ -44,7 +44,7 @@ export function PageHeader({
       )}
 
       {image && (
-        <div className="relative h-[38svh] min-h-[15rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
+        <div data-cursor="sand" className="relative h-[38svh] min-h-[15rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
           <div className="absolute inset-0 overflow-hidden lg:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
             <Image
               src={image}

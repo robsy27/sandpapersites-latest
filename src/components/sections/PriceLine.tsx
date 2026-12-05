@@ -1,5 +1,6 @@
 import { plans } from "@/content/pricing";
 import { Reveal } from "@/components/ui/Reveal";
+import { Odometer } from "@/components/premium/Odometer";
 import { ButtonLink } from "@/components/ui/Button";
 import { Frame, Eyebrow } from "@/components/premium/Frame";
 
@@ -13,7 +14,7 @@ export function PriceLine() {
   if (!starter) return null;
 
   return (
-    <section id="price" className="relative border-y border-line py-24 sm:py-28 lg:py-32">
+    <section id="price" data-light="teal" className="relative border-y border-line py-24 sm:py-28 lg:py-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_50%_100%,rgba(45,212,191,0.08),transparent_70%)]" />
       <Frame className="relative">
         <Reveal>
@@ -22,9 +23,9 @@ export function PriceLine() {
         <Reveal delay={80}>
           <p className="mt-8 max-w-5xl font-display text-4xl leading-[1.05] font-light tracking-[-0.035em] text-bone sm:text-6xl lg:text-[5.2rem]">
             From{" "}
-            <span className="font-bold text-accent tabular-nums">{starter.initialFee}</span>{" "}
+            <Odometer value={starter.initialFee} className="font-bold text-accent tabular-nums" />{" "}
             to build, then{" "}
-            <span className="font-bold text-accent tabular-nums">{starter.monthlyFee}</span>{" "}
+            <Odometer value={starter.monthlyFee} className="font-bold text-accent tabular-nums" />{" "}
             a month.
           </p>
         </Reveal>

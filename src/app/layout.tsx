@@ -7,9 +7,11 @@ import { MODE_SCRIPT } from "@/lib/mode";
 /* Display face for headlines, readable sans for body. `swap` avoids FOIT. */
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  /* 300 is for the light half of the split-weight headlines: one line
-     light, the next bold, which is most of the redesign's type voice. */
-  weight: ["300", "400", "500", "600", "700"],
+  /* No fixed weights: this loads Space Grotesk as a variable font, every
+     weight from 300 to 700 in one file. The redesign needs that twice over:
+     light and bold halves of the headlines, and headings that thicken from
+     light to bold as they arrive ("sanding into shape"), which only works
+     if the weights in between exist. */
   variable: "--font-space-grotesk",
   display: "swap",
 });

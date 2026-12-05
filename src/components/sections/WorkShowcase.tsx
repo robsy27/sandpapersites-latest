@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { getProject } from "@/content/portfolio";
+import { testimonials } from "@/content/testimonials";
+import { ShowcaseStory } from "@/components/premium/ShowcaseStory";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Frame, Eyebrow } from "@/components/premium/Frame";
@@ -16,11 +18,14 @@ import { SplitLines } from "@/components/premium/SplitLines";
 export function WorkShowcase() {
   const project = getProject("dans-cafe");
   if (!project) return null;
+  /* Dan's own words, from the real review, shown beside his site. */
+  const quote = testimonials.find((t) => t.role.includes("Dan"));
 
   return (
-    <section id="work" className="relative overflow-hidden border-y border-line bg-ink-2/80 py-24 sm:py-28 lg:py-36">
+    <section id="work" data-story data-light="teal" className="relative overflow-hidden border-y border-line bg-ink-2/80 py-24 sm:py-28 lg:py-0">
+      <ShowcaseStory />
       <Frame>
-        <div className="grid gap-16 lg:grid-cols-12 lg:items-center lg:gap-10">
+        <div data-story-stage className="grid gap-16 lg:min-h-[100svh] lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-24">
           <div className="lg:col-span-5">
             <Reveal>
               <Eyebrow>Selected work</Eyebrow>
@@ -36,7 +41,23 @@ export function WorkShowcase() {
               <p className="mt-8 max-w-measure text-base leading-relaxed text-mist-300 sm:text-lg">
                 {project.summary}
               </p>
-              <dl className="mt-10 grid grid-cols-2 gap-px border border-line bg-line">
+              {quote && (
+                <figure data-layer="quote" className="mt-10 border-l-2 border-accent pl-6">
+                  <blockquote className="font-display text-lg leading-[1.5] font-light text-bone">
+                    &ldquo;{quote.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10px] tracking-[0.2em] text-bone-dim uppercase">
+                    <span className="text-bone">{quote.name}</span>
+                    <span>{quote.role}</span>
+                    {quote.sourceUrl && (
+                      <a href={quote.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent transition-colors hover:text-bone">
+                        {quote.sourceLabel ?? "Read the original"} ↗
+                      </a>
+                    )}
+                  </figcaption>
+                </figure>
+              )}
+              <dl data-layer="facts" className="mt-10 grid grid-cols-2 gap-px border border-line bg-line">
                 {[
                   ["Sector", "Café"],
                   ["Place", "Whitchurch"],
@@ -64,11 +85,11 @@ export function WorkShowcase() {
 
           {/* The composition. */}
           <div className="relative lg:col-span-7">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-[38rem] sm:aspect-[5/5]">
+            <div data-cursor="View" className="relative mx-auto aspect-[4/5] w-full max-w-[38rem] [perspective:1400px] sm:aspect-[5/5]">
               <div className="hud-corners absolute -inset-3" aria-hidden="true" />
 
               {/* Back layer: the desktop site. */}
-              <div data-parallax="10" className="absolute top-[4%] right-0 w-[82%]">
+              <div data-layer="screen" className="absolute top-[4%] right-0 w-[82%]">
                 <Reveal>
                   <div className="img-reveal border border-line-strong bg-ink p-1 shadow-2xl shadow-black/60">
                     <div className="relative aspect-[2560/1682]">
@@ -86,7 +107,7 @@ export function WorkShowcase() {
               </div>
 
               {/* Middle layer: inside the cafe. */}
-              <div data-parallax="4" className="absolute bottom-[2%] left-0 w-[52%]">
+              <div data-layer="photo" className="absolute bottom-[2%] left-0 w-[52%]">
                 <Reveal delay={150}>
                   <div className="img-reveal relative aspect-[1040/1300] overflow-hidden border border-line-strong">
                     <Image
@@ -106,7 +127,7 @@ export function WorkShowcase() {
               </div>
 
               {/* Front layer: the phone. */}
-              <div data-parallax="-8" className="absolute right-[6%] bottom-[-4%] w-[30%] max-w-[11rem]">
+              <div data-layer="phone" className="absolute right-[6%] bottom-[-4%] w-[30%] max-w-[11rem]">
                 <Reveal delay={300}>
                   <div className="rounded-[1.6rem] border border-line-strong bg-ink p-1.5 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.9)]">
                     <div className="relative aspect-[390/844] overflow-hidden rounded-[1.2rem] bg-white">

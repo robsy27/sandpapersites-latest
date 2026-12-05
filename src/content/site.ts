@@ -56,6 +56,19 @@ export const site = {
   },
 } as const;
 
+/**
+ * The Google rating, as shown on the Google Business Profile.
+ *
+ * Read by hand from the profile and dated, because it is shown on the site
+ * as a fact. Update `score`, `count` and `checked` together whenever it
+ * changes; never round up or drop the count.
+ */
+export const googleRating = {
+  score: "5.0",
+  count: 2,
+  checked: "5 December 2026",
+} as const;
+
 export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },

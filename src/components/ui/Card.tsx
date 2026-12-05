@@ -14,8 +14,9 @@ export function Card({
 }) {
   return (
     <div
+      data-tilt={interactive ? "" : undefined}
       className={cn(
-        "border p-6 transition-[border-color,background-color,transform] duration-500 ease-[var(--ease-out-expo)] sm:p-8",
+        "relative border p-6 transition-[border-color,background-color,transform] duration-500 ease-[var(--ease-out-expo)] sm:p-8",
         tone === "dark" ? "border-line bg-ink-2/70" : "border-ink/10 bg-white",
         interactive &&
           (tone === "dark"

@@ -42,6 +42,7 @@ export function ServicesOverview() {
             <Reveal as="li" key={service.id} delay={index * 90} className="border-b border-line">
               <Link
                 href="/services"
+                data-cursor="Open"
                 className="group relative grid gap-6 overflow-hidden py-9 sm:py-11 lg:grid-cols-12 lg:items-center lg:gap-10"
               >
                 {/* The light that sweeps across the row on hover. */}

@@ -107,6 +107,42 @@ export function ContactForm() {
   /* Honeypot value. Hidden from people, irresistible to bots. */
   const [company, setCompany] = useState("");
 
+  /* One question at a time. The order is the order of `steps`; the values,
+     validation and what gets sent are exactly as they were when this was a
+     single form. */
+  const steps: Field[] = ["name", "email", "businessType", "message"];
+  const [step, setStep] = useState(0);
+  const current = steps[step];
+  const [stepChange, setStepChange] = useState(0);
+
+  useEffect(() => {
+    if (stepChange === 0) return;
+    const field = steps[step];
+    const target =
+      field === "businessType"
+        ? document.querySelector<HTMLInputElement>('input[name="businessType"]:checked, input[name="businessType"]')
+        : document.getElementById(field);
+    target?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stepChange]);
+
+  const goTo = (next: number) => {
+    setStep(next);
+    setStepChange((n) => n + 1);
+  };
+
+  /* Moves on only if the current answer is valid; otherwise shows why. */
+  const advance = () => {
+    const nextErrors = validate(values);
+    setTouched((previous) => ({ ...previous, [current]: true }));
+    setErrors((previous) => ({ ...previous, [current]: nextErrors[current] }));
+    if (nextErrors[current]) {
+      document.getElementById(current === "businessType" ? "businessType-group" : current)?.focus();
+      return;
+    }
+    goTo(Math.min(step + 1, steps.length - 1));
+  };
+
   const summaryRef = useRef<HTMLDivElement>(null);
 
   /* Focus after the failed-submit render commits — the summary doesn't
@@ -145,6 +181,10 @@ export function ContactForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (step < steps.length - 1) {
+      advance();
+      return;
+    }
     const nextErrors = validate(values);
     setErrors(nextErrors);
     setTouched({ name: true, email: true, businessType: true, message: true });
@@ -249,6 +289,7 @@ export function ContactForm() {
               setValues(emptyValues);
               setErrors({});
               setTouched({});
+              setStep(0);
               setStatus("idle");
             }}
           >
@@ -259,132 +300,147 @@ export function ContactForm() {
     );
   }
 
-  const visibleErrors = (Object.keys(errors) as Field[]).filter(
-    (field) => errors[field] && touched[field],
-  );
+  const prompts: Record<Field, { title: string; hint: string }> = {
+    name: { title: "First, what should I call you?", hint: "Just your first name is fine." },
+    email: { title: "Where should I send the answer?", hint: "I reply to every enquiry myself, usually within a working day." },
+    businessType: { title: "What kind of business is it?", hint: "Pick the closest match." },
+    message: {
+      title: "And what do you need?",
+      hint: "What your business does, whether you have a site already, and roughly what you’re after.",
+    },
+  };
 
   return (
-    <form noValidate onSubmit={handleSubmit} className="relative space-y-6">
-      {/* Error summary — focusable, each item links to its field */}
-      {visibleErrors.length > 1 && (
-        <div
-          ref={summaryRef}
-          tabIndex={-1}
-          role="alert"
-          className="border border-red-400/40 bg-red-500/10 p-5"
-        >
-          <h3 className="font-display text-sm font-bold text-red-200">
-            There {visibleErrors.length === 1 ? "is" : "are"}{" "}
-            {visibleErrors.length} thing
-            {visibleErrors.length === 1 ? "" : "s"} to fix:
-          </h3>
-          <ul className="mt-3 space-y-1.5">
-            {visibleErrors.map((field) => (
-              <li key={field}>
-                <a
-                  href={`#${field}`}
-                  className="text-sm text-red-200 underline underline-offset-4 hover:text-bone"
-                >
-                  {labels[field]}: {errors[field]}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <div className="grid gap-6 sm:grid-cols-2">
-        <TextField
-          field="name"
-          value={values.name}
-          error={touched.name ? errors.name : undefined}
-          onChange={setValue}
-          onBlur={handleBlur}
-          autoComplete="name"
-          placeholder="Jane Cooper"
-        />
-        <TextField
-          field="email"
-          type="email"
-          inputMode="email"
-          value={values.email}
-          error={touched.email ? errors.email : undefined}
-          onChange={setValue}
-          onBlur={handleBlur}
-          autoComplete="email"
-          placeholder="jane@yourbusiness.co.uk"
-        />
+    <form noValidate onSubmit={handleSubmit} className="relative">
+      {/* Progress: which question this is, and a bar of four segments. */}
+      <div className="flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">
+        <span>
+          Question {step + 1} of {steps.length}
+        </span>
+        {step > 0 && (
+          <button
+            type="button"
+            onClick={() => goTo(step - 1)}
+            className="inline-flex min-h-11 cursor-pointer items-center gap-2 transition-colors hover:text-accent"
+          >
+            <Icon name="arrowRight" className="size-3.5 rotate-180" /> Back
+          </button>
+        )}
+      </div>
+      <div className="mt-3 grid grid-cols-4 gap-1.5" aria-hidden="true">
+        {steps.map((field, index) => (
+          <span key={field} className="h-px overflow-hidden bg-line">
+            <span
+              className={cn(
+                "block h-full origin-left bg-accent transition-transform duration-700 ease-[var(--ease-out-expo)]",
+                index <= step ? "scale-x-100" : "scale-x-0",
+              )}
+            />
+          </span>
+        ))}
       </div>
 
-      {/* Business type */}
-      <div>
-        <FieldLabel htmlFor="businessType">{labels.businessType}</FieldLabel>
-        <select
-          id="businessType"
-          name="businessType"
-          required
-          value={values.businessType}
-          onChange={(event) => setValue("businessType", event.target.value)}
-          onBlur={() => handleBlur("businessType")}
-          aria-invalid={touched.businessType && !!errors.businessType}
-          aria-describedby={
-            touched.businessType && errors.businessType
-              ? "businessType-error"
-              : undefined
-          }
-          className={cn(
-            fieldClasses,
-            "appearance-none bg-[length:1.1rem] bg-[right_1rem_center] bg-no-repeat pr-11",
-            values.businessType ? "text-bone" : "text-mist-300",
-            touched.businessType && errors.businessType
-              ? errorFieldClasses
-              : "border-line",
-          )}
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")",
-          }}
-        >
-          <option value="">Select the closest match…</option>
-          {businessTypes.map((type) => (
-            <option key={type} value={type} className="bg-ink-2 text-bone">
-              {type}
-            </option>
-          ))}
-        </select>
-        <FieldError id="businessType-error" message={touched.businessType ? errors.businessType : undefined} />
-      </div>
-
-      {/* Message */}
-      <div>
-        <FieldLabel htmlFor="message">{labels.message}</FieldLabel>
-        <p id="message-hint" className="mb-2 text-xs text-mist-300">
-          What your business does, whether you have a site already, and roughly
-          what you’re after.
+      <div key={current} className="rise mt-10">
+        <h3 className="font-display text-3xl leading-[1.1] font-light tracking-[-0.025em] text-bone sm:text-4xl">
+          {prompts[current].title}
+        </h3>
+        <p id={`${current}-hint`} className="mt-3 text-sm text-mist-400">
+          {prompts[current].hint}
         </p>
-        <textarea
-          id="message"
-          name="message"
-          required
-          rows={5}
-          value={values.message}
-          onChange={(event) => setValue("message", event.target.value)}
-          onBlur={() => handleBlur("message")}
-          aria-invalid={touched.message && !!errors.message}
-          aria-describedby={cn(
-            "message-hint",
-            touched.message && errors.message ? "message-error" : "",
-          ).trim()}
-          placeholder="We’re a family-run café in Whitby. No website at the moment, just a Facebook page — we need somewhere to put the menu and take bookings."
-          className={cn(
-            fieldClasses,
-            "resize-y",
-            touched.message && errors.message
-              ? errorFieldClasses
-              : "border-line",
+
+        <div className="mt-8">
+          {current === "name" && (
+            <TextField
+              field="name"
+              value={values.name}
+              error={touched.name ? errors.name : undefined}
+              onChange={setValue}
+              onBlur={handleBlur}
+              autoComplete="name"
+              placeholder="Jane"
+            />
           )}
-        />
-        <FieldError id="message-error" message={touched.message ? errors.message : undefined} />
+          {current === "email" && (
+            <TextField
+              field="email"
+              type="email"
+              inputMode="email"
+              value={values.email}
+              error={touched.email ? errors.email : undefined}
+              onChange={setValue}
+              onBlur={handleBlur}
+              autoComplete="email"
+              placeholder="jane@yourbusiness.co.uk"
+            />
+          )}
+          {current === "businessType" && (
+            <div>
+              <div
+                id="businessType-group"
+                role="radiogroup"
+                aria-label={labels.businessType}
+                aria-describedby={touched.businessType && errors.businessType ? "businessType-error" : "businessType-hint"}
+                tabIndex={-1}
+                className="grid gap-2 sm:grid-cols-2"
+              >
+                {businessTypes.map((type) => {
+                  const selected = values.businessType === type;
+                  return (
+                    <label
+                      key={type}
+                      className={cn(
+                        "group flex min-h-14 cursor-pointer items-center justify-between gap-3 border px-4 py-3 text-[0.9375rem] transition-colors duration-300",
+                        selected ? "border-accent bg-accent/10 text-bone" : "border-line text-mist-300 hover:border-line-strong hover:text-bone",
+                      )}
+                    >
+                      <input
+                        type="radio"
+                        name="businessType"
+                        value={type}
+                        checked={selected}
+                        onChange={() => {
+                          setValue("businessType", type);
+                          setErrors((previous) => ({ ...previous, businessType: undefined }));
+                          window.setTimeout(() => goTo(3), 280);
+                        }}
+                        className="sr-only"
+                      />
+                      {type}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "size-3 shrink-0 border transition-colors",
+                          selected ? "border-accent bg-accent" : "border-line-strong",
+                        )}
+                      />
+                    </label>
+                  );
+                })}
+              </div>
+              <FieldError id="businessType-error" message={touched.businessType ? errors.businessType : undefined} />
+            </div>
+          )}
+          {current === "message" && (
+            <div>
+              <label htmlFor="message" className="sr-only">
+                {labels.message}
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={5}
+                value={values.message}
+                onChange={(event) => setValue("message", event.target.value)}
+                aria-invalid={touched.message && !!errors.message}
+                aria-describedby={cn("message-hint", touched.message && errors.message ? "message-error" : "").trim()}
+                placeholder="We’re a family-run café in Whitby. No website at the moment, just a Facebook page — we need somewhere to put the menu and take bookings."
+                className={cn(fieldClasses, "resize-y", touched.message && errors.message ? errorFieldClasses : "border-line")}
+              />
+              <FieldError id="message-error" message={touched.message ? errors.message : undefined} />
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Honeypot. Off-screen rather than display:none, which some bots skip.
@@ -403,28 +459,31 @@ export function ContactForm() {
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-sm text-red-300">
+        <p role="alert" className="mt-6 text-sm text-red-300">
           {errorMessage} You can also ring me on {site.phoneDisplay}.
         </p>
       )}
 
-      {/* Stacked on mobile, side by side from 640px.
-          Sharing one line at every width was the problem: the button is
-          shrink-0 at around 160px, so on a 375px screen the note was left
-          roughly 150px and broke into a narrow four-line column beside it.
-          Below the button it gets the full width and reads as one sentence. */}
-      <div className="flex flex-col items-stretch gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
-        <Button
-          type="submit"
-          size="lg"
-          disabled={status === "sending"}
-          icon={status === "sending" ? undefined : "arrowRight"}
-          className="w-full shrink-0 whitespace-nowrap sm:w-auto"
-        >
-          {status === "sending" ? "Sending…" : "Send enquiry"}
-        </Button>
-        <p className="min-w-0 text-xs leading-relaxed text-mist-300 sm:flex-1">
-          I’ll only use these details to reply to you. No lists, no sharing.
+      <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-5">
+        {step < steps.length - 1 ? (
+          <Button type="submit" size="lg" icon="arrowRight" className="w-full shrink-0 sm:w-auto">
+            Next
+          </Button>
+        ) : (
+          <Button
+            type="submit"
+            size="lg"
+            disabled={status === "sending"}
+            icon={status === "sending" ? undefined : "arrowRight"}
+            className="w-full shrink-0 whitespace-nowrap sm:w-auto"
+          >
+            {status === "sending" ? "Sending…" : "Send enquiry"}
+          </Button>
+        )}
+        <p className="min-w-0 text-xs leading-relaxed text-mist-400 sm:flex-1">
+          {step < steps.length - 1
+            ? "Press Enter to carry on."
+            : "I’ll only use these details to reply to you. No lists, no sharing."}
         </p>
       </div>
     </form>
@@ -440,26 +499,6 @@ const fieldClasses =
 
 const errorFieldClasses = "border-red-400/70";
 
-function FieldLabel({
-  htmlFor,
-  children,
-}: {
-  htmlFor: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="mb-2 block font-display text-sm font-semibold text-bone"
-    >
-      {children}
-      <span className="ml-1 text-accent" aria-hidden="true">
-        *
-      </span>
-      <span className="sr-only"> (required)</span>
-    </label>
-  );
-}
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
@@ -489,7 +528,11 @@ function TextField({
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "onBlur" | "value" | "type">) {
   return (
     <div>
-      <FieldLabel htmlFor={field}>{labels[field]}</FieldLabel>
+      {/* The question above says what to type, so the label is for screen
+          readers only rather than repeating it on screen. */}
+      <label htmlFor={field} className="sr-only">
+        {labels[field]} (required)
+      </label>
       <input
         id={field}
         name={field}
@@ -499,9 +542,10 @@ function TextField({
         onChange={(event) => onChange(field, event.target.value)}
         onBlur={() => onBlur(field)}
         aria-invalid={!!error}
-        aria-describedby={error ? `${field}-error` : undefined}
+        aria-describedby={error ? `${field}-error ${field}-hint` : `${field}-hint`}
         className={cn(
           fieldClasses,
+          "min-h-14 text-lg",
           error ? errorFieldClasses : "border-line",
         )}
         {...props}
