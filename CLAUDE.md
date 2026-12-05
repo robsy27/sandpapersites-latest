@@ -29,8 +29,12 @@ Direct, plain, first person ("I", not "we"). No agency jargon, no hype. Short se
 
 ## Where things live
 - `src/content/` — all copy, pricing, testimonials, portfolio, site details
-- `docs/` — outreach rules (outreach.md), Google Business Profile notes, GBP post ideas, review requests, brand notes
+- `docs/photography.md` — the Whitchurch photographs and how they were cut
+- `public/email/` — the email signature's photo and logo; the signature itself depends on these URLs, so keep them
+
+## Collateral lives elsewhere
+Business cards, the promo video, LinkedIn and Google Business Profile imagery, the proposal deck, the invoice template, the email signature, and the outreach and GBP notes are in `/Users/tomrobinson/Sandpaper Collateral`, worked on in the "Sandpaper - Collateral" chat. Do not add collateral back to this folder: it deploys to Hostinger, and the video project inside it once broke the build.
 - Contact form needs Resend environment variables (see README)
 
 ## Current goal
-Win more paying clients (at least 6 more in 2027). In-person visits and referrals first. Cold email only to limited companies; sole traders need consent under PECR (see docs/outreach.md). Golf club sites are a separate project, not this one.
+Win more paying clients (at least 6 more in 2027). In-person visits and referrals first. Cold email only to limited companies; sole traders need consent under PECR (outreach rules are in the collateral folder). Golf club sites are a separate project, not this one.
