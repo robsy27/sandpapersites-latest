@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { motion } from "@/lib/motion";
@@ -27,10 +27,49 @@ export function SmoothScroll() {
   /* Next resets the scroll position on navigation, but Lenis keeps its own
      and immediately restores it — so following a footer link from the bottom
      of one page dropped you at the bottom of the next. Reset Lenis too. */
+  /* Every new page opens at the top.
+
+     A click through to another page used to land part-way down it: the
+     smooth scroller and the scroll-linked animations each keep their own
+     idea of the scroll position, and whichever measured last won. So the
+     reset is forced, on both the scroller and the window, and repeated
+     over the next two frames and once shortly after, by which time the
+     new page's pinned sections have measured themselves.
+
+     Two exceptions: a link to a spot on a page (#section) goes to that
+     spot, and the browser's Back and Forward buttons are left to restore
+     where you were. */
+  const fromHistory = useRef(false);
   useEffect(() => {
-    const lenis = window.__lenis;
-    if (!lenis) return;
-    lenis.scrollTo(0, { immediate: true });
+    const onPop = () => {
+      fromHistory.current = true;
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  useEffect(() => {
+    if (fromHistory.current) {
+      fromHistory.current = false;
+      return;
+    }
+    if (window.location.hash) return;
+    const reset = () => {
+      window.__lenis?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo(0, 0);
+    };
+    reset();
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      reset();
+      second = requestAnimationFrame(reset);
+    });
+    const late = window.setTimeout(reset, 160);
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+      window.clearTimeout(late);
+    };
   }, [pathname]);
 
   useEffect(() => {

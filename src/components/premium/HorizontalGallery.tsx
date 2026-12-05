@@ -31,13 +31,19 @@ export function HorizontalGallery({
   photos: GalleryPhoto[];
 }) {
   const sectionRef = useRef<HTMLElement>(null);
+  /* The pinned element must not be the component's own root: pinning wraps
+     it in a spacer, and when React later removes the root it finds a
+     different parent from the one it put it in and throws. Pinning an
+     inner wrapper keeps the root where React expects it. */
+  const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (currentTier() !== "full") return;
     const section = sectionRef.current;
+    const pinned = pinRef.current;
     const track = trackRef.current;
-    if (!section || !track) return;
+    if (!section || !pinned || !track) return;
     const { gsap, ScrollTrigger } = motion();
 
     const ctx = gsap.context(() => {
@@ -46,10 +52,10 @@ export function HorizontalGallery({
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
-          trigger: section,
+          trigger: pinned,
           start: "top top",
           end: () => `+=${distance()}`,
-          pin: true,
+          pin: pinned,
           scrub: 0.6,
           invalidateOnRefresh: true,
           anticipatePin: 1,
@@ -62,7 +68,7 @@ export function HorizontalGallery({
           {
             xPercent: 8,
             ease: "none",
-            scrollTrigger: { trigger: section, start: "top top", end: () => `+=${distance()}`, scrub: 0.6 },
+            scrollTrigger: { trigger: pinned, start: "top top", end: () => `+=${distance()}`, scrub: 0.6 },
           },
         );
       });
@@ -73,7 +79,8 @@ export function HorizontalGallery({
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative overflow-hidden border-y border-line bg-ink-2/60 lg:flex lg:h-[100svh] lg:flex-col lg:justify-center">
+    <section ref={sectionRef} className="relative overflow-hidden border-y border-line bg-ink-2/60">
+      <div ref={pinRef} className="lg:flex lg:h-[100svh] lg:flex-col lg:justify-center">
       <Frame className="pt-20 lg:pt-16">
         <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -113,6 +120,7 @@ export function HorizontalGallery({
             </figcaption>
           </figure>
         ))}
+      </div>
       </div>
     </section>
   );
