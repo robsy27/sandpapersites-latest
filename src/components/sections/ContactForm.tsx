@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
+import { note, play } from "@/lib/sound";
 
 /**
  * Frontend-only contact form. No backend is wired up yet — on submit it
@@ -97,7 +98,16 @@ async function submitEnquiry(
 }
 
 export function ContactForm() {
-  const [values, setValues] = useState<Values>(emptyValues);
+  /* Arriving from the website check (/contact?site=…), the address is
+     already in the message. The message is the last question, so it is not
+     in the first render and this cannot cause a hydration mismatch. */
+  const [values, setValues] = useState<Values>(() => {
+    if (typeof window === "undefined") return emptyValues;
+    const site = new URLSearchParams(window.location.search).get("site");
+    return site
+      ? { ...emptyValues, message: `I ran the free website check on ${site.slice(0, 200)} and would like to know what it would take to fix it.` }
+      : emptyValues;
+  });
   const [errors, setErrors] = useState<Errors>({});
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
   const [status, setStatus] = useState<
@@ -127,6 +137,8 @@ export function ContactForm() {
   }, [stepChange]);
 
   const goTo = (next: number) => {
+    /* A note per question, rising as the form nears the end. */
+    if (next > step) note(next * 2);
     setStep(next);
     setStepChange((n) => n + 1);
   };
@@ -137,6 +149,7 @@ export function ContactForm() {
     setTouched((previous) => ({ ...previous, [current]: true }));
     setErrors((previous) => ({ ...previous, [current]: nextErrors[current] }));
     if (nextErrors[current]) {
+      play("error");
       document.getElementById(current === "businessType" ? "businessType-group" : current)?.focus();
       return;
     }
@@ -189,10 +202,16 @@ export function ContactForm() {
     setErrors(nextErrors);
     setTouched({ name: true, email: true, businessType: true, message: true });
 
-    const errorFields = Object.keys(nextErrors) as Field[];
+    const errorFields = (Object.keys(nextErrors) as Field[]).filter((f) => nextErrors[f]);
     if (errorFields.length > 0) {
-      /* Multiple errors: focus the linked summary. Single: focus the field. */
-      pendingFocus.current = errorFields.length > 1 ? "summary" : errorFields[0];
+      play("error");
+      /* Take them back to the first question that needs fixing. */
+      const first = steps.findIndex((f) => nextErrors[f]);
+      if (first !== step) {
+        goTo(first);
+        return;
+      }
+      pendingFocus.current = errorFields[0];
       setSubmitAttempt((count) => count + 1);
       return;
     }
@@ -200,6 +219,7 @@ export function ContactForm() {
     setStatus("sending");
     try {
       await submitEnquiry(values, company);
+      play("chime");
       setStatus("sent");
     } catch (cause) {
       if (cause instanceof NotConfiguredError) {

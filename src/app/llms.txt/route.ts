@@ -1,5 +1,7 @@
 import { site } from "@/content/site";
 import { areas } from "@/content/areas";
+import { trades } from "@/content/trades";
+import { guides } from "@/content/guides";
 import { plans } from "@/content/pricing";
 import { faqs } from "@/content/faqs";
 import { projects } from "@/content/portfolio";
@@ -81,6 +83,11 @@ ${work}
 - ${site.url}/about — who runs it
 - ${site.url}/contact — enquiry form and FAQs
 ${areas.map((a) => `- ${site.url}/${a.slug} — websites in ${a.place}`).join("\n")}
+${trades.map((t) => `- ${site.url}/websites-for/${t.slug} — websites for ${t.plural}`).join("\n")}
+- ${site.url}/website-check — free website check (Google PageSpeed, mobile)
+- ${site.url}/compare — website builder vs agency vs Sandpaper Sites
+- ${site.url}/getting-started — what a client needs to provide
+${guides.map((g) => `- ${site.url}/guides/${g.slug} — guide: ${g.title}`).join("\n")}
 
 ## Contact
 

@@ -6,6 +6,7 @@ import { Atmosphere } from "@/components/premium/Atmosphere";
 import { IntroLoader } from "@/components/premium/IntroLoader";
 import { PointerEffects } from "@/components/premium/PointerEffects";
 import { PageTransition } from "@/components/premium/PageTransition";
+import { MobileActionBar } from "@/components/premium/MobileActionBar";
 import { Choreography } from "@/components/chrome/Choreography";
 import { ModeWatcher } from "@/components/chrome/ModeWatcher";
 
@@ -49,6 +50,7 @@ export default function SiteLayout({
         {children}
       </main>
       <Footer />
+      <MobileActionBar />
 
       {/* Film grain over the whole viewport. soft-light rather than
           overlay: over a saturated teal, overlay pushed the highlights warm

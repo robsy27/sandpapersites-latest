@@ -19,7 +19,7 @@ export function HighStreet() {
             <Reveal>
               <div className="relative">
                 <div className="hud-corners absolute -inset-3" aria-hidden="true" />
-                <div className="img-reveal relative aspect-[4/3] overflow-hidden">
+                <div data-ripple className="img-reveal relative aspect-[4/3] overflow-hidden">
                   <Image
                     src="/images/graded/high-street.jpg"
                     alt="A black-and-white timber-framed building in Whitchurch with a traditional gold-lettered shopfront"

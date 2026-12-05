@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { currentTier } from "@/lib/mode";
+import { play } from "@/lib/sound";
 
 /**
  * A figure like "£495" whose digits roll up into place, each one a column
@@ -31,9 +32,17 @@ export function Odometer({ value, className }: { value: string; className?: stri
       ([entry]) => {
         if (!entry.isIntersecting) return;
         strips.forEach((strip, i) => {
+          const delay = (strips.length - i) * 120;
+          const digit = Number(strip.dataset.digit);
           strip.style.transition = "";
-          strip.style.transitionDelay = `${(strips.length - i) * 120}ms`;
-          strip.style.transform = `translateY(-${Number(strip.dataset.digit) * 10}%)`;
+          strip.style.transitionDelay = `${delay}ms`;
+          strip.style.transform = `translateY(-${digit * 10}%)`;
+          /* A tiny click for each number rolling past, bunched at the start
+             and spreading out as the column slows, like the easing. */
+          for (let n = 1; n <= digit; n++) {
+            const t = 1 - Math.cbrt(1 - n / (digit + 0.5));
+            window.setTimeout(() => play("digit"), delay + t * 1500);
+          }
         });
         observer.disconnect();
       },

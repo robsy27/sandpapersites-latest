@@ -690,3 +690,15 @@ html.has-cursor :is(input, textarea, select, [contenteditable="true"]) {
   color: var(--color-bone);
   white-space: nowrap;
 }
+
+/* The website check's scan: a band of teal light running down the page. */
+.scan-line {
+  top: -6rem;
+  animation: scan-line 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scan-line {
+  to { top: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-line { animation: none; display: none; }
+}

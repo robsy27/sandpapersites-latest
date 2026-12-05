@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { booking, navLinks, site } from "@/content/site";
 import { areas } from "@/content/areas";
+import { trades } from "@/content/trades";
 import { Icon } from "@/components/ui/Icon";
 import { Frame } from "@/components/premium/Frame";
 import { FooterMark } from "@/components/premium/FooterMark";
@@ -16,7 +17,7 @@ const linkClass =
  */
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-ink">
+    <footer className="relative overflow-hidden border-t border-line bg-ink pb-20 md:pb-0">
       <Frame>
         <div className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
           <div className="lg:col-span-6">
@@ -45,7 +46,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-10 border-t border-line py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_minmax(15.5rem,1.2fr)]">
+        <div className="grid gap-10 border-t border-line py-12 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1fr_minmax(15.5rem,1.2fr)]">
           <div>
             <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Pages</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6">
@@ -55,6 +56,23 @@ export function Footer() {
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClass}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Resources</h2>
+            <ul className="mt-4">
+              {[
+                ["/website-check", "Free website check"],
+                ["/guides", "Guides"],
+                ["/compare", "Builder vs agency vs me"],
+                ["/getting-started", "What I'll need from you"],
+                ...trades.map((t) => [`/websites-for/${t.slug}`, `Websites for ${t.plural}`] as [string, string]),
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className={linkClass}>{label}</Link>
                 </li>
               ))}
             </ul>

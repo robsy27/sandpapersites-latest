@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "@/lib/motion";
 import { currentTier } from "@/lib/mode";
+import { play } from "@/lib/sound";
 import { Frame, Eyebrow } from "./Frame";
 import { SplitLines } from "./SplitLines";
 import { Reveal } from "@/components/ui/Reveal";
@@ -46,6 +47,7 @@ export function HorizontalGallery({
     if (!section || !pinned || !track) return;
     const { gsap, ScrollTrigger } = motion();
 
+    let lastFrame = -2;
     const ctx = gsap.context(() => {
       const distance = () => track.scrollWidth - window.innerWidth;
       gsap.to(track, {
@@ -57,6 +59,20 @@ export function HorizontalGallery({
           end: () => `+=${distance()}`,
           pin: pinned,
           scrub: 0.6,
+          /* A soft click as each photograph crosses the middle of the
+             screen, like a projector advancing a frame. */
+          onUpdate: () => {
+            const mid = window.innerWidth / 2;
+            let nearest = -1;
+            track.querySelectorAll("figure").forEach((fig, i) => {
+              const r = fig.getBoundingClientRect();
+              if (r.left <= mid && r.right >= mid) nearest = i;
+            });
+            if (nearest !== -1 && nearest !== lastFrame) {
+              if (lastFrame !== -2) play("frame");
+              lastFrame = nearest;
+            }
+          },
           invalidateOnRefresh: true,
           anticipatePin: 1,
         },
@@ -104,6 +120,7 @@ export function HorizontalGallery({
         {photos.map((photo, index) => (
           <figure
             key={photo.src}
+            data-ripple
             className={`relative h-[58svh] max-h-[34rem] shrink-0 snap-start overflow-hidden border border-line lg:h-[56svh] lg:max-h-none ${
               photo.wide ? "w-[86vw] sm:w-[60vw] lg:w-[44vw]" : "w-[72vw] sm:w-[40vw] lg:w-[26vw]"
             }`}

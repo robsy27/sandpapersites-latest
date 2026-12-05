@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Scene } from "@/components/ui/Scene";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { CollapsibleCard } from "@/components/ui/CollapsibleCard";
 import { Icon } from "@/components/ui/Icon";
@@ -13,6 +14,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { BreadcrumbSchema } from "@/components/layout/StructuredData";
 import { ButtonLink } from "@/components/ui/Button";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { SandSlider } from "@/components/premium/SandSlider";
 
 /** Pre-render every project at build time. */
 export function generateStaticParams() {
@@ -145,6 +147,21 @@ export default async function ProjectPage({
         </Container>
       </section>
 
+      {/* Drag to sand the plan into the finished site. Only for a live
+          project with a real desktop screenshot of its home page. */}
+      {!project.concept && project.homeScreenshot && (
+        <Section tone="deep">
+          <SectionHeading
+            eyebrow="From plan to finished"
+            title="Sand it smooth."
+            lead="Every site starts as a plan of boxes and lines. Drag the handle to sand the plan away and see what it became."
+          />
+          <div className="mt-12">
+            <SandSlider src={project.homeScreenshot} alt={`The finished home page of the ${project.name} website`} />
+          </div>
+        </Section>
+      )}
+
       {/* The brief.
           Was a 5/7 split with nothing but two words in the left column, which
           left a large hole beside a single paragraph. The heading now sits
@@ -214,6 +231,22 @@ export default async function ProjectPage({
               </Reveal>
             ))}
           </div>
+        </Section>
+      )}
+
+      {/* Results: only real, sourced figures, and only once they exist. */}
+      {project.results && project.results.length > 0 && (
+        <Section>
+          <SectionHeading eyebrow="Results" title="What changed." />
+          <ul className="mt-14 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            {project.results.map((result) => (
+              <li key={result.label} className="bg-ink p-8 sm:p-10">
+                <p className="font-display text-6xl font-light tracking-[-0.04em] text-accent tabular-nums">{result.value}</p>
+                <p className="mt-4 text-base text-bone">{result.label}</p>
+                <p className="mt-2 font-mono text-[10px] tracking-[0.2em] text-bone-dim uppercase">{result.source}</p>
+              </li>
+            ))}
+          </ul>
         </Section>
       )}
 

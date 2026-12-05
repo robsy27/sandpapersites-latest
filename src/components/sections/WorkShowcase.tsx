@@ -109,7 +109,7 @@ export function WorkShowcase() {
               {/* Middle layer: inside the cafe. */}
               <div data-layer="photo" className="absolute bottom-[2%] left-0 w-[52%]">
                 <Reveal delay={150}>
-                  <div className="img-reveal relative aspect-[1040/1300] overflow-hidden border border-line-strong">
+                  <div data-ripple className="img-reveal relative aspect-[1040/1300] overflow-hidden border border-line-strong">
                     <Image
                       src={project.image ?? "/images/work-dans-cafe.jpg"}
                       alt={project.imageAlt ?? "Inside Dan's Cafe"}

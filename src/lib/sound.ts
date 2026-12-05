@@ -15,9 +15,16 @@
  *   close  — the menu closing (the same, falling)
  *   sand   — the cursor sanding the hero photograph, louder the faster
  *            it moves
+ *   whoosh — the page-change panel sweeping over
+ *   digit  — a price digit rolling past (very short, very quiet)
+ *   note   — a soft mallet note at a step of a pentatonic scale: the menu
+ *            links going down, and each question in the contact form
+ *   chime  — the contact form sent
+ *   frame  — a gallery photograph sliding past the middle of the screen
+ *   error  — a low, gentle tone when an answer needs fixing
  */
 
-export type SoundName = "tick" | "click" | "open" | "close";
+export type SoundName = "tick" | "click" | "open" | "close" | "whoosh" | "digit" | "chime" | "frame" | "error";
 
 const STORAGE_KEY = "sps-sound";
 export const SOUND_EVENT = "sps:sound-change";
@@ -135,7 +142,46 @@ export function play(name: SoundName) {
     case "close":
       noiseBurst(c, { duration: 0.45, type: "bandpass", from: 2400, to: 380, q: 1.4, peak: 0.1 });
       break;
+    case "whoosh":
+      noiseBurst(c, { duration: 0.7, type: "lowpass", from: 300, to: 3800, q: 0.9, peak: 0.13 });
+      break;
+    case "digit":
+      noiseBurst(c, { duration: 0.018, type: "highpass", from: 6500, to: 8000, q: 0.8, peak: 0.035 });
+      break;
+    case "chime":
+      /* A major triad, rolled upwards: a small "done". */
+      [523.25, 659.25, 783.99].forEach((f, i) =>
+        window.setTimeout(() => mallet(c, f, 0.9, 0.09), i * 90),
+      );
+      break;
+    case "frame":
+      noiseBurst(c, { duration: 0.05, type: "bandpass", from: 1800, to: 1200, q: 3, peak: 0.07 });
+      tone(c, { from: 180, to: 120, duration: 0.06, peak: 0.05 });
+      break;
+    case "error":
+      tone(c, { from: 196, to: 174, duration: 0.28, peak: 0.12 });
+      break;
   }
+}
+
+/* A soft mallet: a sine with a quick attack and a long fall, plus a
+   quieter octave above for a touch of brightness. */
+function mallet(c: AudioContext, freq: number, duration: number, peak: number) {
+  tone(c, { from: freq, to: freq * 0.998, duration, peak });
+  tone(c, { from: freq * 2, to: freq * 2, duration: duration * 0.4, peak: peak * 0.25 });
+}
+
+/* C major pentatonic from C5: no two neighbours clash, so any run of
+   notes sounds intended. */
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+/** A note at `step` of the scale (0 is the lowest). */
+export function note(step: number) {
+  if (!enabled) return;
+  const c = ensure();
+  if (!c || !master) return;
+  if (c.state === "suspended") void c.resume();
+  mallet(c, SCALE[Math.max(0, Math.min(SCALE.length - 1, step))], 0.55, 0.07);
 }
 
 /** Called as the cursor sands: `speed` in pixels per event, roughly. */

@@ -230,3 +230,40 @@ export function BrandSchema() {
     />
   );
 }
+
+/** A guide, as an Article written by Tom and published by the business. */
+export function ArticleSchema({
+  title,
+  description,
+  path,
+  published,
+  updated,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  published: string;
+  updated: string;
+}) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: title,
+    description,
+    url: `${site.url}${path}`,
+    mainEntityOfPage: `${site.url}${path}`,
+    datePublished: published,
+    dateModified: updated,
+    inLanguage: "en-GB",
+    image: `${site.url}/opengraph-image`,
+    author: { "@id": `${site.url}/#tom` },
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}

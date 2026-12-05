@@ -5,6 +5,7 @@ import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { PriceLine } from "@/components/sections/PriceLine";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
 import { HighStreet } from "@/components/sections/HighStreet";
+import { CheckTeaser } from "@/components/sections/CheckTeaser";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { CurveDivider } from "@/components/premium/CurveDivider";
@@ -41,6 +42,7 @@ export default function HomePage() {
       <WorkShowcase />
       <WhyChooseUs />
       <HighStreet />
+      <CheckTeaser />
       <CurveDivider flip />
       <PriceLine />
       <Testimonials />

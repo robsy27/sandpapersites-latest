@@ -17,6 +17,14 @@ import { currentTier } from "@/lib/mode";
  *            approaches and spring back when it leaves.
  *   Tilt     Elements marked data-tilt turn slightly towards the pointer in
  *            3D, with a soft highlight under it (styles in globals.css).
+ *   Scramble The small spaced-capital labels (Space Mono) decode themselves
+ *            when the pointer arrives: random characters settling left to
+ *            right into the real word. Only the text node's value changes,
+ *            so React's own copy of the text is never replaced.
+ *   Ripple   Photographs marked data-ripple wobble like water under a
+ *            moving pointer, more the faster it moves, then settle. An SVG
+ *            displacement filter, applied only to the photo being touched
+ *            and removed again once it is still.
  *
  * Touch screens and reduced motion get none of it, and keep the normal
  * system cursor.
@@ -51,6 +59,66 @@ export function PointerEffects() {
 
     let magnet: HTMLElement | null = null;
     let tilt: HTMLElement | null = null;
+
+    /* --- Scramble ------------------------------------------------------ */
+    const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#*+";
+    const running = new WeakSet<Element>();
+    const scramble = (el: HTMLElement) => {
+      /* The label's own words: its longest direct text node. Labels often
+         also hold a decorative line or a separator span, left untouched. */
+      const node = Array.from(el.childNodes)
+        .filter((n) => n.nodeType === Node.TEXT_NODE && (n.nodeValue ?? "").trim().length > 1)
+        .sort((a, b) => (b.nodeValue ?? "").length - (a.nodeValue ?? "").length)[0];
+      if (running.has(el) || !node) return;
+      const original = node.nodeValue ?? "";
+      if (original.trim().length < 2 || original.length > 48) return;
+      running.add(el);
+      const start = performance.now();
+      const duration = 380 + original.length * 12;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / duration);
+        const settled = Math.floor(t * original.length);
+        let out = "";
+        for (let i = 0; i < original.length; i++) {
+          const ch = original[i];
+          out += i < settled || ch === " " || ch === "·" || ch === "/" ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+        }
+        node.nodeValue = out;
+        if (t < 1) requestAnimationFrame(step);
+        else {
+          node.nodeValue = original;
+          running.delete(el);
+        }
+      };
+      requestAnimationFrame(step);
+    };
+    const isLabel = (el: Element | null): el is HTMLElement => {
+      if (!el || !(el instanceof HTMLElement) || el.closest("[data-no-scramble]")) return false;
+      const cs = getComputedStyle(el);
+      return cs.textTransform === "uppercase" && /Space Mono/i.test(cs.fontFamily);
+    };
+
+    /* --- Ripple -------------------------------------------------------- */
+    const turbulence = document.getElementById("sps-ripple-noise");
+    const displace = document.getElementById("sps-ripple-map");
+    let rippleEl: HTMLElement | null = null;
+    let energy = 0;
+    let rippleFrame = 0;
+    let lastPX = 0;
+    let lastPY = 0;
+    const rippleLoop = (now: number) => {
+      energy *= 0.92;
+      const f = 0.009 + Math.sin(now / 900) * 0.002;
+      turbulence?.setAttribute("baseFrequency", `${f.toFixed(4)} ${(f * 1.6).toFixed(4)}`);
+      displace?.setAttribute("scale", energy.toFixed(2));
+      if (energy < 0.3 && rippleEl) {
+        rippleEl.style.filter = "";
+        rippleEl = null;
+        rippleFrame = 0;
+        return;
+      }
+      rippleFrame = requestAnimationFrame(rippleLoop);
+    };
 
     const setState = (target: Element | null) => {
       const custom = target?.closest<HTMLElement>("[data-cursor]");
@@ -91,6 +159,20 @@ export function PointerEffects() {
       }
       const target = e.target as Element;
       setState(target);
+
+      /* Ripple: feed energy from pointer speed into the touched photo. */
+      const r = target.closest<HTMLElement>("[data-ripple]");
+      const speed = Math.hypot(x - lastPX, y - lastPY);
+      lastPX = x;
+      lastPY = y;
+      if (r && turbulence && displace) {
+        if (rippleEl && rippleEl !== r) rippleEl.style.filter = "";
+        rippleEl = r;
+        r.style.filter = "url(#sps-ripple)";
+        energy = Math.min(26, energy + speed * 0.35);
+        turbulence.setAttribute("seed", String(Math.round((x + y) / 40)));
+        if (!rippleFrame) rippleFrame = requestAnimationFrame(rippleLoop);
+      }
 
       /* Magnetic pull, strongest at the centre of the element. */
       const m = target.closest<HTMLElement>("[data-magnetic]");
@@ -144,7 +226,14 @@ export function PointerEffects() {
     };
     frame = requestAnimationFrame(loop);
 
+    const onOver = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const el = e.target as Element;
+      if (isLabel(el)) scramble(el);
+    };
+
     document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerover", onOver, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("pointerup", onUp);
@@ -152,6 +241,8 @@ export function PointerEffects() {
       cancelAnimationFrame(frame);
       root.classList.remove("has-cursor");
       document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerover", onOver);
+      cancelAnimationFrame(rippleFrame);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("pointerup", onUp);
@@ -160,6 +251,13 @@ export function PointerEffects() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[300] hidden full:block">
+      {/* The ripple filter, shared by every photo; only one uses it at a time. */}
+      <svg width="0" height="0" className="absolute">
+        <filter id="sps-ripple" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence id="sps-ripple-noise" type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="2" seed="2" result="noise" />
+          <feDisplacementMap id="sps-ripple-map" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
       <div
         ref={ringRef}
         className="cursor-ring absolute top-0 left-0 opacity-0 transition-opacity duration-300"

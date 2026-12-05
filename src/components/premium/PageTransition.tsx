@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { currentTier } from "@/lib/mode";
+import { play } from "@/lib/sound";
 
 /**
  * Moving between pages: a dark panel with the logo mark sweeps up over the
@@ -35,6 +36,7 @@ export function PageTransition() {
       if (/\.(html|pdf|xml|txt)$/.test(url.pathname)) return;
 
       e.preventDefault();
+      play("whoosh");
       setPhase("cover");
       window.setTimeout(() => router.push(url.pathname + url.search + url.hash), 420);
       window.clearTimeout(fallback.current);

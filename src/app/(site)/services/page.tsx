@@ -13,6 +13,8 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { CollapsibleCard } from "@/components/ui/CollapsibleCard";
 import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
+import { servicesFaqs } from "@/content/servicesFaqs";
+import { FaqSchema } from "@/components/layout/StructuredData";
 
 export const metadata: Metadata = {
   title: "Website Design Services & Pricing",
@@ -236,6 +238,35 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
+      </Section>
+
+      {/* Questions about price and packages. Marked up as FAQPage here only;
+          the general questions live on Contact. */}
+      <FaqSchema faqs={servicesFaqs} />
+      <Section tone="deep">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading eyebrow="Questions" title="What people ask about price." />
+          </div>
+          <div className="lg:col-span-8">
+            <ul className="border-t border-line">
+              {servicesFaqs.map((faq, index) => (
+                <Reveal as="li" key={faq.question} delay={index * 50} className="border-b border-line">
+                  <details className="group">
+                    <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg text-bone transition-colors hover:text-accent sm:text-xl [&::-webkit-details-marker]:hidden">
+                      {faq.question}
+                      <span aria-hidden="true" className="relative size-4 shrink-0">
+                        <span className="absolute top-1/2 left-0 h-px w-4 bg-accent" />
+                        <span className="absolute top-0 left-1/2 h-4 w-px bg-accent transition-transform duration-500 group-open:rotate-90" />
+                      </span>
+                    </summary>
+                    <p className="max-w-[44rem] pb-6 text-[0.9375rem] leading-relaxed text-mist-300">{faq.answer}</p>
+                  </details>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </div>
       </Section>
 
       <FinalCta

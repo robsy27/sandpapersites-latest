@@ -21,6 +21,15 @@ export type Project = {
   preview?: "cafe" | "trades" | "salon";
   /** Photograph under /public. Falls back to the illustrated Scene if absent. */
   image?: string;
+  /**
+   * Real, measured results, shown on the case study only when present, and
+   * only with the client's agreement. Each needs its source and period, e.g.
+   * { value: "1,240", label: "Google searches showing the cafe", source:
+   * "Google Business Profile, Oct 2026" }. Never estimate or round up.
+   */
+  results?: { value: string; label: string; source: string }[];
+  /** A real desktop screenshot of the live home page, for the sand slider. */
+  homeScreenshot?: string;
   /** Describes the photograph for screen readers and when it fails to load. */
   imageAlt?: string;
   /**
@@ -47,6 +56,7 @@ export const projects: Project[] = [
     sector: "Café — Whitchurch, Shropshire",
     scene: "cafe",
     image: "/images/work-dans-cafe.jpg",
+    homeScreenshot: "/images/hero-screen-danscafe.jpg",
     imageAlt:
       "Inside Dan's Cafe: a window bar lined with wooden stools under pendant bulbs, plants along the sill and the coffee board behind",
     preview: "cafe",

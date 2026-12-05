@@ -6,6 +6,7 @@ import Link from "next/link";
 import { cn } from "@/lib/cn";
 import { booking, site } from "@/content/site";
 import { areas } from "@/content/areas";
+import { note } from "@/lib/sound";
 
 /** Everything the menu lists, with the line under each and its photograph. */
 export const menuItems = [
@@ -134,7 +135,12 @@ export function MenuOverlay({
                   <Link
                     href={item.href}
                     onClick={onClose}
-                    onMouseEnter={() => setHovered(index)}
+                    onMouseEnter={() => {
+                      setHovered(index);
+                      /* Each link a step higher, like running a finger
+                         down a row of keys. */
+                      note(index);
+                    }}
                     onFocus={() => setHovered(index)}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className="group flex items-center justify-between gap-6 py-2.5 sm:py-3"
@@ -179,7 +185,7 @@ export function MenuOverlay({
               download. */}
           <div className="relative hidden min-h-[26rem] lg:block">
             <div className="hud-corners absolute -inset-3" aria-hidden="true" />
-            <div className="relative h-full overflow-hidden">
+            <div data-ripple className="relative h-full overflow-hidden">
               {menuItems.map((item, index) => (
                 <Image
                   key={item.href}
@@ -208,7 +214,7 @@ export function MenuOverlay({
           </div>
         </div>
 
-        <div className="grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Email</p>
             <a href={`mailto:${site.email}`} className="mt-1.5 inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent">
@@ -230,6 +236,17 @@ export function MenuOverlay({
             >
               {booking.label}
             </a>
+          </div>
+          <div>
+            <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Free tools</p>
+            <p className="mt-1.5 flex flex-wrap gap-x-4">
+              <Link href="/website-check" onClick={onClose} className="inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent">
+                Website check
+              </Link>
+              <Link href="/guides" onClick={onClose} className="inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent">
+                Guides
+              </Link>
+            </p>
           </div>
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Areas</p>

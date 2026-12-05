@@ -29,6 +29,7 @@ export function PhotoFrame({
         className="absolute -inset-6 rounded-[2rem] bg-accent/10 blur-3xl"
       />
       <div
+        data-ripple
         className="relative overflow-hidden border border-line-strong bg-ink-2 shadow-2xl shadow-black/50"
         style={{ aspectRatio: ratio }}
       >

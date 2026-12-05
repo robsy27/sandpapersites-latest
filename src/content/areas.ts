@@ -234,6 +234,158 @@ export const areas: Area[] = [
     close:
       "Same fees as anywhere else \u2014 a one-off build fee from \u00a3495, hosting from \u00a325 a month, and edits quoted before any work starts. Being in the town does not cost you extra; it just means I can meet you in person.",
   },
+  {
+    slug: "websites-market-drayton",
+    kind: "town",
+    place: "Market Drayton",
+    video: "/video/shrewsbury.mp4",
+    towns: ["Market Drayton", "Hodnet", "Cheswardine", "Woore", "Child's Ercall", "Loggerheads"],
+    title: "Website Design in Market Drayton",
+    description:
+      "Affordable custom websites for small businesses in Market Drayton and the villages around it. Built, hosted and looked after by one person based just up the road in Whitchurch.",
+    eyebrow: "Market Drayton",
+    heading: "Websites for Market Drayton businesses, from just up the road.",
+    lead: "A proper website for a market-town business, built and looked after by someone local enough to come and see you, at a price that makes sense for a small business.",
+    context: [
+      "Market Drayton is a working market town on the edge of Shropshire, close to the Staffordshire border, and best known as the home of gingerbread. Its trade comes from the town itself and from a wide spread of villages and farms around it, which means a lot of customers are searching from a distance before they decide whether a trip in is worth it.",
+      "That makes the basics matter more than anything clever. Are you open, what do you do, where are you, and can I park? A site that answers those quickly on a phone wins the visitor who would otherwise have stayed at home or driven to a bigger town.",
+      "The Shropshire Union Canal runs right past the town, and boaters and walkers passing through search on their phones for somewhere to eat, stay or stock up. A business that shows up properly in that moment picks up trade its competitors never knew was there.",
+    ],
+    needs: [
+      {
+        title: "Shops and food on the high street",
+        body: "Independents competing with supermarkets and online. A clear site that says what you stock, when you are open and why it is worth coming in.",
+      },
+      {
+        title: "Trades covering the villages",
+        body: "Builders, plumbers and electricians working across a wide rural patch. The villages you cover, written out, so you appear when someone searches the trade and their village.",
+      },
+      {
+        title: "Canal and visitor trade",
+        body: "Pubs, cafés and places to stay that visitors find on a phone. Menus, hours and directions that are always current.",
+      },
+      {
+        title: "Farm and rural businesses",
+        body: "Farm shops, contractors and rural services that need to look established online without paying agency prices.",
+      },
+    ],
+    close:
+      "The same fees as everywhere: a one-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. And since Market Drayton is close to Whitchurch, I can come and see you in person.",
+  },
+  {
+    slug: "websites-wem",
+    kind: "town",
+    place: "Wem",
+    video: "/video/shrewsbury.mp4",
+    towns: ["Wem", "Prees", "Clive", "Loppington", "Lee Brockhurst", "Whixall"],
+    title: "Website Design in Wem",
+    description:
+      "Affordable custom websites for small businesses in Wem and the villages of north Shropshire. Built, hosted and looked after by one person a few miles away in Whitchurch.",
+    eyebrow: "Wem",
+    heading: "Websites for Wem businesses, by someone a few miles away.",
+    lead: "Wem is close enough to Whitchurch that I can sit down with you and talk it through. A proper site, a fair price, and the same person looking after it afterwards.",
+    context: [
+      "Wem is a small north Shropshire market town, known for its connection to the sweet pea, which was developed here by the Victorian grower Henry Eckford. It is the kind of town where most businesses are run by their owners, and where a lot of custom comes from people who already know you.",
+      "The customers who do not know you yet are searching on their phones, and in a town this size there are usually only a handful of businesses in any one trade. That is good news: a clear, quick site that names Wem and the villages around it can win that search outright.",
+      "Plenty of businesses here run on a Facebook page or word of mouth, and that works until a new customer looks you up and finds nothing they can use. A simple site with your services, your hours and your number fixes that without becoming another job for you.",
+    ],
+    needs: [
+      {
+        title: "Owner-run shops and services",
+        body: "Small independents that need to be easy to find and easy to contact, without paying for more than they need.",
+      },
+      {
+        title: "Trades across north Shropshire",
+        body: "Tradespeople covering Wem, Prees, Whixall and the villages between, who need their area and their work shown clearly.",
+      },
+      {
+        title: "Health, beauty and fitness",
+        body: "Salons, therapists and instructors whose clients want to see prices and book without ringing.",
+      },
+      {
+        title: "Clubs, venues and local events",
+        body: "Places that need dates, details and directions in one place people can actually find.",
+      },
+    ],
+    close:
+      "One-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. No travel charge for coming out to Wem.",
+  },
+  {
+    slug: "websites-nantwich",
+    kind: "town",
+    place: "Nantwich",
+    video: "/video/chester.mp4",
+    towns: ["Nantwich", "Crewe", "Audlem", "Wybunbury", "Wrenbury", "Acton"],
+    title: "Website Design in Nantwich",
+    description:
+      "Affordable custom websites for small businesses in Nantwich and south Cheshire. Built, hosted and looked after by one person, without Cheshire agency prices.",
+    eyebrow: "Nantwich",
+    heading: "Websites for Nantwich businesses that hold their own.",
+    lead: "Nantwich has a busy, high-standard independent scene. A site that looks the part, built by someone just over the border, at a price a small business can justify.",
+    context: [
+      "Nantwich is an old Cheshire salt town, famous for the black-and-white timber-framed buildings put up after a great fire in the sixteenth century, and these days for its independent shops, cafés and its food festival. Visitors come for exactly that, and they research before they arrive.",
+      "That raises the bar. In a town where the shopfronts are this good, a dated or hurried website is noticed, and it costs you the visit before anyone walks through the door. Plenty of local businesses have strong reviews on Google, so the site has to look at least as good as the competition.",
+      "With Crewe next door and agencies within easy reach in Chester and Manchester, there is no shortage of people to build a site. The gap is the middle: a custom site, built properly and looked after afterwards, at a figure that suits an independent.",
+    ],
+    needs: [
+      {
+        title: "Independent shops and boutiques",
+        body: "Retailers who need a site as considered as their shopfront, showing what makes them worth the trip.",
+      },
+      {
+        title: "Food, drink and hospitality",
+        body: "Cafés, restaurants and bars where menus, hours and booking have to be right every time.",
+      },
+      {
+        title: "Health, beauty and wellbeing",
+        body: "Salons, clinics and studios competing on quality, where clients want to see the work and book online.",
+      },
+      {
+        title: "Trades and services across south Cheshire",
+        body: "Tradespeople covering Nantwich, Crewe and the villages, who need their area and reviews shown clearly.",
+      },
+    ],
+    close:
+      "The same fees as everywhere: a one-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. Nantwich is a short drive from Whitchurch, so meeting in person is easy.",
+  },
+  {
+    slug: "websites-oswestry",
+    kind: "town",
+    place: "Oswestry",
+    video: "/video/shrewsbury.mp4",
+    towns: ["Oswestry", "Gobowen", "St Martins", "Ellesmere", "Llanymynech", "Whittington"],
+    title: "Website Design in Oswestry",
+    description:
+      "Affordable custom websites for small businesses in Oswestry and the Welsh border. Built, hosted and looked after by one person in north Shropshire.",
+    eyebrow: "Oswestry",
+    heading: "Websites for Oswestry businesses on both sides of the border.",
+    lead: "A border town draws customers from England and Wales. A clear, fast site that names the places you serve, built and looked after by one person in north Shropshire.",
+    context: [
+      "Oswestry sits right on the Welsh border, an old market town with one of the best-known Iron Age hillforts in the country on its doorstep. Its catchment runs well into Wales as well as across north Shropshire, so many businesses here serve customers from a wider area than the town itself.",
+      "That shapes how people find you. Someone in a Welsh village searching for a tradesperson or a salon may search by the nearest town, or by their own village. A site that names the places you actually cover, on both sides of the border, catches both.",
+      "It also means plenty of customers are travelling in, which puts the practical questions first: when are you open, where do I park, and is it worth the drive. Answer those quickly on a phone and you win the visit.",
+    ],
+    needs: [
+      {
+        title: "Trades covering a wide area",
+        body: "Tradespeople working across north Shropshire and into Wales, who need every town and village they cover written out.",
+      },
+      {
+        title: "Town-centre shops and cafés",
+        body: "Independents that need to give people a reason to come into town rather than shop online.",
+      },
+      {
+        title: "Rural and agricultural services",
+        body: "Contractors, farm shops and rural businesses that need to look established without agency prices.",
+      },
+      {
+        title: "Health, fitness and beauty",
+        body: "Clinics, gyms and salons where clients want to check prices and book before they travel in.",
+      },
+    ],
+    close:
+      "One-off build fee, a small monthly cost for hosting, and edits quoted before any work starts, wherever you are on the border.",
+  },
 ];
 
 export function getArea(slug: string): Area | undefined {

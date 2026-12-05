@@ -55,6 +55,7 @@ export function PhotoMosaic({
             )}
           >
             <figure
+              data-ripple
               className={cn(
                 "relative h-full overflow-hidden border border-line bg-ink-2",
                 /* Single column: fix a shape for each. From md up, the grid
