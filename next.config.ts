@@ -40,6 +40,38 @@ const nextConfig: NextConfig = {
     const isDev = process.env.NODE_ENV === "development";
 
     return [
+      /* Security headers on every response. Hostinger's own CDN adds only
+         upgrade-insecure-requests, so these are the site's:
+
+           HSTS          browsers only ever use HTTPS for this domain
+           nosniff       files are never run as a type they were not sent as
+           frame rules   the site cannot be framed by another site, which is
+                         what clickjacking needs
+           Referrer      other sites see only the domain a visitor came from
+           Permissions   camera, microphone, location and payment APIs are
+                         switched off, since the site uses none of them
+           CSP           no plugins, no <base> hijacking, forms only post
+                         back to this site. Scripts are not restricted here:
+                         the site's small inline scripts (the motion-tier
+                         stamp, structured data) would need per-request
+                         nonces, which a fully static site cannot give. */
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'",
+          },
+        ],
+      },
       {
         source: "/_next/static/:path*",
         headers: [

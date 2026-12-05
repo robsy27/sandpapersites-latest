@@ -36,10 +36,20 @@ function asString(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
 
+/* For values that end up in an email header (the subject line): a line
+   break there could be used to smuggle extra headers in, so they are
+   flattened to spaces. */
+function asLine(value: unknown, max: number): string {
+  return asString(value, max).replace(/[\r\n\t]+/g, " ");
+}
+
+/* Anything bigger than this is not a genuine enquiry. */
+const MAX_BODY_BYTES = 20_000;
+
 function validate(body: Payload) {
-  const name = asString(body.name, 120);
-  const email = asString(body.email, 200);
-  const businessType = asString(body.businessType, 120);
+  const name = asLine(body.name, 120);
+  const email = asLine(body.email, 200);
+  const businessType = asLine(body.businessType, 120);
   const message = asString(body.message, 4000);
 
   const errors: Record<string, string> = {};
@@ -71,7 +81,15 @@ function rateLimited(ip: string) {
 export async function POST(request: Request) {
   let body: Payload;
   try {
-    body = await request.json();
+    const declared = Number(request.headers.get("content-length") ?? 0);
+    if (declared > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "too_large" }, { status: 413 });
+    }
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return NextResponse.json({ error: "too_large" }, { status: 413 });
+    }
+    body = JSON.parse(raw) as Payload;
   } catch {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
