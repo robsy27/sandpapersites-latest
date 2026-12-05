@@ -7,29 +7,30 @@ type Size = "md" | "lg";
 
 /* Every target clears 44px height; focus ring is never removed. */
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium " +
-  "transition-all duration-200 ease-out cursor-pointer select-none " +
+  "group/btn inline-flex items-center justify-center gap-3 rounded-none font-mono uppercase " +
+  "tracking-[0.16em] transition-[background-color,border-color,color,transform] duration-300 ease-out " +
+  "cursor-pointer select-none " +
   "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent " +
   "disabled:cursor-not-allowed disabled:opacity-50 touch-manipulation";
 
+/* Square edges and small spaced capitals: the redesign's engineered look.
+   Teal stays the call to action; everything else is hairline and bone. */
 const variants: Record<Variant, string> = {
-  /* Accent reserved for the single primary action per screen. */
   primary:
-    "bg-accent text-navy-950 font-semibold shadow-[0_8px_24px_-8px_rgba(45,212,191,0.6)] " +
-    "hover:bg-accent-hover hover:shadow-[0_12px_32px_-8px_rgba(45,212,191,0.7)] active:scale-[0.98]",
+    "bg-accent text-ink hover:bg-bone active:scale-[0.98]",
   secondary:
-    "border border-mist-400/35 bg-white/5 text-mist-100 backdrop-blur-sm " +
-    "hover:border-accent/60 hover:bg-white/10 hover:text-white active:scale-[0.98]",
+    "border border-line-strong bg-ink/30 text-bone backdrop-blur-sm " +
+    "hover:border-accent hover:text-accent active:scale-[0.98]",
   ghost:
-    "text-mist-200 hover:text-accent hover:bg-white/5 active:scale-[0.98]",
+    "text-bone-dim hover:text-accent active:scale-[0.98]",
   light:
-    "border border-navy-900/15 bg-white text-navy-900 shadow-sm " +
-    "hover:border-navy-900/30 hover:shadow-md active:scale-[0.98]",
+    "border border-navy-900/20 bg-white text-navy-900 " +
+    "hover:border-navy-900/50 active:scale-[0.98]",
 };
 
 const sizes: Record<Size, string> = {
-  md: "min-h-11 px-5 text-sm",
-  lg: "min-h-13 px-7 text-base",
+  md: "min-h-11 px-5 text-[11px]",
+  lg: "min-h-13 px-7 text-xs",
 };
 
 type CommonProps = {
@@ -53,7 +54,12 @@ export function ButtonLink({
   const content = (
     <>
       {children}
-      {icon && <Icon name={icon} className="size-4 shrink-0" />}
+      {icon && (
+        <Icon
+          name={icon}
+          className="size-4 shrink-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-1"
+        />
+      )}
     </>
   );
 
@@ -91,7 +97,12 @@ export function Button({
       {...props}
     >
       {children}
-      {icon && <Icon name={icon} className="size-4 shrink-0" />}
+      {icon && (
+        <Icon
+          name={icon}
+          className="size-4 shrink-0 transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/btn:translate-x-1"
+        />
+      )}
     </button>
   );
 }

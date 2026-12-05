@@ -4,29 +4,32 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { booking, navLinks, site } from "@/content/site";
-import { Icon } from "@/components/ui/Icon";
-import { ButtonLink } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
+import { site } from "@/content/site";
 import { Logo } from "./Logo";
+import { MenuOverlay, menuItems } from "./MenuOverlay";
 
+/**
+ * The bar across the top, and the button that opens the full-screen menu.
+ *
+ * Transparent over the top of the page so the hero reads edge to edge, then
+ * backed and hairlined once you scroll. On wide screens the four main links
+ * sit in the bar with a small label above each saying what is behind it;
+ * below that, everything lives in the menu.
+ */
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-  const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  /* Condense the bar once the user leaves the top of the page. */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  /* Close on route change so the panel never survives navigation.
-     Adjusted during render rather than in an effect — no extra pass. */
+  /* Close on navigation, adjusted during render rather than in an effect. */
   const [renderedPath, setRenderedPath] = useState(pathname);
   if (renderedPath !== pathname) {
     setRenderedPath(pathname);
@@ -38,198 +41,111 @@ export function Header() {
     toggleRef.current?.focus();
   }, []);
 
-  /* Escape route + focus containment while the panel is open. */
-  useEffect(() => {
-    if (!open) return;
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        close();
-        return;
-      }
-      if (event.key !== "Tab" || !panelRef.current) return;
-
-      const focusable = panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
-      );
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
-    document.addEventListener("keydown", onKeyDown);
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [open, close]);
-
-  /* Home first, then the rest. Defined once so the desktop bar and the
-     mobile panel cannot drift apart. */
-  const menuLinks = [{ href: "/", label: "Home" }, ...navLinks];
-
   const isActive = (href: string) =>
-    pathname === href || pathname.startsWith(`${href}/`);
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+
+  const barLinks = menuItems.filter((item) => item.href !== "/");
 
   return (
-    <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300 ease-out",
-        /* Always backed, never transparent. It used to be transparent at the
-           top of the page, which let the aurora through and left the nav
-           sitting on a bright teal wash with almost no contrast. */
-        "bg-navy-950/85 backdrop-blur-xl",
-        scrolled || open
-          ? "border-b border-navy-700/80 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.8)]"
-          : "border-b border-white/[0.06]",
-      )}
-    >
-      {/* Utility strip, as the reference has: contact on the left, the places
-          you can find us on the right. Hidden once the bar condenses so the
-          header does not stay two storeys tall the whole way down the page. */}
-      <div
+    <>
+      <header
         className={cn(
-          "hidden overflow-hidden border-b border-navy-700/50 transition-all duration-300 md:block",
-          scrolled || open ? "max-h-0 opacity-0" : "max-h-10 opacity-100",
+          "fixed inset-x-0 top-0 z-[70] transition-[background-color,border-color,backdrop-filter] duration-500",
+          scrolled && !open
+            ? "border-b border-line bg-ink/75 backdrop-blur-xl"
+            : "border-b border-transparent bg-gradient-to-b from-ink/80 to-transparent",
         )}
       >
-        <Container>
-          {/* The phone number sits alongside the email because a local
-              trade deciding between two web designers often just rings one,
-              and a number only reachable by scrolling to the footer is a
-              number they do not ring. */}
-          <div className="flex h-9 items-center justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <a
-                href={`mailto:${site.email}`}
-                className="font-mono text-[11px] tracking-[0.12em] text-mist-400 transition-colors hover:text-accent"
-              >
-                {site.email}
-              </a>
-              <span aria-hidden="true" className="text-mist-400/40">
-                ·
-              </span>
-              <a
-                href={`tel:${site.phone}`}
-                className="font-mono text-[11px] tracking-[0.12em] text-mist-400 transition-colors hover:text-accent"
-              >
-                {site.phoneDisplay}
-              </a>
-            </div>
-            <p className="font-mono text-[11px] tracking-[0.18em] text-mist-400 uppercase">
-              {site.location}
-            </p>
-          </div>
-        </Container>
-      </div>
-
-      <Container>
-        <div className="flex h-header items-center justify-between gap-4">
+        <div className="mx-auto flex h-header max-w-[96rem] items-center justify-between gap-6 px-5 sm:px-8 lg:px-12">
           <Link
             href="/"
-            className="flex items-center gap-2.5 rounded-lg py-2 text-white transition-opacity hover:opacity-85"
+            className="group flex min-h-11 items-center gap-3 text-bone"
+            aria-label={`${site.name}, home`}
           >
-            <Logo className="size-8 text-accent" />
-            <span className="font-poster text-[1.35rem] leading-none tracking-[0.02em] uppercase">
-              {site.name}
+            <Logo className="size-8 text-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-[-8deg]" />
+            <span className="flex flex-col">
+              <span className="font-poster text-[1.3rem] leading-none tracking-[0.03em] uppercase">
+                {site.name}
+              </span>
+              <span className="mt-1 font-mono text-[9px] leading-none tracking-[0.28em] text-bone-dim uppercase">
+                Websites · Whitchurch
+              </span>
             </span>
           </Link>
 
-          {/* Desktop navigation */}
-          <nav aria-label="Main" className="hidden items-center gap-2 md:flex">
-            {menuLinks.map((link) => (
+          <nav aria-label="Main" className="hidden items-stretch xl:flex">
+            {barLinks.map((item) => (
               <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={cn(
-                  "border px-3.5 py-2 font-display text-[0.7rem] font-semibold tracking-[0.14em] uppercase transition-colors duration-200",
-                  /* The active page inverts rather than relying on colour
-                     alone, so it still reads without colour perception. */
-                  isActive(link.href)
-                    ? "border-white bg-white text-navy-950"
-                    : "border-white/20 bg-white/[0.04] text-mist-200 hover:border-accent hover:bg-accent/10 hover:text-accent",
-                )}
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className="group relative flex min-h-11 flex-col justify-center px-5"
               >
-                {link.label}
+                <span className="font-mono text-[9px] tracking-[0.22em] text-bone-dim/70 uppercase">
+                  {item.note}
+                </span>
+                <span
+                  className={cn(
+                    "mt-1 flex items-center gap-1.5 font-display text-[15px] font-medium transition-colors duration-300",
+                    isActive(item.href) ? "text-accent" : "text-bone group-hover:text-accent",
+                  )}
+                >
+                  {item.label}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute right-5 bottom-0 left-5 h-px origin-left bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)]",
+                    isActive(item.href) ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                  )}
+                />
               </Link>
             ))}
           </nav>
 
-          <div className="hidden md:block">
-            <ButtonLink href="/contact" icon="arrowRight">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              href="/contact"
+              className="group hidden min-h-11 items-center gap-3 border border-line-strong py-2 pr-2 pl-4 font-mono text-[11px] tracking-[0.18em] text-bone uppercase transition-colors duration-300 hover:border-accent sm:inline-flex"
+            >
               Get in touch
-            </ButtonLink>
+              <span className="inline-flex size-7 items-center justify-center bg-accent text-ink transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-rotate-45">
+                <svg viewBox="0 0 16 16" className="size-3.5" fill="none" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.6" />
+                </svg>
+              </span>
+            </Link>
+
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="site-menu"
+              className="group inline-flex min-h-11 items-center gap-3 px-2 font-mono text-[11px] tracking-[0.2em] text-bone uppercase"
+            >
+              <span className="hidden sm:inline">{open ? "Close" : "Menu"}</span>
+              <span className="relative block h-3 w-7" aria-hidden="true">
+                <span
+                  className={cn(
+                    "absolute right-0 h-px bg-bone transition-all duration-500 ease-[var(--ease-out-expo)]",
+                    open ? "top-1.5 w-7 rotate-45" : "top-0 w-7 group-hover:w-5",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute right-0 h-px bg-bone transition-all duration-500 ease-[var(--ease-out-expo)]",
+                    open ? "top-1.5 w-7 -rotate-45" : "top-3 w-5 group-hover:w-7",
+                  )}
+                />
+              </span>
+              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+            </button>
           </div>
-
-          {/* Mobile toggle — 44px target */}
-          <button
-            ref={toggleRef}
-            type="button"
-            onClick={() => setOpen((value) => !value)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className="-mr-2 inline-flex size-11 items-center justify-center rounded-lg text-mist-200 transition-colors hover:bg-white/10 hover:text-white md:hidden"
-          >
-            <Icon name={open ? "close" : "menu"} className="size-6" />
-          </button>
         </div>
-      </Container>
+      </header>
 
-      {/* Mobile panel */}
-      <div
-        id="mobile-menu"
-        ref={panelRef}
-        hidden={!open}
-        className="border-t border-navy-700 bg-navy-900 md:hidden"
-      >
-        <Container>
-          <nav aria-label="Mobile" className="flex flex-col gap-1 py-5">
-            {menuLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={isActive(link.href) ? "page" : undefined}
-                className={cn(
-                  "flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors",
-                  isActive(link.href)
-                    ? "bg-white/5 text-accent"
-                    : "text-mist-200 hover:bg-white/5 hover:text-white",
-                )}
-              >
-                {link.label}
-                <Icon name="arrowRight" className="size-4 opacity-50" />
-              </Link>
-            ))}
-            <div className="mt-4 flex flex-col gap-3 border-t border-navy-700 pt-5 pb-2">
-              <ButtonLink href="/contact" size="lg" icon="arrowRight">
-                Get in touch
-              </ButtonLink>
-              <ButtonLink
-                href={booking.href}
-                external={booking.external}
-                variant="secondary"
-                size="lg"
-                icon="calendar"
-              >
-                {booking.label}
-              </ButtonLink>
-            </div>
-          </nav>
-        </Container>
-      </div>
-    </header>
+      <MenuOverlay open={open} onClose={close} isActive={isActive} />
+    </>
   );
 }

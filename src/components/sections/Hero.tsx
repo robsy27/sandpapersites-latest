@@ -1,121 +1,150 @@
+import Image from "next/image";
 import { booking } from "@/content/site";
-import { Container } from "@/components/ui/Container";
+import { plans } from "@/content/pricing";
 import { ButtonLink } from "@/components/ui/Button";
-import { Icon } from "@/components/ui/Icon";
-import { Reveal } from "@/components/ui/Reveal";
-import { AmbientBackground } from "@/components/ui/AmbientBackground";
-import { Spotlight } from "@/components/ui/Spotlight";
-import { LaptopHero } from "@/components/ui/LaptopHero";
-import { Marquee } from "@/components/ui/Marquee";
+import { SplitLines } from "@/components/premium/SplitLines";
+import { SandGrain } from "@/components/premium/SandGrain";
+import { Ticker } from "@/components/premium/Ticker";
 
+/**
+ * The first screen.
+ *
+ * Words on the left; on the right, a real photograph of Whitchurch graded
+ * into the brand's navy, with a live client site floating over it. The
+ * photograph starts covered in grain and is sanded smooth as the page
+ * opens — the business's name, acted out — and on a desktop the pointer
+ * keeps sanding it.
+ *
+ * On a phone the photograph comes first and the words follow, so the
+ * screen opens on a picture rather than a wall of type.
+ */
 export function Hero() {
+  const starter = plans[0];
   return (
-    <section id="top" className="relative overflow-hidden bg-navy-900 full:bg-navy-900/80">
-      <AmbientBackground intensity="full" />
-      <Spotlight />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-b from-transparent to-navy-900"
-      />
-
-      <Container className="relative">
-        {/* 7/5 left the laptop at roughly 420px floating in the middle of a
-            650px text column — small, and with nothing anchoring it. 6/6 with
-            the image column stretched gives it real presence and lines its
-            top edge up with the headline instead of its centre. */}
-        {/* Stacked rather than side by side.
-            Two columns could not be made to balance: the copy ran to ~640px
-            while the laptop, locked to 16/10 by its measured screen overlay,
-            was only ~320px at half width. That 320px difference was the dead
-            space. Full width the same image is ~640px tall, so it fills
-            instead of floating, and the copy gets a centred measure above
-            it. */}
-        <div className="py-14 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <Reveal>
-              <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 font-display text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-                <Icon name="spark" className="size-3.5" />
-                Websites for local business
-              </p>
-            </Reveal>
-
-            <Reveal delay={70}>
-              <h1 className="mt-7 font-display text-[2.6rem] leading-[1.06] font-bold text-white sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem]">
-                The website your business{" "}
-                <span className="text-gradient-accent">deserves</span>, without
-                the agency price tag.
-              </h1>
-            </Reveal>
-
-            <Reveal delay={140}>
-              {/* The H1 above is deliberately voice-led and carries no search
-                  terms. This paragraph is where "websites for small
-                  businesses" and the two counties appear — kept natural, so
-                  the page reads the same as it always did. */}
-              {/* Justification and hyphenation utilities were set inline
-                  here, which overrode the base typesetting and left this
-                  one paragraph justified and hyphenated after the rest of
-                  the site moved to ragged right — breaking "anywhere"
-                  across a line as "any-where" in the first thing anyone
-                  reads on the site.
-
-                  Do not name those two classes in this comment: Tailwind
-                  scans comments as well as markup, so writing them here
-                  regenerates the utilities it took removing them to be
-                  rid of. */}
-              <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-mist-300">
-                Affordable websites for small businesses in Shropshire, Cheshire
-                and anywhere in the UK — custom-built, properly hosted and kept up to date
-                for you. One clear build fee, one small monthly cost, and a
-                real person who answers the phone when something needs
-                changing.
-              </p>
-            </Reveal>
-
-            <Reveal delay={210}>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
-                <ButtonLink href="/contact" size="lg" icon="arrowRight">
-                  Get in touch
-                </ButtonLink>
-                <ButtonLink
-                  href={booking.href}
-                  external={booking.external}
-                  variant="secondary"
-                  size="lg"
-                  icon="calendar"
-                >
-                  {booking.label}
-                </ButtonLink>
-              </div>
-            </Reveal>
-
+    <section id="top" className="relative -mt-header flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="relative grid flex-1 lg:grid-cols-12">
+        {/* Photograph */}
+        <div className="relative order-1 h-[52svh] min-h-[20rem] lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-auto lg:min-h-0">
+          <div className="absolute inset-0 overflow-hidden lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+            <Image
+              src="/images/graded/hero-clock.jpg"
+              alt="The town clock in the square at Whitchurch, Shropshire, among red-brick shopfronts"
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              quality={90}
+              className="object-cover object-[50%_35%]"
+            />
+            <SandGrain />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/40 lg:bg-gradient-to-r lg:from-ink/60 lg:via-transparent lg:to-transparent" />
           </div>
 
-          {/* A real interface on a real photograph — the AI never renders
-              the screen, so nothing here is a hallucinated UI. */}
-          <Reveal delay={200}>
-            <div data-parallax="4" className="mx-auto mt-14 max-w-5xl">
-              <LaptopHero />
-            </div>
-          </Reveal>
-        </div>
-      </Container>
+          {/* Place label, top right of the picture. */}
+          <div className="pointer-events-none absolute top-[calc(var(--spacing-header)+1.25rem)] right-5 text-right font-mono text-[10px] tracking-[0.22em] text-bone uppercase sm:right-8 lg:right-12">
+            <span className="block">Whitchurch, Shropshire</span>
+            <span className="mt-1 block text-bone-dim">52.97° N · 2.68° W</span>
+          </div>
 
-      {/* Directly under the hero rather than three sections down: it says
-          the same things the proof strip used to, so it belongs where that
-          was, and it gives the hero a hard bottom edge. */}
-      <div className="relative">
-        <Marquee
-          items={[
-            "Live in 2–3 weeks",
-            "From £495 + £25/mo",
-            "Edits quoted, never guessed",
-            "No contract",
-            "Your domain stays yours",
-            "One person, start to finish",
-          ]}
-        />
+          {/* A real client site, live, floating over the town it is from. */}
+          <div
+            data-parallax="6"
+            className="absolute right-5 -bottom-4 w-[50%] max-w-[22rem] sm:right-8 sm:bottom-6 lg:right-auto lg:bottom-[14%] lg:-left-[6%] lg:w-[62%] lg:max-w-[30rem]"
+          >
+            <div className="rise" style={{ "--d": "700ms" } as React.CSSProperties}>
+              <figure className="border border-line-strong bg-ink/70 p-1.5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                <div className="flex items-center gap-1.5 px-2 pb-1.5" aria-hidden="true">
+                  <span className="size-1.5 rounded-full bg-bone-dim/50" />
+                  <span className="size-1.5 rounded-full bg-bone-dim/50" />
+                  <span className="size-1.5 rounded-full bg-bone-dim/50" />
+                  <span className="ml-2 font-mono text-[9px] tracking-[0.14em] text-bone-dim">danscafe.co.uk</span>
+                </div>
+                <div className="relative aspect-[2560/1682] overflow-hidden">
+                  <Image
+                    src="/images/hero-screen-danscafe.jpg"
+                    alt="The home page of the Dan's Cafe website, built by Sandpaper Sites"
+                    fill
+                    sizes="(min-width: 1024px) 30rem, 60vw"
+                    quality={90}
+                    className="object-cover object-top"
+                  />
+                </div>
+                <figcaption className="flex items-center justify-between px-2 pt-2 font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">
+                  <span className="hidden sm:inline">Client site · live</span>
+                  <span className="sm:hidden">Live</span>
+                  <span className="text-accent">Dan&rsquo;s Cafe</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <p className="pointer-events-none absolute right-12 bottom-6 hidden font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase full:lg:block">
+            Run the cursor over the photo
+          </p>
+        </div>
+
+        {/* Words */}
+        <div className="relative order-2 flex flex-col justify-center px-5 pt-8 pb-12 sm:px-8 lg:order-1 lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pt-[calc(var(--spacing-header)+2rem)] lg:pr-6 lg:pb-14 lg:pl-12 xl:pl-[max(3rem,calc((100vw-96rem)/2+3rem))]">
+          <div className="rise">
+            <p className="flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">
+              <span aria-hidden="true" className="h-px w-10 bg-accent" />
+              Websites for local business
+            </p>
+          </div>
+
+          <div className="mt-7">
+            <SplitLines
+              as="h1"
+              auto
+              delay={60}
+              className="font-display text-[2.55rem] leading-[0.98] tracking-[-0.035em] sm:text-6xl lg:text-[3.5rem] xl:text-[4.15rem] 2xl:text-[4.9rem]"
+              lines={[
+                { text: "The website your", className: "font-light text-bone" },
+                { text: "business deserves,", className: "font-bold text-bone" },
+                { text: "without the agency", className: "font-light text-bone-dim" },
+                { text: "price tag.", className: "font-bold text-accent" },
+              ]}
+            />
+          </div>
+
+          <div className="rise" style={{ "--d": "420ms" } as React.CSSProperties}>
+            <p className="mt-7 max-w-[34rem] text-base leading-relaxed text-mist-300 xl:text-[1.0625rem]">
+              Affordable websites for small businesses in Shropshire, Cheshire
+              and anywhere in the UK — custom-built, properly hosted and kept up
+              to date for you. One clear build fee, one small monthly cost, and a
+              real person who answers the phone when something needs changing.
+            </p>
+          </div>
+
+          <div className="rise" style={{ "--d": "520ms" } as React.CSSProperties}>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="/contact" size="lg" icon="arrowRight">
+                Get in touch
+              </ButtonLink>
+              <ButtonLink
+                href={booking.href}
+                external={booking.external}
+                variant="secondary"
+                size="lg"
+                icon="calendar"
+              >
+                {booking.label}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <Ticker
+        items={[
+          "Live in 2–3 weeks",
+          `From ${starter.initialFee} + ${starter.monthlyFee}/mo`,
+          "Edits quoted, never guessed",
+          "No contract",
+          "Your domain stays yours",
+          "One person, start to finish",
+        ]}
+      />
     </section>
   );
 }

@@ -1,133 +1,90 @@
 import Link from "next/link";
 import { booking, navLinks, site } from "@/content/site";
 import { areas } from "@/content/areas";
-import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
+import { Frame } from "@/components/premium/Frame";
 import { Logo } from "./Logo";
 
+const linkClass =
+  "inline-flex min-h-11 items-center gap-2.5 text-[0.9375rem] text-mist-300 transition-colors hover:text-accent";
+
 /**
- * Shared across every page, so this layout applies site-wide.
- *
- * Four columns on desktop: brand, page list, areas served, contact details.
- * The page list previously ran as a full-width strip above the copyright,
- * spread with justify-between — at 1280px that pushed five short links
- * ~150px apart while the band above left ~400px empty down the middle.
- * Giving the pages their own column fills that gap and reads as a group
- * rather than five stranded words.
- *
- * The brand column is set wider (1.5fr) so its blurb wraps over two
- * comfortable lines instead of being capped short by an even split.
+ * The footer: a statement, the pages as large tiles, the same lists as
+ * before (pages, areas served, contact — the area links matter for local
+ * search, so they stay sitewide), and the business name set across the
+ * full width as the last thing on the page.
  */
 export function Footer() {
   return (
-    <footer className="border-t border-navy-700 bg-navy-950 full:bg-navy-950/92">
-      <Container>
-        {/* Brand + Pages + Get in touch */}
-        {/* The contact column takes a minmax floor rather than a plain
-            fraction. Adding the areas column squeezed it to 222px, which is
-            narrower than contact@sandpapersites.co.uk renders — and because
-            that link is break-anywhere, it broke mid-word as
-            "…sandpapersites.c / o.uk". The 15.5rem floor keeps the address
-            on one line; break-anywhere stays as a fallback for widths this
-            does not anticipate. */}
-        <div className="grid gap-x-12 gap-y-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_1fr_minmax(15.5rem,1.25fr)] lg:gap-x-12 lg:py-16">
-          <div className="sm:col-span-2 lg:col-span-1">
-            <Link
-              href="/"
-              className="inline-flex min-h-11 items-center gap-2.5 text-white transition-opacity hover:opacity-85"
-            >
-              <Logo className="size-8 text-accent" />
-              <span className="font-display text-lg font-bold tracking-tight">
-                {site.name}
-              </span>
-            </Link>
-            <p className="mt-4 max-w-sm text-body leading-relaxed text-mist-300">
-              Custom-built, properly hosted websites for small local
-              businesses. Built once, looked after for good.
+    <footer className="relative overflow-hidden border-t border-line bg-ink">
+      <Frame>
+        <div className="grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
+          <div className="lg:col-span-6">
+            <p className="font-display text-4xl leading-[1.02] tracking-[-0.035em] sm:text-5xl lg:text-6xl">
+              <span className="block font-bold text-bone">Built in Whitchurch.</span>
+              <span className="block font-light text-bone-dim">Looked after for good.</span>
             </p>
-            <p className="mt-4 text-body text-mist-300">{site.location}</p>
+            <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-mist-400">
+              Custom-built, properly hosted websites for small local businesses.
+            </p>
           </div>
 
+          <div className="grid grid-cols-2 gap-px self-end border border-line bg-line sm:grid-cols-4 lg:col-span-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="group flex min-h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-ink-2"
+              >
+                <span aria-hidden="true" className="self-end text-bone-dim transition-all duration-500 group-hover:rotate-45 group-hover:text-accent">
+                  ↗
+                </span>
+                <span className="font-display text-lg text-bone transition-colors group-hover:text-accent">{link.label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-10 border-t border-line py-12 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_minmax(15.5rem,1.2fr)]">
           <div>
-            <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">
-              Pages
-            </h2>
-            <ul className="mt-4 space-y-1">
+            <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Pages</h2>
+            <ul className="mt-4 grid grid-cols-2 gap-x-6">
               <li>
-                <Link
-                  href="/"
-                  className="inline-flex min-h-11 items-center text-body text-mist-300 transition-colors hover:text-accent"
-                >
-                  Home
-                </Link>
+                <Link href="/" className={linkClass}>Home</Link>
               </li>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-flex min-h-11 items-center text-body text-mist-300 transition-colors hover:text-accent"
-                  >
-                    {link.label}
-                  </Link>
+                  <Link href={link.href} className={linkClass}>{link.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Areas served. In the footer rather than the main nav: these are
-              landing pages for county searches, not part of the journey a
-              visitor who is already here needs. Sitewide links also give
-              them internal weight, which a new page has none of. */}
           <div>
-            <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">
-              Areas served
-            </h2>
-            <ul className="mt-4 space-y-1">
+            <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Areas served</h2>
+            <ul className="mt-4">
               {areas.map((area) => (
                 <li key={area.slug}>
-                  <Link
-                    href={`/${area.slug}`}
-                    className="inline-flex min-h-11 items-center text-body text-mist-300 transition-colors hover:text-accent"
-                  >
-                    Websites in {area.place}
-                  </Link>
+                  <Link href={`/${area.slug}`} className={linkClass}>Websites in {area.place}</Link>
                 </li>
               ))}
-              {/* The counties are where the local-search intent is, but the
-                  work is not limited to them — said here so the list does
-                  not read as a boundary. */}
               <li>
-                <span className="inline-flex min-h-11 items-center text-body text-mist-400">
-                  &amp; anywhere in the UK
-                </span>
+                <span className="inline-flex min-h-11 items-center text-[0.9375rem] text-mist-400">&amp; anywhere in the UK</span>
               </li>
             </ul>
           </div>
 
           <div>
-            <h2 className="font-display text-sm font-semibold tracking-[0.14em] text-white uppercase">
-              Get in touch
-            </h2>
-            <ul className="mt-4 space-y-1">
+            <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Get in touch</h2>
+            <ul className="mt-4">
               <li>
-                <a
-                  href={`mailto:${site.email}`}
-                  /* break-words, not break-anywhere. `overflow-wrap: anywhere`
-                     collapses the element's min-content width, so the grid
-                     item shrank and wrapped the address mid-word even with
-                     room to spare. `break-word` only breaks on real overflow
-                     and leaves intrinsic sizing intact. */
-                  className="inline-flex min-h-11 items-center gap-2.5 break-words text-body text-mist-300 transition-colors hover:text-accent"
-                >
+                <a href={`mailto:${site.email}`} className={`${linkClass} break-words`}>
                   <Icon name="mail" className="size-4 shrink-0 text-accent" />
                   {site.email}
                 </a>
               </li>
               <li>
-                <a
-                  href={`tel:${site.phone}`}
-                  className="inline-flex min-h-11 items-center gap-2.5 text-body text-mist-300 transition-colors hover:text-accent"
-                >
+                <a href={`tel:${site.phone}`} className={linkClass}>
                   <Icon name="phone" className="size-4 shrink-0 text-accent" />
                   {site.phoneDisplay}
                 </a>
@@ -135,49 +92,26 @@ export function Footer() {
               <li>
                 <a
                   href={booking.href}
-                  {...(booking.external
-                    ? { target: "_blank", rel: "noopener noreferrer" }
-                    : {})}
-                  className="inline-flex min-h-11 items-center gap-2.5 text-body text-mist-300 transition-colors hover:text-accent"
+                  {...(booking.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                  className={linkClass}
                 >
-                  <Icon
-                    name="calendar"
-                    className="size-4 shrink-0 text-accent"
-                  />
+                  <Icon name="calendar" className="size-4 shrink-0 text-accent" />
                   {booking.label}
                 </a>
               </li>
               {site.social.linkedin && (
                 <li>
-                  <a
-                    href={site.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2.5 text-body text-mist-300 transition-colors hover:text-accent"
-                  >
-                    <Icon
-                      name="linkedin"
-                      className="size-4 shrink-0 text-accent"
-                    />
+                  <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                    <Icon name="linkedin" className="size-4 shrink-0 text-accent" />
                     LinkedIn
                   </a>
                 </li>
               )}
-              {/* The Google Business Profile, linked sitewide and in words.
-                  Two jobs: it gives a visitor who wants to leave a review a
-                  route to the box, and it states the association between
-                  this domain and the profile somewhere a crawler can see it
-                  rather than only inside JSON-LD. The brand query is losing
-                  to abrasive-paper retailers, and every plain-English
-                  "Sandpaper Sites on Google" is a small push against that. */}
+              {/* Ties this domain to the Google Business Profile in words a
+                  crawler can see, not only in the structured data. */}
               {site.social.google && (
                 <li>
-                  <a
-                    href={site.social.google}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2.5 text-body text-mist-300 transition-colors hover:text-accent"
-                  >
+                  <a href={site.social.google} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     <Icon name="star" className="size-4 shrink-0 text-accent" />
                     Sandpaper Sites on Google
                   </a>
@@ -187,33 +121,28 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Copyright, legal links and the sign-off.
-            The legal links sit in their own group rather than trailing the
-            copyright sentence — run together they read as one long string. */}
-        <div className="flex flex-col gap-y-5 border-t border-navy-700/70 py-8 text-body text-mist-300 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:items-center">
-            <p>
-              &copy; {new Date().getFullYear()} {site.name}. All rights
-              reserved.
-            </p>
-            <p className="flex items-center gap-x-6">
-              <a
-                href="/terms.html"
-                className="underline underline-offset-4 transition-colors hover:text-accent"
-              >
-                Terms &amp; Conditions
-              </a>
-              <a
-                href="/privacy.html"
-                className="underline underline-offset-4 transition-colors hover:text-accent"
-              >
-                Privacy Policy
-              </a>
+        <div className="flex flex-col gap-4 border-t border-line py-6 font-mono text-[10px] tracking-[0.18em] text-bone-dim uppercase lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <p>&copy; {new Date().getFullYear()} {site.name}</p>
+            <p className="flex gap-6">
+              <a href="/terms.html" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Terms</a>
+              <a href="/privacy.html" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Privacy</a>
             </p>
           </div>
           <p>Built and hosted in-house — like yours would be.</p>
+          <a href="#main" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-accent">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
         </div>
-      </Container>
+      </Frame>
+
+      {/* The name, full width, as the last thing on the page. */}
+      <div aria-hidden="true" className="pointer-events-none relative -mb-[0.18em] flex items-center justify-center gap-[2vw] px-4 select-none">
+        <Logo className="size-[9vw] shrink-0 text-accent/25" />
+        <span className="font-poster text-[13.5vw] leading-[0.8] tracking-[0.01em] whitespace-nowrap text-bone/[0.06] uppercase">
+          {site.name}
+        </span>
+      </div>
     </footer>
   );
 }

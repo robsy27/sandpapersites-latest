@@ -49,47 +49,11 @@ export function Choreography() {
     const { gsap, ScrollTrigger } = motion();
 
     const ctx = gsap.context(() => {
-      const sections =
-        tier === "full" ? gsap.utils.toArray<HTMLElement>("main > section") : [];
-
-      sections.forEach((section, index) => {
-        /* recede — skip the last one, which has nothing after it to make
-           room for and would just fade out over the footer. */
-        if (index < sections.length - 1) {
-          gsap.to(section, {
-            scale: 0.965,
-            opacity: 0.45,
-            yPercent: -4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              /* Tied to the section leaving the top of the viewport, not to
-                 its bottom crossing 85%. The old trigger fired relative to
-                 section height, so a short band — a page header — began
-                 fading the instant it rendered and was already half
-                 transparent before anyone had scrolled. */
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.6,
-            },
-          });
-        }
-
-        /* rise — the hero is already in place on load, so it is excluded. */
-        if (index > 0) {
-          gsap.from(section, {
-            yPercent: 5,
-            opacity: 0.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top bottom",
-              end: "top 65%",
-              scrub: 0.6,
-            },
-          });
-        }
-      });
+      /* The section-by-section shrink and fade that used to run here was
+         removed in the redesign: it left every section half transparent
+         while you read it. Depth now comes from parallax on individual
+         layers, below, and from the reveals each section runs itself. */
+      if (tier !== "full") return;
 
       gsap.utils
         .toArray<HTMLElement>("[data-parallax]")

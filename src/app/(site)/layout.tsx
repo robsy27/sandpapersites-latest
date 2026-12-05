@@ -2,7 +2,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BrandSchema, StructuredData } from "@/components/layout/StructuredData";
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
-import { Aurora } from "@/components/chrome/Aurora";
+import { Atmosphere } from "@/components/premium/Atmosphere";
+import { IntroLoader } from "@/components/premium/IntroLoader";
 import { Choreography } from "@/components/chrome/Choreography";
 import { ModeWatcher } from "@/components/chrome/ModeWatcher";
 
@@ -32,7 +33,8 @@ export default function SiteLayout({
       >
         Skip to main content
       </a>
-      <Aurora />
+      <IntroLoader />
+      <Atmosphere />
       <ModeWatcher />
       <SmoothScroll />
       <Choreography />

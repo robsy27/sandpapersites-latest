@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter, Space_Grotesk } from "next/font/google";
+import { Anton, Inter, Space_Grotesk, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { MODE_SCRIPT } from "@/lib/mode";
@@ -7,7 +7,9 @@ import { MODE_SCRIPT } from "@/lib/mode";
 /* Display face for headlines, readable sans for body. `swap` avoids FOIT. */
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  /* 300 is for the light half of the split-weight headlines: one line
+     light, the next bold, which is most of the redesign's type voice. */
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
 });
@@ -20,6 +22,16 @@ const anton = Anton({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-anton",
+  display: "swap",
+});
+
+/* Small technical labels: coordinates, counters, captions. Space Mono is
+   Space Grotesk's sibling from the same foundry, so the two read as one
+   family rather than a borrowed monospace. */
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-space-mono",
   display: "swap",
 });
 
@@ -73,7 +85,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1930",
+  themeColor: "#050b16",
   width: "device-width",
   initialScale: 1,
   /* Zoom is never disabled — users must be able to scale text. */
@@ -90,7 +102,7 @@ export default function RootLayout({
        only — it does not hide mismatches anywhere else in the tree. */
     <html
       lang="en-GB"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${anton.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${anton.variable} ${spaceMono.variable}`}
       suppressHydrationWarning
     >
       <head>

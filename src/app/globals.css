@@ -38,6 +38,19 @@
   --color-navy-700: #1e2a3a; /* section break / card border */
   --color-navy-600: #2b3b52;
 
+  /* --- Redesign: ink and bone ----------------------------------------------
+     `ink` is the page itself: the brand navy taken almost to black, so the
+     navy reads as depth rather than as a flat blue. `bone` is a warm
+     off-white for display type and fine lines — the one new colour, chosen
+     to sit beside the teal without competing with it. Body copy stays on
+     the existing mist greys. */
+  --color-ink: #050b16;
+  --color-ink-2: #08121f;
+  --color-bone: #ece6da;
+  --color-bone-dim: #b9b3a7;
+  --color-line: rgb(236 230 218 / 0.12);
+  --color-line-strong: rgb(236 230 218 / 0.24);
+
   /* --- Neutrals: cool greys ----------------------------------------------- */
   --color-mist-50: #f9fafb;
   --color-mist-100: #f3f4f6; /* light section background */
@@ -66,6 +79,7 @@
   /* Poster weight, for statements and ghost wordmarks only. */
   --font-poster: var(--font-anton), "Arial Narrow", ui-sans-serif, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Text measure --------------------------------------------------------
      A consistent reading width for running text. Without it, paragraphs
@@ -81,6 +95,8 @@
 
   /* --- Motion ------------------------------------------------------------- */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Slow out, for masks and large moves: fast start, long settle. */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* --- Ambient background motion -------------------------------------------
      Registered as --animate-* theme tokens, which is how Tailwind v4 emits
@@ -172,7 +188,7 @@
   }
 
   body {
-    background-color: var(--color-navy-900);
+    background-color: var(--color-ink);
     color: var(--color-mist-200);
     font-family: var(--font-sans);
     line-height: 1.7;
@@ -237,6 +253,67 @@
 
   .reveal-visible {
     opacity: 1;
+    transform: none;
+  }
+
+  /* Headline word reveal. Each word sits in a clipping span and rises into
+     place when its Reveal parent becomes visible, staggered by --i. The
+     words are real text throughout, so nothing is lost to search engines
+     or screen readers. */
+  .split-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    /* Room for descenders inside the clip. */
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+
+  .split-word > span {
+    display: inline-block;
+    transform: translate3d(0, 108%, 0);
+    transition: transform 1100ms var(--ease-out-expo);
+    transition-delay: calc(var(--i, 0) * 70ms + var(--d, 0ms));
+  }
+
+  .reveal-visible .split-word > span,
+  .split-word.is-in > span {
+    transform: none;
+  }
+
+  /* Corner brackets: four short strokes at the corners of a panel, the
+     "measured, engineered" detail. Pure background, no extra markup. */
+  .hud-corners {
+    --c: var(--color-line-strong);
+    --l: 14px;
+    background:
+      linear-gradient(var(--c), var(--c)) top left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) top right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) top right / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l),
+      linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px,
+      linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l);
+    background-repeat: no-repeat;
+  }
+
+  /* Image reveal: a photograph uncovered by a mask sliding up, while the
+     picture itself settles from slightly enlarged. */
+  .img-reveal {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1300ms var(--ease-out-expo);
+  }
+  .img-reveal > * {
+    transform: scale(1.12);
+    transition: transform 1800ms var(--ease-out-expo);
+  }
+  .reveal-visible .img-reveal,
+  .img-reveal.reveal-visible {
+    clip-path: inset(0 0 0 0);
+  }
+  .reveal-visible .img-reveal > *,
+  .img-reveal.reveal-visible > * {
     transform: none;
   }
 
@@ -307,11 +384,99 @@
     transform: none;
   }
 
+  .split-word > span,
+  .img-reveal > * {
+    transform: none !important;
+  }
+  .img-reveal {
+    clip-path: none !important;
+  }
+
+  /* No entrance at all, and no waiting for one. */
+  .split-auto .split-word > span,
+  .rise {
+    animation: none !important;
+  }
+
   /* The blanket rule above would run the marquee once at 0.01ms, snapping
      the track to -50% and showing the duplicated half. Stop it at the
      start instead, where the list reads correctly. */
   .marquee-track {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Entrance animations that need no JavaScript.
+
+   The hero is the first thing anyone sees, so it must not wait for the
+   page's scripts before it appears: on a slow phone that would be a blank
+   first screen. These run from CSS alone. --intro-wait holds them back
+   until the intro has lifted, and is zero on a repeat visit.
+   ========================================================================== */
+html {
+  --intro-wait: 520ms;
+}
+html.intro-seen,
+html.motion-minimal {
+  --intro-wait: 0ms;
+}
+.split-auto .split-word > span {
+  animation: split-in 1100ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 70ms + var(--d, 0ms) + var(--intro-wait));
+}
+.rise {
+  animation: rise-in 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0ms) + var(--intro-wait));
+}
+@keyframes split-in {
+  from { transform: translate3d(0, 108%, 0); }
+  to { transform: none; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Intro. About a second, once per visit.
+
+   The overlay is in the server HTML so it covers the first paint, and its
+   exit is a CSS animation rather than a script: if JavaScript is slow or
+   off, it still leaves on time instead of hiding the page. The head script
+   marks a repeat visit in the same session with `intro-seen`, which removes
+   it before it is ever drawn. Reduced motion skips it entirely.
+   ========================================================================== */
+.intro {
+  animation: intro-out 440ms var(--ease-out-expo) 560ms forwards;
+}
+.intro-bar {
+  transform-origin: left;
+  animation: intro-bar 560ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.intro-mark path {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: intro-draw 560ms var(--ease-out-soft) forwards;
+}
+.intro-mark path:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+html.intro-seen .intro,
+html.motion-minimal .intro {
+  display: none;
+}
+@keyframes intro-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
   }
 }

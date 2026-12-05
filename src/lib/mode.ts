@@ -49,7 +49,8 @@ export const MODE_SCRIPT = `(function(){try{
 var m=function(q){return window.matchMedia&&window.matchMedia(q).matches};
 var t=m("(prefers-reduced-motion: reduce)")?"minimal":(window.innerWidth>=${FULL_MIN_WIDTH}&&m("(pointer: fine)"))?"full":"lite";
 document.documentElement.classList.add("motion-"+t);
-}catch(e){document.documentElement.classList.add("motion-lite")}})();`;
+}catch(e){document.documentElement.classList.add("motion-lite")}
+try{if(sessionStorage.getItem("sps-intro"))document.documentElement.classList.add("intro-seen")}catch(e){}})();`;
 
 export function currentTier(): MotionTier {
   if (typeof document === "undefined") return "lite";

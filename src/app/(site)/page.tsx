@@ -3,8 +3,8 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { PriceLine } from "@/components/sections/PriceLine";
-import { FeatureSplit } from "@/components/ui/FeatureSplit";
-import { PhotoFrame } from "@/components/ui/PhotoFrame";
+import { WorkShowcase } from "@/components/sections/WorkShowcase";
+import { HighStreet } from "@/components/sections/HighStreet";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
 
@@ -36,20 +36,9 @@ export default function HomePage() {
     <>
       <Hero />
       <ServicesOverview />
+      <WorkShowcase />
       <WhyChooseUs />
-      <FeatureSplit
-        tone="deep"
-        eyebrow="Who this is for"
-        title="The businesses on your high street."
-        body="Cafés, trades, salons, garages, instructors — the ones people find by searching a trade and a town. That search is the whole job, and it is what every site I build is pointed at."
-      >
-        <PhotoFrame
-          src="/images/whitchurch/tudor-frontage.jpg"
-          alt="A black-and-white timber-framed building in Whitchurch with a traditional gold-lettered shopfront"
-          caption="Whitchurch town centre"
-          ratio="4/3"
-        />
-      </FeatureSplit>
+      <HighStreet />
       <PriceLine />
       <Testimonials />
       <FinalCta />
