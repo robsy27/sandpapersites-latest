@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { currentTier } from "@/lib/mode";
+import { sand as sandSound } from "@/lib/sound";
 
 /**
  * The signature: a layer of coarse grain over a photograph that gets sanded
@@ -182,6 +183,7 @@ export function SandGrain({
       /* Fill the gap since the last event so a fast stroke is continuous. */
       if (lastX >= 0) {
         const dist = Math.hypot(x - lastX, y - lastY);
+        if (interactive) sandSound(dist);
         const steps = Math.ceil(dist / 10);
         for (let s = 1; s <= steps; s++) {
           sand(lastX + ((x - lastX) * s) / steps, lastY + ((y - lastY) * s) / steps, 70, 0.35);

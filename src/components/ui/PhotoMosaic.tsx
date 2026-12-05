@@ -56,7 +56,7 @@ export function PhotoMosaic({
           >
             <figure
               className={cn(
-                "relative h-full overflow-hidden rounded-2xl border border-navy-700 bg-navy-800",
+                "relative h-full overflow-hidden border border-line bg-ink-2",
                 /* Single column: fix a shape for each. From md up, the grid
                    rows decide the tall tile's height and only the landscape
                    tiles need an aspect ratio. */
@@ -75,9 +75,9 @@ export function PhotoMosaic({
                 <>
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950/85 to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/85 to-transparent"
                   />
-                  <figcaption className="absolute inset-x-0 bottom-0 p-4 font-display text-xs font-semibold tracking-[0.14em] text-white uppercase sm:p-5">
+                  <figcaption className="absolute inset-x-0 bottom-0 p-4 font-display text-xs font-semibold tracking-[0.14em] text-bone uppercase sm:p-5">
                     {photo.caption}
                   </figcaption>
                 </>

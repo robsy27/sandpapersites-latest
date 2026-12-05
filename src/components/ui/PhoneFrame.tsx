@@ -39,7 +39,7 @@ export function PhoneFrame({
           className="absolute -inset-10 rounded-full bg-accent/15 blur-3xl"
         />
 
-        <div className="relative rounded-[2.5rem] border border-navy-600 bg-navy-950 p-2.5 shadow-2xl shadow-black/60">
+        <div className="relative rounded-[2.5rem] border border-line-strong bg-ink p-2.5 shadow-2xl shadow-black/60">
           <div className="relative aspect-[390/844] overflow-hidden rounded-[2rem] bg-white">
             <Image
               src={src}

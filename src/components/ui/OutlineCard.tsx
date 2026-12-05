@@ -26,8 +26,8 @@ export function OutlineCard({
   return (
     <div
       className={cn(
-        "group relative border border-navy-600/70 bg-navy-900/40 p-6 transition-colors duration-300 sm:p-7",
-        interactive && "hover:border-accent/60 hover:bg-navy-800/50",
+        "group relative border border-line bg-ink-2/50 p-6 transition-colors duration-500 sm:p-8",
+        interactive && "hover:border-accent/60 hover:bg-ink-2",
         className,
       )}
     >
@@ -37,8 +37,8 @@ export function OutlineCard({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute -top-px -right-px size-7 bg-accent transition-transform duration-300",
-          interactive && "group-hover:scale-110",
+          "absolute -top-px -right-px size-2.5 bg-accent transition-transform duration-500",
+          interactive && "group-hover:scale-[2]",
         )}
         style={{ transformOrigin: "top right" }}
       />

@@ -53,6 +53,19 @@ RECIPES = {
     "menu-work": ("tudor-frontage.jpg", None, 0.30),
     # Wide closing scene: the oak and the field at sunrise.
     "cta-oak": ("raw:14", (0.00, 0.30, 1.00, 0.86), 0.40),
+    # The About page header: the park path under autumn trees.
+    "about-park": ("park-path.jpg", None, 0.34),
+    # Gallery tiles and bands on the About and Whitchurch pages. A touch
+    # more of the real colour is kept, since they are shown larger and
+    # side by side, but they sit in the same navy as everything else.
+    "farm-gate": ("farm-gate.jpg", None, 0.42),
+    "park-path": ("park-path.jpg", None, 0.42),
+    "oak-field": ("oak-field.jpg", None, 0.42),
+    "clock-portrait": ("clock-portrait.jpg", None, 0.4),
+    "tudor-frontage": ("tudor-frontage.jpg", None, 0.4),
+    "church-street": ("church-street.jpg", None, 0.4),
+    "clock-band": ("clock-band.jpg", None, 0.4),
+    "farmland-band": ("farmland-band.jpg", None, 0.45),
     # The high-street section on the home page.
     "high-street": ("tudor-frontage.jpg", None, 0.32),
 }

@@ -40,8 +40,8 @@ export function CollapsibleCard({
         "group h-full",
         glassSurface({ interactive: true }),
         // The lit state, driven by the element's own open attribute
-        "open:border-accent/45 open:bg-white/[0.075]",
-        "open:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_36px_-14px_rgba(45,212,191,0.45)]",
+        "open:border-accent/60 open:bg-ink-2",
+        "open:shadow-[0_20px_60px_-25px_rgba(45,212,191,0.35)]",
         className,
       )}
     >
@@ -55,7 +55,7 @@ export function CollapsibleCard({
              that one — stretching the whole row to match would leave the
              unopened card as a tall empty box. */
           "min-h-[6.5rem] sm:min-h-[7rem]",
-          "rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
           // Safari renders a disclosure triangle without this
           "[&::-webkit-details-marker]:hidden",
         )}
@@ -63,9 +63,9 @@ export function CollapsibleCard({
         {icon && (
           <span
             className={cn(
-              "inline-flex size-11 shrink-0 items-center justify-center rounded-xl transition-colors duration-300",
-              "border border-accent/25 bg-accent/10 text-accent",
-              "group-open:border-accent/50 group-open:bg-accent/20",
+              "inline-flex size-11 shrink-0 items-center justify-center transition-colors duration-500",
+              "border border-line-strong text-accent",
+              "group-open:border-accent",
             )}
           >
             <Icon name={icon} className="size-5" />
@@ -74,11 +74,11 @@ export function CollapsibleCard({
 
         <span className="min-w-0 flex-1">
           {eyebrow && (
-            <span className="mb-1 block font-display text-xs font-semibold tracking-[0.14em] text-accent uppercase">
+            <span className="mb-1.5 block font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
               {eyebrow}
             </span>
           )}
-          <span className="block font-display text-lg font-bold text-white">
+          <span className="block font-display text-xl font-medium tracking-[-0.01em] text-bone">
             {title}
           </span>
           {summary && (
@@ -92,9 +92,9 @@ export function CollapsibleCard({
         <span
           aria-hidden="true"
           className={cn(
-            "mt-1 inline-flex size-7 shrink-0 items-center justify-center rounded-full",
-            "border border-white/15 text-mist-300 transition-all duration-300",
-            "group-hover:border-white/30 group-hover:text-white",
+            "mt-1 inline-flex size-7 shrink-0 items-center justify-center",
+            "border border-line-strong text-bone-dim transition-all duration-500",
+            "group-hover:border-accent group-hover:text-accent",
             "group-open:rotate-180 group-open:border-accent/50 group-open:text-accent",
           )}
         >
@@ -113,17 +113,17 @@ export function CollapsibleCard({
       {/* Detail first, photograph second. The image used to sit between the
           summary and the detail, so opening a card pushed the text you had
           just asked for below a large picture and often off-screen. */}
-      <div className="border-t border-white/10 px-6 pt-5 pb-6 sm:px-7 sm:pb-7">
+      <div className="border-t border-line px-6 pt-5 pb-6 sm:px-7 sm:pb-7">
         {children}
       </div>
 
       {media && (
-        <div className="relative aspect-[16/9] overflow-hidden border-t border-white/10">
+        <div className="relative aspect-[16/9] overflow-hidden border-t border-line">
           {media}
           {/* Sits the photograph back into the card rather than letting it
               punch a bright hole in the glass. */}
-          <div className="absolute inset-0 bg-navy-950/35" />
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-950/80 to-transparent" />
+          <div className="absolute inset-0 bg-ink/35" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/80 to-transparent" />
         </div>
       )}
     </details>

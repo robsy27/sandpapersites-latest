@@ -1,57 +1,106 @@
-import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/ui/Reveal";
+import Image from "next/image";
 import { VideoBackdrop } from "@/components/chrome/VideoBackdrop";
-import { ImageBackdrop } from "@/components/chrome/ImageBackdrop";
+import { Frame } from "@/components/premium/Frame";
+import { SplitLines } from "@/components/premium/SplitLines";
+import { SandGrain } from "@/components/premium/SandGrain";
+import { splitTitle } from "@/lib/splitTitle";
 
-/** Shared hero band for inner pages. */
+/**
+ * The top of every inner page, built like the home page's hero so the site
+ * reads as one piece.
+ *
+ * With `image`: the photograph sits in an angled panel on the right on wide
+ * screens (above the words on a phone), covered in grain that is sanded off
+ * as the page opens. With `video`: the clip fills the background under a
+ * heavy scrim, desktop only, as before. With neither, the Shrewsbury clip
+ * is the default, since Shropshire is the home county.
+ *
+ * The headline animates from CSS alone, so it never waits for scripts.
+ */
 export function PageHeader({
   eyebrow,
   title,
   lead,
   video,
   image,
+  imageAlt = "",
 }: {
   eyebrow: string;
   title: string;
   lead: string;
-  /** Looping clip behind the band. Replaces the ambient backdrop. */
   video?: string;
-  /**
-   * A still photograph behind the band, for a page whose place matters and
-   * for which there is no clip of the right town. Takes the place of the
-   * default clip rather than sitting under it.
-   */
   image?: string;
+  imageAlt?: string;
 }) {
-  /* Every inner page gets footage, not just the county pages. Shrewsbury is
-     the default because Shropshire is the home county; the Cheshire page
-     passes Chester explicitly.
-
-     A page that passes its own photograph opts out of that default. The
-     Whitchurch page needs to: it was playing Shrewsbury under a headline
-     about being based in Whitchurch. */
   const clip = video ?? (image ? undefined : "/video/shrewsbury.mp4");
-  return (
-    /* Given real height and its content vertically centred. It used to be a
-       shallow band with the title crowded against the fixed header, which
-       read as the page starting mid-sentence. */
-    <section className="relative flex min-h-[58svh] items-center overflow-hidden bg-navy-900 py-20 sm:min-h-[62svh] sm:py-24 lg:py-28 full:bg-navy-900/82">
-      {clip && <VideoBackdrop src={clip} />}
-      {image && !clip && <ImageBackdrop src={image} />}
 
-      <Container className="relative w-full">
-        <Reveal className="max-w-3xl">
-          <p className="font-display text-xs font-semibold tracking-[0.18em] text-accent uppercase">
-            {eyebrow}
+  return (
+    <section className="relative -mt-header flex min-h-[78svh] flex-col overflow-hidden lg:min-h-[86svh]">
+      {clip && (
+        <div className="absolute inset-0">
+          <VideoBackdrop src={clip} strength={0.42} />
+          <div aria-hidden="true" className="bg-grain absolute inset-0 opacity-[0.07] mix-blend-soft-light" />
+        </div>
+      )}
+
+      {image && (
+        <div className="relative h-[38svh] min-h-[15rem] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[46%]">
+          <div className="absolute inset-0 overflow-hidden lg:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
+            <Image
+              src={image}
+              alt={imageAlt}
+              fill
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 1024px) 46vw, 100vw"
+              quality={90}
+              className="object-cover"
+            />
+            <SandGrain />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/50 lg:bg-gradient-to-r lg:from-ink/70 lg:via-transparent lg:to-ink/20"
+            />
+          </div>
+          <p className="pointer-events-none absolute top-[calc(var(--spacing-header)+1.5rem)] right-5 text-right font-mono text-[10px] tracking-[0.22em] text-bone uppercase sm:right-8 lg:right-12">
+            Whitchurch, Shropshire
+            <span className="mt-1 block text-bone-dim">52.97° N · 2.68° W</span>
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold text-balance text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05]">
-            {title}
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-mist-300">
+        </div>
+      )}
+
+      <Frame className="relative flex flex-1 flex-col justify-end pt-10 pb-14 lg:pt-[calc(var(--spacing-header)+4rem)] lg:pb-20">
+        <div className={image ? "lg:max-w-[52%]" : "max-w-5xl"}>
+          <p className="rise flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">
+            <span aria-hidden="true" className="h-px w-10 bg-accent" />
+            Sandpaper Sites <span aria-hidden="true" className="text-accent">/</span> {eyebrow}
+          </p>
+          <SplitLines
+            as="h1"
+            auto
+            delay={80}
+            className="mt-8 font-display text-[2.5rem] leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-[4.2rem] xl:text-[4.8rem]"
+            lines={splitTitle(title)}
+          />
+          <p
+            className="rise mt-8 max-w-[36rem] text-base leading-relaxed text-mist-300 sm:text-lg"
+            style={{ "--d": "380ms" } as React.CSSProperties}
+          >
             {lead}
           </p>
-        </Reveal>
-      </Container>
+        </div>
+
+        <div
+          className="rise mt-14 flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase"
+          style={{ "--d": "600ms" } as React.CSSProperties}
+          aria-hidden="true"
+        >
+          <span className="relative block h-10 w-px overflow-hidden bg-line">
+            <span className="scroll-cue absolute inset-x-0 top-0 h-1/2 bg-accent" />
+          </span>
+          Scroll
+        </div>
+      </Frame>
     </section>
   );
 }

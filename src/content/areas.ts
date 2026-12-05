@@ -167,26 +167,26 @@ export const areas: Area[] = [
     place: "Whitchurch",
     /* Photographs taken in the town. See docs/photography.md for what each
        is, and scripts/whitchurch-images.py for how they were cut. */
-    image: "/images/whitchurch/clock-header.jpg",
+    image: "/images/graded/menu-about.jpg",
     gallery: [
       {
-        src: "/images/whitchurch/clock-portrait.jpg",
+        src: "/images/graded/clock-portrait.jpg",
         alt: "The town clock in Whitchurch, dressed in a Christmas garland, with a map board for walkers beside it and shops behind",
         caption: "The town clock",
       },
       {
-        src: "/images/whitchurch/tudor-frontage.jpg",
+        src: "/images/graded/tudor-frontage.jpg",
         alt: "A black-and-white timber-framed building in Whitchurch with a traditional gold-lettered shopfront",
         caption: "Timber and gilt lettering",
       },
       {
-        src: "/images/whitchurch/church-street.jpg",
+        src: "/images/graded/church-street.jpg",
         alt: "Looking along a Whitchurch street towards the church tower, with shopfronts on one side and red-brick buildings ahead",
         caption: "Towards the church tower",
       },
     ],
     band: {
-      src: "/images/whitchurch/farmland-band.jpg",
+      src: "/images/graded/farmland-band.jpg",
       alt: "Frost on farmland near Whitchurch at sunrise, with round bales wrapped in white scattered across the field",
       eyebrow: "Around the town",
       title: "Town on one side, farmland on the other.",

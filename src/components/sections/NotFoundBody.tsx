@@ -15,13 +15,13 @@ import { ButtonLink } from "@/components/ui/Button";
  */
 export function NotFoundBody() {
   return (
-    <section className="flex min-h-[70vh] items-center bg-navy-900 py-24">
+    <section className="flex min-h-[70vh] items-center bg-ink py-24">
       <Container>
         <div className="mx-auto max-w-xl text-center">
           <p className="font-display text-sm font-semibold tracking-[0.18em] text-accent uppercase">
             404
           </p>
-          <h1 className="mt-5 font-display text-4xl font-bold text-white sm:text-5xl">
+          <h1 className="mt-5 font-display text-4xl font-bold text-bone sm:text-5xl">
             That page has wandered off.
           </h1>
           <p className="no-justify mt-6 text-base leading-relaxed text-mist-300">

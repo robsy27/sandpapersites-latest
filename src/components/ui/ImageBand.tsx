@@ -51,17 +51,17 @@ export function ImageBand({
         className={cn(
           "absolute inset-0",
           align === "center"
-            ? "bg-navy-950/70"
-            : "bg-gradient-to-r from-navy-950/92 via-navy-950/70 to-navy-950/35",
+            ? "bg-ink/70"
+            : "bg-gradient-to-r from-ink/92 via-ink/70 to-ink/35",
         )}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-navy-950 to-transparent"
+        className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ink to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent"
       />
 
       <Container className="relative flex h-full items-center">
@@ -72,11 +72,11 @@ export function ImageBand({
           )}
         >
           {eyebrow && (
-            <p className="mb-3 font-display text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+            <p className="mb-3 font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
               {eyebrow}
             </p>
           )}
-          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl lg:text-4xl">
+          <h2 className="font-display text-2xl font-bold text-bone sm:text-3xl lg:text-4xl">
             {title}
           </h2>
           {body && (

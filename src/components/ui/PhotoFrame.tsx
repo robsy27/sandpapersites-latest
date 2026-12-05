@@ -29,7 +29,7 @@ export function PhotoFrame({
         className="absolute -inset-6 rounded-[2rem] bg-accent/10 blur-3xl"
       />
       <div
-        className="relative overflow-hidden rounded-2xl border border-navy-600 bg-navy-800 shadow-2xl shadow-black/50"
+        className="relative overflow-hidden border border-line-strong bg-ink-2 shadow-2xl shadow-black/50"
         style={{ aspectRatio: ratio }}
       >
         <Image
@@ -44,9 +44,9 @@ export function PhotoFrame({
           <>
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950/85 to-transparent"
+              className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/85 to-transparent"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 p-4 font-display text-xs font-semibold tracking-[0.14em] text-white uppercase sm:p-5">
+            <figcaption className="absolute inset-x-0 bottom-0 p-4 font-display text-xs font-semibold tracking-[0.14em] text-bone uppercase sm:p-5">
               {caption}
             </figcaption>
           </>

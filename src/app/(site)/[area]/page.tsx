@@ -106,7 +106,7 @@ export default async function AreaPage({
           {area.needs.map((need, index) => (
             <Reveal as="li" key={need.title} delay={index * 70}>
               <GlassCard interactive className="h-full p-6">
-                <h3 className="font-display text-lg font-bold text-white">
+                <h3 className="font-display text-lg font-bold text-bone">
                   {need.title}
                 </h3>
                 <p className="mt-2.5 text-body leading-relaxed text-mist-300">
@@ -141,7 +141,7 @@ export default async function AreaPage({
         <ul className="mt-10 flex flex-wrap gap-3">
           {area.towns.map((town, index) => (
             <Reveal as="li" key={town} delay={index * 40}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-navy-700 bg-navy-800/50 px-4 py-2 text-body text-mist-300">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/50 px-4 py-2 text-body text-mist-300">
                 <Icon name="check" className="size-3.5 shrink-0 text-accent" />
                 {town}
               </span>

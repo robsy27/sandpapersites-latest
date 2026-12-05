@@ -45,7 +45,7 @@ export function GhostWord({
            which is not a margin so much as a coincidence. 10vw leaves
            around fifty there and several hundred higher up the range, and
            still reads as a graphic rather than as a word. */
-        "text-[clamp(4rem,10vw,14rem)] text-white/[0.035]",
+        "text-[clamp(4rem,10vw,14rem)] text-bone/[0.03]",
         position === "right" && "top-1/2 -right-10 -translate-y-1/2",
         position === "left" && "top-1/2 -left-10 -translate-y-1/2",
         position === "centre" &&

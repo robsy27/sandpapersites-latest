@@ -14,13 +14,11 @@ export function glassSurface({
   interactive = false,
 }: { active?: boolean; interactive?: boolean } = {}) {
   return cn(
-    "rounded-2xl border backdrop-blur-xl transition-all duration-300 ease-out",
-    // Base pane: barely-there white wash with a top-edge highlight
-    "bg-white/[0.045] border-white/10",
-    "shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]",
-    interactive && "hover:border-white/20 hover:bg-white/[0.06]",
-    active &&
-      "border-accent/45 bg-white/[0.075] shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_36px_-14px_rgba(45,212,191,0.45)]",
+    "border backdrop-blur-md transition-[border-color,background-color,box-shadow] duration-500 ease-[var(--ease-out-expo)]",
+    // Base pane: a faint panel with a hairline edge
+    "border-line bg-ink-2/60",
+    interactive && "hover:border-line-strong hover:bg-ink-2/90",
+    active && "border-accent/60 bg-ink-2 shadow-[0_20px_60px_-25px_rgba(45,212,191,0.35)]",
   );
 }
 

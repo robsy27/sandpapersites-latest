@@ -103,6 +103,8 @@ export default function AboutPage() {
         eyebrow="About"
         title="I started this because the gap was obvious."
         lead="Small local businesses were being quoted thousands by agencies, or left wrestling with a website builder at 11pm. There was nothing sensible in between."
+        image="/images/graded/about-park.jpg"
+        imageAlt="A path across a park in Whitchurch under autumn trees"
       />
 
       {/* Story.
@@ -119,7 +121,7 @@ export default function AboutPage() {
               cheapest credibility on the site, and the one thing an agency
               cannot copy. */}
           <div className="flex items-center gap-5">
-            <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl border border-navy-700">
+            <div className="relative size-20 shrink-0 overflow-hidden border border-line">
               <Image
                 src="/images/tom-robinson.jpg"
                 alt="Tom Robinson, who builds and looks after every Sandpaper Sites website"
@@ -129,7 +131,7 @@ export default function AboutPage() {
               />
             </div>
             <div>
-              <p className="font-display text-base font-bold text-white">
+              <p className="font-display text-base font-bold text-bone">
                 Tom Robinson
               </p>
               <p className="mt-1 text-body text-mist-400">
@@ -141,7 +143,7 @@ export default function AboutPage() {
 
         <div className="mt-12">
           <Reveal>
-            <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-bold text-bone sm:text-4xl">
               The story
             </h2>
             {/* Two columns from lg up, rather than one column capped at
@@ -197,7 +199,7 @@ export default function AboutPage() {
             columns and never leaves a hole in the last row. */}
         <div className="mt-16">
           <Reveal>
-            <h2 className="font-display text-lg font-bold text-white">
+            <h2 className="font-display text-lg font-bold text-bone">
               In short
             </h2>
           </Reveal>
@@ -216,7 +218,7 @@ export default function AboutPage() {
       </Section>
 
       <ImageBand
-        src="/images/whitchurch/clock-band.jpg"
+        src="/images/graded/clock-band.jpg"
         alt="The town clock on a Whitchurch street, set against a red-brick building with white sash windows"
         eyebrow="Based in Whitchurch"
         title="One person, one laptop, no agency."
@@ -240,7 +242,7 @@ export default function AboutPage() {
                 <span className="inline-flex size-11 items-center justify-center border border-accent/30 bg-accent/10 text-accent">
                   <Icon name={principle.icon} className="size-5" />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-bold text-white">
+                <h3 className="mt-5 font-display text-lg font-bold text-bone">
                   {principle.title}
                 </h3>
                 <p className="mt-2.5 text-body leading-relaxed text-mist-300">
@@ -265,17 +267,17 @@ export default function AboutPage() {
           className="mt-12"
           photos={[
             {
-              src: "/images/whitchurch/farm-gate.jpg",
+              src: "/images/graded/farm-gate.jpg",
               alt: "A farm gate and hedgerow lit orange by early sun on a country lane near Whitchurch, with a frosted field beyond",
               caption: "A lane near town, first light",
             },
             {
-              src: "/images/whitchurch/park-path.jpg",
+              src: "/images/graded/park-path.jpg",
               alt: "A path running up a grassy slope in a Whitchurch park, with autumn trees and fallen leaves under a blue sky",
               caption: "The park in autumn",
             },
             {
-              src: "/images/whitchurch/oak-field.jpg",
+              src: "/images/graded/oak-field.jpg",
               alt: "Early-morning frost across a field near Whitchurch, with a metal farm gate and an oak holding its autumn leaves",
               caption: "Frost on the fields",
             },
@@ -294,7 +296,7 @@ export default function AboutPage() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-2">
           <Reveal>
-            <div className="h-full rounded-2xl border border-navy-900/10 bg-white p-7 sm:p-8">
+            <div className="h-full border border-navy-900/10 bg-white p-7 sm:p-8">
               <h3 className="font-display text-lg font-bold text-navy-900">
                 Built for
               </h3>
@@ -316,7 +318,7 @@ export default function AboutPage() {
           </Reveal>
 
           <Reveal delay={70}>
-            <div className="h-full rounded-2xl border border-navy-900/10 bg-mist-50 p-7 sm:p-8">
+            <div className="h-full border border-navy-900/10 bg-mist-50 p-7 sm:p-8">
               <h3 className="font-display text-lg font-bold text-navy-900">
                 Probably not the right fit
               </h3>

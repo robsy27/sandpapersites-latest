@@ -46,6 +46,8 @@ export default function ServicesPage() {
         eyebrow="Services"
         title="Everything a small business site needs. Nothing it doesn’t."
         lead="Three parts, one monthly relationship. Here’s exactly what each one covers and what it costs."
+        image="/images/graded/menu-services.jpg"
+        imageAlt="A Whitchurch street of shopfronts leading to the church tower"
       />
 
       {/* Build / Host / Edit in full */}
@@ -80,7 +82,7 @@ export default function ServicesPage() {
                       {service.coolTint && (
                         <div
                           aria-hidden="true"
-                          className="absolute inset-0 bg-navy-900/45 mix-blend-multiply"
+                          className="absolute inset-0 bg-ink/45 mix-blend-multiply"
                         />
                       )}
                     </>
@@ -126,10 +128,10 @@ export default function ServicesPage() {
           {included.map((item, index) => (
             <Reveal as="li" key={item.title} delay={index * 70}>
               <GlassCard interactive className="group h-full p-6">
-                <span className="inline-flex size-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent transition-colors duration-300 group-hover:border-accent/50 group-hover:bg-accent/20">
+                <span className="inline-flex size-11 items-center justify-center border border-line-strong text-accent transition-colors duration-300 group-hover:border-accent/50 group-hover:bg-accent/20">
                   <Icon name={item.icon} className="size-5" />
                 </span>
-                <h3 className="mt-5 font-display text-lg font-bold text-white">
+                <h3 className="mt-5 font-display text-lg font-bold text-bone">
                   {item.title}
                 </h3>
                 <p className="mt-2.5 text-body leading-relaxed text-mist-300">
@@ -167,10 +169,10 @@ export default function ServicesPage() {
           {feeExplainer.map((fee, index) => (
             <Reveal as="li" key={fee.label} delay={index * 70}>
               <GlassCard interactive className="h-full p-6 sm:p-7">
-                <span className="inline-flex size-12 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                <span className="inline-flex size-12 items-center justify-center border border-line-strong text-accent">
                   <Icon name={fee.icon} className="size-6" />
                 </span>
-                <h3 className="mt-6 font-display text-xl font-bold text-white">
+                <h3 className="mt-6 font-display text-xl font-bold text-bone">
                   {fee.label}
                 </h3>
                 <p className="mt-1.5 text-xs font-semibold tracking-wide text-accent uppercase">
@@ -195,7 +197,7 @@ export default function ServicesPage() {
             {pricingNotes.map((note) => (
               <li
                 key={note}
-                className="flex h-full gap-3 rounded-xl border border-navy-700 bg-navy-800/40 p-5 text-body leading-relaxed text-mist-300"
+                className="flex h-full gap-3 border border-line bg-ink-2/40 p-5 text-body leading-relaxed text-mist-300"
               >
                 <Icon name="check" className="mt-1 size-3.5 shrink-0 text-accent" />
                 {note}
@@ -205,30 +207,30 @@ export default function ServicesPage() {
         </Reveal>
       </Section>
 
-      {/* How it works */}
-      <Section tone="light">
+      {/* How it works. A real sequence, so it is numbered, and laid out as
+          a line you read left to right with the step number set large. */}
+      <Section tone="navy">
         <SectionHeading
-          tone="light"
           eyebrow="How it works"
           title="Three steps from call to live."
           lead="No lengthy onboarding, no 40-page proposal. Most sites go from first conversation to live in two to three weeks."
         />
 
-        <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-16 grid gap-px border border-line bg-line lg:mt-20 lg:grid-cols-3">
           {process.map((item, index) => (
-            <Reveal as="li" key={item.step} delay={index * 70}>
-              <div className="h-full rounded-2xl border border-navy-900/10 bg-white p-7 transition-all duration-250 ease-out hover:-translate-y-1 hover:shadow-lg">
-                <span className="font-display text-4xl font-bold text-accent-ink/25 tabular-nums">
+            <li key={item.step} className="group relative bg-ink">
+              <Reveal delay={index * 110} className="relative h-full p-8 sm:p-10">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-x-100"
+                />
+                <span className="block font-display text-7xl leading-none font-light tracking-[-0.05em] text-accent/80 tabular-nums">
                   {item.step}
                 </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-navy-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2.5 text-body leading-relaxed text-mist-700">
-                  {item.body}
-                </p>
-              </div>
-            </Reveal>
+                <h3 className="mt-8 font-display text-xl font-medium text-bone">{item.title}</h3>
+                <p className="mt-3 text-[0.9375rem] leading-relaxed text-mist-400">{item.body}</p>
+              </Reveal>
+            </li>
           ))}
         </ol>
       </Section>

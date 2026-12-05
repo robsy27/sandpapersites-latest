@@ -19,6 +19,8 @@ export default function WorkPage() {
         eyebrow="Work"
         title="Sites built the way local businesses actually get found."
         lead="Real work for a real business, with the reasoning behind every decision. Click through to see what the brief was and what got built."
+        image="/images/graded/menu-work.jpg"
+        imageAlt="A black-and-white timber-framed building in Whitchurch"
       />
 
       {/* The same treatment that was briefly on the home page. It belongs
@@ -32,7 +34,7 @@ export default function WorkPage() {
           survives. Restore a grid here when there is a second project. */}
       <Section tone="deep" className="py-12 sm:py-14">
         <Reveal>
-          <p className="mx-auto max-w-2xl rounded-2xl border border-navy-700 bg-navy-800/40 p-6 text-center text-body leading-relaxed text-mist-300">
+          <p className="mx-auto max-w-2xl border border-line bg-ink-2/40 p-6 text-center text-body leading-relaxed text-mist-300">
             One client so far, and it is a real one you can go and look at.
             I&rsquo;d rather show you a single site that is live and working
             than a portfolio padded with work nobody paid for.

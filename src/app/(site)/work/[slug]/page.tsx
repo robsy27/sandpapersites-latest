@@ -55,14 +55,14 @@ export default async function ProjectPage({
       />
 
       {/* Header */}
-      <section className="relative overflow-hidden bg-navy-900 pt-10 pb-14 sm:pt-12 sm:pb-16">
+      <section className="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-32">
         <AmbientBackground intensity="soft" />
 
         <Container className="relative">
           <Reveal>
             <Link
               href="/work"
-              className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-mist-300 transition-colors hover:text-accent"
+              className="inline-flex min-h-11 items-center gap-2 font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase transition-colors hover:text-accent"
             >
               <Icon name="arrowRight" className="size-4 rotate-180" />
               All work
@@ -73,7 +73,8 @@ export default async function ProjectPage({
             <div className="lg:col-span-6">
               <Reveal delay={70}>
                 <div className="flex flex-wrap items-center gap-3">
-                  <p className={`font-display text-xs font-semibold tracking-[0.18em] uppercase ${project.accent}`}>
+                  <p className="flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">
+                    <span aria-hidden="true" className="h-px w-10 bg-accent" />
                     {project.sector}
                   </p>
                   {project.concept ? (
@@ -81,12 +82,13 @@ export default async function ProjectPage({
                       Concept build
                     </span>
                   ) : (
-                    <span className="rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-accent uppercase">
+                    <span className="inline-flex items-center gap-2 border border-accent/50 px-2.5 py-1 font-mono text-[9px] tracking-[0.2em] text-accent uppercase">
+                      <span aria-hidden="true" className="size-1.5 animate-pulse rounded-full bg-accent" />
                       Live client site
                     </span>
                   )}
                 </div>
-                <h1 className="mt-5 font-display text-4xl font-bold text-white sm:text-5xl">
+                <h1 className="mt-8 font-display text-6xl leading-[0.95] font-bold tracking-[-0.045em] text-bone sm:text-7xl lg:text-8xl">
                   {project.name}
                 </h1>
                 <p className="mt-6 text-lg leading-relaxed text-mist-300">
@@ -97,7 +99,7 @@ export default async function ProjectPage({
                   {project.tags.map((tag) => (
                     <li
                       key={tag}
-                      className="rounded-full border border-navy-700 bg-navy-800/60 px-3 py-1.5 text-xs font-medium text-mist-300"
+                      className="border border-line px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-bone-dim uppercase"
                     >
                       {tag}
                     </li>
@@ -121,8 +123,9 @@ export default async function ProjectPage({
               </Reveal>
             </div>
 
-            <Reveal delay={140} className="lg:col-span-6">
-              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-navy-700">
+            <Reveal delay={140} className="relative lg:col-span-6">
+              <div className="hud-corners absolute -inset-3" aria-hidden="true" />
+              <div className="img-reveal relative aspect-[16/10] overflow-hidden border border-line">
                 {project.image ? (
                   <Image
                     src={project.image}
@@ -135,7 +138,7 @@ export default async function ProjectPage({
                 ) : (
                   <Scene name={project.scene} />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
               </div>
             </Reveal>
           </div>
@@ -149,13 +152,13 @@ export default async function ProjectPage({
       <Section tone="deep" ghost="Brief" ghostAt="right">
         <div className="max-w-3xl">
           <Reveal>
-            <p className="font-display text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+            <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
               01 — The brief
             </p>
             {/* Generic, not the client's name: this template serves every
                 project, so a hardcoded "What Dan needed" would be wrong the
                 moment a second one is added. */}
-            <h2 className="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-bold text-bone sm:text-4xl">
               Where they started
             </h2>
           </Reveal>
@@ -195,7 +198,7 @@ export default async function ProjectPage({
             {project.gallery.map((shot, index) => (
               <Reveal key={shot.src} delay={index * 90}>
                 <figure>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-navy-900/10 shadow-lg">
+                  <div className="relative aspect-[16/10] overflow-hidden border border-navy-900/10 shadow-lg">
                     <Image
                       src={shot.src}
                       alt={shot.alt}
@@ -220,7 +223,7 @@ export default async function ProjectPage({
           {/* Conditional tense: speculative for a concept, past for work that
               actually shipped. Saying "what I'd build" about a live client
               site undersells it and reads as though it never happened. */}
-          <h2 className="font-display text-3xl font-bold text-white">
+          <h2 className="font-display text-3xl font-bold text-bone">
             {project.concept
               ? "What I’d build, and why"
               : "What I built, and why"}

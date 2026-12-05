@@ -34,10 +34,10 @@ export function WorkTeaser() {
         <Reveal className="lg:col-span-6">
           <Link
             href={`/work/${project.slug}`}
-            className="group block overflow-hidden rounded-2xl border border-navy-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="group block overflow-hidden border border-line focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <div
-              className="relative aspect-[4/3] overflow-hidden bg-navy-950"
+              className="relative aspect-[4/3] overflow-hidden bg-ink"
               data-parallax="5"
             >
               {project.image && (
@@ -49,16 +49,16 @@ export function WorkTeaser() {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
             </div>
           </Link>
         </Reveal>
 
         <Reveal delay={90} className="lg:col-span-6">
-          <p className="font-display text-xs font-semibold tracking-[0.18em] text-accent uppercase">
+          <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
             {project.sector}
           </p>
-          <h3 className="mt-4 font-display text-3xl font-bold text-white sm:text-4xl">
+          <h3 className="mt-4 font-display text-3xl font-bold text-bone sm:text-4xl">
             {project.name}
           </h3>
           <p className="mt-5 text-lg leading-relaxed text-mist-300">

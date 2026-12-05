@@ -32,6 +32,8 @@ export default function ContactPage() {
         eyebrow="Contact"
         title="Tell me about your business."
         lead="Fill in the form and I’ll come back with a straight answer on cost and timescale — usually within one working day. Or skip ahead and book a call."
+        image="/images/graded/menu-contact.jpg"
+        imageAlt="An open field gate on a lane outside Whitchurch at sunrise"
       />
 
       <Section tone="deep">
@@ -42,7 +44,7 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <Reveal className="h-full">
               <GlassCard className="h-full p-6 sm:p-9">
-                <h2 className="font-display text-2xl font-bold text-white">
+                <h2 className="font-display text-2xl font-bold text-bone">
                   Get a free quote
                 </h2>
                 <p className="mt-3 text-body leading-relaxed text-mist-300">
@@ -61,10 +63,10 @@ export default function ContactPage() {
             <Reveal delay={100} className="flex h-full flex-col gap-6">
               {/* Book a call */}
               <GlassCard active className="flex-1 p-6 sm:p-8">
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                <span className="inline-flex size-12 items-center justify-center bg-accent/15 text-accent">
                   <Icon name="calendar" className="size-6" />
                 </span>
-                <h2 className="mt-6 font-display text-xl font-bold text-white">
+                <h2 className="mt-6 font-display text-xl font-bold text-bone">
                   Rather just talk?
                 </h2>
                 <p className="mt-3 text-body leading-relaxed text-mist-300">
@@ -86,14 +88,14 @@ export default function ContactPage() {
 
               {/* Direct details */}
               <GlassCard className="flex flex-1 flex-col p-6 sm:p-8">
-                <h2 className="font-display text-lg font-bold text-white">
+                <h2 className="font-display text-lg font-bold text-bone">
                   Direct details
                 </h2>
                 <ul className="mt-5 space-y-1">
                   <li>
                     <a
                       href={`mailto:${site.email}`}
-                      className="flex min-h-11 items-center gap-3 rounded-lg text-sm text-mist-300 transition-colors hover:text-accent break-anywhere"
+                      className="flex min-h-11 items-center gap-3 text-sm text-mist-300 transition-colors hover:text-accent break-anywhere"
                     >
                       <Icon name="mail" className="size-4 shrink-0 text-accent" />
                       {site.email}
@@ -102,7 +104,7 @@ export default function ContactPage() {
                   <li>
                     <a
                       href={`tel:${site.phone}`}
-                      className="flex min-h-11 items-center gap-3 rounded-lg text-sm text-mist-300 transition-colors hover:text-accent"
+                      className="flex min-h-11 items-center gap-3 text-sm text-mist-300 transition-colors hover:text-accent"
                     >
                       <Icon name="phone" className="size-4 shrink-0 text-accent" />
                       {site.phoneDisplay}
@@ -117,8 +119,8 @@ export default function ContactPage() {
                 {/* Fills the space left under the three details once the card
                     was stretched to match the form, and ends the column on an
                     invitation rather than a list. */}
-                <div className="mt-auto flex items-center gap-4 border-t border-white/10 pt-6">
-                  <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+                <div className="mt-auto flex items-center gap-4 border-t border-line pt-6">
+                  <span className="inline-flex size-11 shrink-0 items-center justify-center bg-accent/15 text-accent">
                     <Icon name="spark" className="size-5" />
                   </span>
                   <p className="text-body leading-snug text-mist-200">
@@ -137,7 +139,7 @@ export default function ContactPage() {
           too narrow for the answers. */}
       <Section tone="navy">
         <Reveal>
-          <h2 className="font-display text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="font-display text-3xl font-bold text-bone sm:text-4xl">
             FAQs
           </h2>
           <p className="mt-4 max-w-measure text-body leading-relaxed text-mist-300">

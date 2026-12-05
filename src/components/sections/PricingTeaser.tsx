@@ -25,14 +25,14 @@ function FeeRow({
     <div
       className={cn(
         "flex items-baseline justify-between gap-4 border-b py-3.5 last:border-0",
-        featured ? "border-navy-700" : "border-navy-900/10",
+        featured ? "border-line" : "border-navy-900/10",
       )}
     >
       <span className="min-w-0">
         <span
           className={cn(
             "block font-display text-sm font-semibold",
-            featured ? "text-white" : "text-navy-900",
+            featured ? "text-bone" : "text-navy-900",
           )}
         >
           {label}
@@ -52,7 +52,7 @@ function FeeRow({
           emphasis ? "text-2xl" : "text-lg",
           featured
             ? emphasis
-              ? "text-white"
+              ? "text-bone"
               : "text-accent"
             : emphasis
               ? "text-navy-900"
@@ -87,7 +87,7 @@ export function PricingTeaser() {
               two sections meet deliberately rather than as a hard line. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-navy-900/12 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-ink/12 to-transparent"
           />
           <div
             aria-hidden="true"
@@ -96,7 +96,7 @@ export function PricingTeaser() {
           {/* Matching fade on the way back out to the dark section below */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-navy-900/12 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink/12 to-transparent"
           />
         </>
       }
@@ -117,9 +117,9 @@ export function PricingTeaser() {
           <Reveal as="li" key={plan.id} delay={index * 70}>
             <div
               className={cn(
-                "relative flex h-full flex-col rounded-2xl border p-7 transition-all duration-250 ease-out sm:p-8",
+                "relative flex h-full flex-col border p-7 transition-all duration-250 ease-out sm:p-8",
                 plan.featured
-                  ? "border-navy-900 bg-navy-900 text-mist-200 shadow-xl"
+                  ? "border-navy-900 bg-ink text-mist-200 shadow-xl"
                   : "border-navy-900/10 bg-white hover:-translate-y-1 hover:shadow-lg",
               )}
             >
@@ -132,7 +132,7 @@ export function PricingTeaser() {
               <h3
                 className={cn(
                   "font-display text-xl font-bold",
-                  plan.featured ? "text-white" : "text-navy-900",
+                  plan.featured ? "text-bone" : "text-navy-900",
                 )}
               >
                 {plan.name}
@@ -158,7 +158,7 @@ export function PricingTeaser() {
               <div
                 className={cn(
                   "mt-5 border-t pt-2",
-                  plan.featured ? "border-navy-700" : "border-navy-900/10",
+                  plan.featured ? "border-line" : "border-navy-900/10",
                 )}
               >
                 <FeeRow

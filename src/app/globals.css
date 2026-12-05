@@ -394,7 +394,9 @@
 
   /* No entrance at all, and no waiting for one. */
   .split-auto .split-word > span,
-  .rise {
+  .rise,
+  .scroll-cue,
+  .sound-bar {
     animation: none !important;
   }
 
@@ -430,6 +432,26 @@ html.motion-minimal {
   animation: rise-in 900ms var(--ease-out-expo) both;
   animation-delay: calc(var(--d, 0ms) + var(--intro-wait));
 }
+/* The sound switch's level meter, moving while sound is on. */
+.sound-bar {
+  height: 3px;
+  animation: sound-bar 900ms ease-in-out infinite alternate;
+}
+@keyframes sound-bar {
+  0% { height: 3px; }
+  50% { height: 11px; }
+  100% { height: 5px; }
+}
+
+/* The scroll cue: a short teal stroke falling through a hairline. */
+.scroll-cue {
+  animation: scroll-cue 2.2s var(--ease-out-expo) infinite;
+}
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+
 @keyframes split-in {
   from { transform: translate3d(0, 108%, 0); }
   to { transform: none; }

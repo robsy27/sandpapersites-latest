@@ -7,6 +7,8 @@ import { cn } from "@/lib/cn";
 import { site } from "@/content/site";
 import { Logo } from "./Logo";
 import { MenuOverlay, menuItems } from "./MenuOverlay";
+import { SoundToggle } from "@/components/premium/SoundToggle";
+import { play } from "@/lib/sound";
 
 /**
  * The bar across the top, and the button that opens the full-screen menu.
@@ -37,6 +39,7 @@ export function Header() {
   }
 
   const close = useCallback(() => {
+    play("close");
     setOpen(false);
     toggleRef.current?.focus();
   }, []);
@@ -103,7 +106,8 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
+            <SoundToggle />
             <Link
               href="/contact"
               className="group hidden min-h-11 items-center gap-3 border border-line-strong py-2 pr-2 pl-4 font-mono text-[11px] tracking-[0.18em] text-bone uppercase transition-colors duration-300 hover:border-accent sm:inline-flex"
@@ -119,7 +123,11 @@ export function Header() {
             <button
               ref={toggleRef}
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              data-sound-silent
+              onClick={() => {
+                play(open ? "close" : "open");
+                setOpen((v) => !v);
+              }}
               aria-expanded={open}
               aria-controls="site-menu"
               className="group inline-flex min-h-11 items-center gap-3 px-2 font-mono text-[11px] tracking-[0.2em] text-bone uppercase"

@@ -188,9 +188,9 @@ export function ContactForm() {
     return (
       <div
         role="alert"
-        className="rounded-2xl border border-amber-400/35 bg-amber-500/10 p-8 sm:p-9"
+        className="border border-amber-400/35 bg-amber-500/10 p-8 sm:p-9"
       >
-        <h3 className="font-display text-xl font-bold text-white">
+        <h3 className="font-display text-xl font-bold text-bone">
           Let&rsquo;s get this to me another way
         </h3>
         <p className="mt-4 text-body leading-relaxed text-mist-300">
@@ -230,12 +230,12 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-accent/30 bg-accent/8 p-8 text-center sm:p-10"
+        className="border border-accent/30 bg-accent/8 p-8 text-center sm:p-10"
       >
         <span className="inline-flex size-14 items-center justify-center rounded-full bg-accent/15 text-accent">
           <Icon name="check" className="size-7" />
         </span>
-        <h3 className="mt-6 font-display text-2xl font-bold text-white">
+        <h3 className="mt-6 font-display text-2xl font-bold text-bone">
           Thanks — that’s with me.
         </h3>
         <p className="mx-auto mt-4 max-w-md text-body leading-relaxed text-mist-300">
@@ -271,7 +271,7 @@ export function ContactForm() {
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-xl border border-red-400/40 bg-red-500/10 p-5"
+          className="border border-red-400/40 bg-red-500/10 p-5"
         >
           <h3 className="font-display text-sm font-bold text-red-200">
             There {visibleErrors.length === 1 ? "is" : "are"}{" "}
@@ -283,7 +283,7 @@ export function ContactForm() {
               <li key={field}>
                 <a
                   href={`#${field}`}
-                  className="text-sm text-red-200 underline underline-offset-4 hover:text-white"
+                  className="text-sm text-red-200 underline underline-offset-4 hover:text-bone"
                 >
                   {labels[field]}: {errors[field]}
                 </a>
@@ -335,10 +335,10 @@ export function ContactForm() {
           className={cn(
             fieldClasses,
             "appearance-none bg-[length:1.1rem] bg-[right_1rem_center] bg-no-repeat pr-11",
-            values.businessType ? "text-white" : "text-mist-300",
+            values.businessType ? "text-bone" : "text-mist-300",
             touched.businessType && errors.businessType
               ? errorFieldClasses
-              : "border-navy-700",
+              : "border-line",
           )}
           style={{
             backgroundImage:
@@ -347,7 +347,7 @@ export function ContactForm() {
         >
           <option value="">Select the closest match…</option>
           {businessTypes.map((type) => (
-            <option key={type} value={type} className="bg-navy-800 text-white">
+            <option key={type} value={type} className="bg-ink-2 text-bone">
               {type}
             </option>
           ))}
@@ -381,7 +381,7 @@ export function ContactForm() {
             "resize-y",
             touched.message && errors.message
               ? errorFieldClasses
-              : "border-navy-700",
+              : "border-line",
           )}
         />
         <FieldError id="message-error" message={touched.message ? errors.message : undefined} />
@@ -434,7 +434,7 @@ export function ContactForm() {
 /* ---------------------------------------------------------------- pieces -- */
 
 const fieldClasses =
-  "w-full min-h-12 rounded-xl border bg-navy-800/60 px-4 py-3 text-base text-white " +
+  "w-full min-h-12 border bg-ink-2/60 px-4 py-3 text-base text-bone " +
   "placeholder:text-mist-300/60 transition-colors duration-200 " +
   "focus:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -450,7 +450,7 @@ function FieldLabel({
   return (
     <label
       htmlFor={htmlFor}
-      className="mb-2 block font-display text-sm font-semibold text-white"
+      className="mb-2 block font-display text-sm font-semibold text-bone"
     >
       {children}
       <span className="ml-1 text-accent" aria-hidden="true">
@@ -502,7 +502,7 @@ function TextField({
         aria-describedby={error ? `${field}-error` : undefined}
         className={cn(
           fieldClasses,
-          error ? errorFieldClasses : "border-navy-700",
+          error ? errorFieldClasses : "border-line",
         )}
         {...props}
       />
