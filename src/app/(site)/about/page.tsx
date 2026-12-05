@@ -13,7 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { HorizontalGallery } from "@/components/premium/HorizontalGallery";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Tom Robinson, Whitchurch Web Designer",
   description:
     "Why Sandpaper Sites exists: small local businesses deserve a professional website without agency prices or DIY builder frustration. Here’s the story.",
   alternates: { canonical: "/about" },
@@ -105,6 +105,7 @@ export default function AboutPage() {
         lead="Small local businesses were being quoted thousands by agencies, or left wrestling with a website builder at 11pm. There was nothing sensible in between."
         image="/images/graded/about-park.jpg"
         imageAlt="A path across a park in Whitchurch under autumn trees"
+        path="/about"
       />
 
       {/* Story.

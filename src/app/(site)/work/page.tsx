@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
-  title: "Our Work",
+  title: "Work: Websites for Local Businesses",
   description:
     "Concept builds for small local businesses — cafés, trades, salons, trainers, garages and landscapers. See the thinking behind each one.",
   alternates: { canonical: "/work" },
@@ -21,6 +21,7 @@ export default function WorkPage() {
         lead="Real work for a real business, with the reasoning behind every decision. Click through to see what the brief was and what got built."
         image="/images/graded/menu-work.jpg"
         imageAlt="A black-and-white timber-framed building in Whitchurch"
+        path="/work"
       />
 
       {/* The same treatment that was briefly on the home page. It belongs

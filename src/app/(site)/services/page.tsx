@@ -15,7 +15,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
-  title: "Services & Pricing",
+  title: "Website Design Services & Pricing",
   description:
     "Build, host and edit — explained. A one-off build fee from £495, monthly hosting from £25, and edits quoted per request so you only pay for what you need.",
   alternates: { canonical: "/services" },
@@ -48,6 +48,7 @@ export default function ServicesPage() {
         lead="Three parts, one monthly relationship. Here’s exactly what each one covers and what it costs."
         image="/images/graded/menu-services.jpg"
         imageAlt="A Whitchurch street of shopfronts leading to the church tower"
+        path="/services"
       />
 
       {/* Build / Host / Edit in full */}

@@ -70,6 +70,10 @@ export function SplitLines({
               </span>
             );
           })}
+          {/* A real space at the end of each line, so the heading's text
+              reads as words to a search engine or anything copying it, not
+              "yourbusiness" where one line meets the next. */}
+          {lineIndex < lines.length - 1 ? " " : null}
         </span>
       ))}
     </Tag>

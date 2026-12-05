@@ -13,7 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Promises } from "@/components/sections/Promises";
 
 export const metadata: Metadata = {
-  title: "Contact",
+  title: "Contact & Free Website Quote",
   description:
     "Get a free, no-obligation quote for your business website in Shropshire or Cheshire, or book a 30-minute intro call. Replies usually within one working day.",
   alternates: { canonical: "/contact" },
@@ -35,6 +35,7 @@ export default function ContactPage() {
         lead="Fill in the form and I’ll come back with a straight answer on cost and timescale — usually within one working day. Or skip ahead and book a call."
         image="/images/graded/menu-contact.jpg"
         imageAlt="An open field gate on a lane outside Whitchurch at sunrise"
+        path="/contact"
       />
 
       <Section tone="deep">

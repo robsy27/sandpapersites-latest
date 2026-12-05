@@ -74,6 +74,7 @@ export default async function AreaPage({
         lead={area.lead}
         video={area.video}
         image={area.image}
+        path={`/${area.slug}`}
       />
 
       {/* The county in its own right — the part that has to be genuinely

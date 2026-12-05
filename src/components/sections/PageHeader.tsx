@@ -3,7 +3,9 @@ import { VideoBackdrop } from "@/components/chrome/VideoBackdrop";
 import { Frame } from "@/components/premium/Frame";
 import { SplitLines } from "@/components/premium/SplitLines";
 import { SandGrain } from "@/components/premium/SandGrain";
+import Link from "next/link";
 import { splitTitle } from "@/lib/splitTitle";
+import { BreadcrumbSchema } from "@/components/layout/StructuredData";
 
 /**
  * The top of every inner page, built like the home page's hero so the site
@@ -24,6 +26,7 @@ export function PageHeader({
   video,
   image,
   imageAlt = "",
+  path,
 }: {
   eyebrow: string;
   title: string;
@@ -31,6 +34,10 @@ export function PageHeader({
   video?: string;
   image?: string;
   imageAlt?: string;
+  /** This page's address, e.g. "/services". With it, the label at the top
+      becomes a real breadcrumb (Home / this page) and the same trail is
+      published as structured data for search results. */
+  path?: string;
 }) {
   const clip = video ?? (image ? undefined : "/video/shrewsbury.mp4");
 
@@ -71,15 +78,26 @@ export function PageHeader({
 
       <Frame className="relative flex flex-1 flex-col justify-end pt-10 pb-14 lg:pt-[calc(var(--spacing-header)+4rem)] lg:pb-20">
         <div className={image ? "lg:max-w-[52%]" : "max-w-5xl"}>
-          <p className="rise flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">
-            <span aria-hidden="true" className="h-px w-10 bg-accent" />
-            Sandpaper Sites <span aria-hidden="true" className="text-accent">/</span> {eyebrow}
-          </p>
+          {path && <BreadcrumbSchema trail={[{ name: eyebrow, path }]} />}
+          <nav aria-label="Breadcrumb" className="rise">
+            <ol className="flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">
+              <li aria-hidden="true" className="h-px w-10 bg-accent" />
+              <li>
+                <Link href="/" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">
+                  Home
+                </Link>
+              </li>
+              <li aria-hidden="true" className="text-accent">
+                /
+              </li>
+              <li aria-current="page">{eyebrow}</li>
+            </ol>
+          </nav>
           <SplitLines
             as="h1"
             auto
             delay={80}
-            className="mt-8 font-display text-[2.5rem] leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-[4.2rem] xl:text-[4.8rem]"
+            className="mt-5 font-display text-[2.5rem] leading-[1] tracking-[-0.04em] sm:text-6xl lg:text-[4.2rem] xl:text-[4.8rem]"
             lines={splitTitle(title)}
           />
           <p
