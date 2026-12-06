@@ -11,6 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { Promises } from "@/components/sections/Promises";
+import { TakeACard } from "@/components/sections/TakeACard";
 
 export const metadata: Metadata = {
   title: "Contact & Free Website Quote",
@@ -135,6 +136,15 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
+
+      {/* The printed card, turning over as you scroll, with a one-tap way
+          to put the number in your phone. */}
+      <TakeACard
+        eyebrow="My card"
+        title="Take my card."
+        lead="The same card I hand over in person. Scroll and it turns over, or drag it round yourself. If you'd rather keep my number for later, save it straight to your phone."
+        saveContact
+      />
 
       <Promises />
 

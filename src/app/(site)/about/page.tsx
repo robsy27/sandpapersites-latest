@@ -11,6 +11,7 @@ import { OutlineCard } from "@/components/ui/OutlineCard";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { HorizontalGallery } from "@/components/premium/HorizontalGallery";
+import { TakeACard } from "@/components/sections/TakeACard";
 
 export const metadata: Metadata = {
   title: "About Tom Robinson, Whitchurch Web Designer",
@@ -217,6 +218,13 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
+
+      {/* Most work starts in person, so the card is part of the story. */}
+      <TakeACard
+        eyebrow="In person"
+        title="If I've called in, you'll have one of these."
+        lead="I'd rather talk in person than send a cold email, so I call in on local businesses. This is what I leave behind. Scroll and it turns over."
+      />
 
       <ImageBand
         src="/images/graded/clock-band.jpg"
