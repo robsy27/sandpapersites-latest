@@ -32,7 +32,7 @@ export function Footer() {
 
           <div className="grid grid-cols-2 gap-px self-end border border-line bg-line sm:grid-cols-4 lg:col-span-6">
             {navLinks.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.href}
                 href={link.href}
                 className="group flex min-h-24 flex-col justify-between bg-ink p-4 transition-colors hover:bg-ink-2"
@@ -51,11 +51,11 @@ export function Footer() {
             <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Pages</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6">
               <li>
-                <Link href="/" className={linkClass}>Home</Link>
+                <Link prefetch={false} href="/" className={linkClass}>Home</Link>
               </li>
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className={linkClass}>{link.label}</Link>
+                  <Link prefetch={false} href={link.href} className={linkClass}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -72,7 +72,7 @@ export function Footer() {
                 ...trades.map((t) => [`/websites-for/${t.slug}`, `Websites for ${t.plural}`] as [string, string]),
               ].map(([href, label]) => (
                 <li key={href}>
-                  <Link href={href} className={linkClass}>{label}</Link>
+                  <Link prefetch={false} href={href} className={linkClass}>{label}</Link>
                 </li>
               ))}
             </ul>
@@ -83,7 +83,7 @@ export function Footer() {
             <ul className="mt-4">
               {areas.map((area) => (
                 <li key={area.slug}>
-                  <Link href={`/${area.slug}`} className={linkClass}>Websites in {area.place}</Link>
+                  <Link prefetch={false} href={`/${area.slug}`} className={linkClass}>Websites in {area.place}</Link>
                 </li>
               ))}
               <li>

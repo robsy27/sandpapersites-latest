@@ -33,7 +33,10 @@ export function Hero() {
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              /* On a phone the photo sits under grain and a dark gradient, so
+                 two-thirds of the screen-width density is plenty and saves
+                 the first screen a large download. */
+              sizes="(min-width: 1024px) 50vw, 66vw"
               quality={90}
               className="object-cover object-[50%_35%]"
             />

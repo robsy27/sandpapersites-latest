@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import Lenis from "lenis";
-import { motion } from "@/lib/motion";
+import type Lenis from "lenis";
+import { loadMotion } from "@/lib/motion";
 import { isFull } from "@/lib/mode";
 
 declare global {
@@ -74,9 +74,12 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (!isFull()) return;
-    const { gsap, ScrollTrigger } = motion();
-
-    const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1 });
+    /* Smooth scrolling is desktop-only, so its code is fetched only here. */
+    let cancelled = false;
+    let undo: (() => void) | undefined;
+    void Promise.all([loadMotion(), import("lenis")]).then(([{ gsap, ScrollTrigger }, { default: LenisClass }]) => {
+    if (cancelled) return;
+    const lenis = new LenisClass({ lerp: 0.09, wheelMultiplier: 1 });
     window.__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -105,12 +108,17 @@ export function SmoothScroll() {
     };
     document.addEventListener("click", onClick);
 
-    return () => {
+    undo = () => {
       document.removeEventListener("click", onClick);
       ScrollTrigger.removeEventListener("refresh", remeasure);
       gsap.ticker.remove(tick);
       lenis.destroy();
       delete window.__lenis;
+    };
+    });
+    return () => {
+      cancelled = true;
+      undo?.();
     };
   }, []);
 

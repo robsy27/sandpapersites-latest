@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { motion } from "@/lib/motion";
+import { loadMotion } from "@/lib/motion";
 import { currentTier } from "@/lib/mode";
 
 /**
@@ -45,9 +45,12 @@ export function Choreography() {
 
   useEffect(() => {
     const tier = currentTier();
-    if (tier === "minimal") return;
-    const { gsap, ScrollTrigger } = motion();
-
+    /* Parallax is desktop-only; nothing else here needs the library. */
+    if (tier !== "full") return;
+    let cancelled = false;
+    let undo: (() => void) | undefined;
+    void loadMotion().then(({ gsap, ScrollTrigger }) => {
+    if (cancelled) return;
     const ctx = gsap.context(() => {
       /* The section-by-section shrink and fade that used to run here was
          removed in the redesign: it left every section half transparent
@@ -77,7 +80,12 @@ export function Choreography() {
     });
 
     ScrollTrigger.refresh();
-    return () => ctx.revert();
+    undo = () => ctx.revert();
+    });
+    return () => {
+      cancelled = true;
+      undo?.();
+    };
   }, [pathname]);
 
   return null;

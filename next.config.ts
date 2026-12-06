@@ -3,29 +3,18 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   images: {
     /**
-     * AVIF first, WebP second, original last. Next negotiates per request
-     * from the browser's Accept header, so anything that cannot read AVIF
-     * simply gets the WebP it was already getting.
+     * Photographs are resized ahead of time by scripts/optimise-images.mjs
+     * into public/_img (WebP, several widths each) and served as static
+     * files through this loader. Resizing them on demand on the server
+     * was taking over a second per image on Hostinger, uncached by its
+     * CDN and lost on every deploy.
      *
-     * AVIF typically lands 20-30% smaller than WebP at the same quality,
-     * and every image on this site is a photograph or a screenshot, which
-     * is exactly where that gap is widest. It costs a little more CPU on
-     * first encode; the result is cached afterwards.
+     * These widths must match WIDTHS in that script.
      */
-    formats: ["image/avif", "image/webp"],
-
-    /**
-     * Next 16 only serves the qualities it is told about, and the default
-     * is [75] alone. Every photograph on the site was therefore being
-     * re-encoded at 75 whatever its `quality` prop said, which is what
-     * left the finer detail — brickwork, lettering, foliage — looking
-     * blocky once a photograph was shown large.
-     *
-     * 90 is for photographs shown at a meaningful size (framed photos, the
-     * mosaic, full-width bands). Backdrops that sit under a heavy scrim
-     * stay on the default 75, where the extra bytes would buy nothing.
-     */
-    qualities: [75, 90],
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [256, 384],
   },
 
   async headers() {
@@ -72,6 +61,13 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      /* Pre-sized photographs: the file name carries a hash of the image,
+         so a changed photo gets a new name and these can be cached for a
+         year without ever serving an old picture. */
+      {
+        source: "/_img/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         source: "/_next/static/:path*",
         headers: [
@@ -103,7 +99,7 @@ const nextConfig: NextConfig = {
          *
          * The negative lookahead leaves the immutable rule above intact.
          */
-        source: "/((?!_next/static|_next/image).*)",
+        source: "/((?!_next/static|_next/image|_img).*)",
         headers: [
           {
             key: "Cache-Control",

@@ -1,12 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { site } from "@/content/site";
 import { Logo } from "./Logo";
-import { MenuOverlay, menuItems } from "./MenuOverlay";
+import { MenuOverlay, menuItems, resourceItems } from "./MenuOverlay";
 import { SoundToggle } from "@/components/premium/SoundToggle";
 import { play } from "@/lib/sound";
 
@@ -99,6 +99,8 @@ export function Header() {
 
           <nav aria-label="Main" className="hidden items-stretch xl:flex">
             {barLinks.map((item) => (
+              <Fragment key={item.href}>
+              {item.href === "/contact" && <ResourcesMenu isActive={isActive} />}
               <Link
                 key={item.href}
                 href={item.href}
@@ -124,6 +126,7 @@ export function Header() {
                   )}
                 />
               </Link>
+              </Fragment>
             ))}
           </nav>
 
@@ -177,5 +180,116 @@ export function Header() {
 
       <MenuOverlay open={open} onClose={close} isActive={isActive} />
     </>
+  );
+}
+
+/**
+ * "Resources" in the header bar: a small panel of the free tools and
+ * guides that drops down on hover, or on click or Enter for keyboards and
+ * touch. Escape or moving away closes it.
+ */
+function ResourcesMenu({ isActive }: { isActive: (href: string) => boolean }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const active = resourceItems.some((item) => isActive(item.href));
+  const pathname = usePathname();
+
+  /* Close on navigation, adjusted during render. */
+  const [renderedPath, setRenderedPath] = useState(pathname);
+  if (renderedPath !== pathname) {
+    setRenderedPath(pathname);
+    setOpen(false);
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={wrapRef}
+      className="relative flex"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="resources-panel"
+        onClick={() => setOpen((v) => !v)}
+        className="group relative flex min-h-11 cursor-pointer flex-col justify-center px-5 text-left"
+      >
+        <span className="font-mono text-[9px] tracking-[0.22em] text-bone-dim/70 uppercase">Free tools</span>
+        <span
+          className={cn(
+            "mt-1 flex items-center gap-1.5 font-display text-[15px] font-medium transition-colors duration-300",
+            active || open ? "text-accent" : "text-bone group-hover:text-accent",
+          )}
+        >
+          Resources
+          <svg
+            viewBox="0 0 12 12"
+            aria-hidden="true"
+            className={cn("size-2.5 transition-transform duration-500", open && "rotate-180")}
+            fill="none"
+          >
+            <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.4" />
+          </svg>
+        </span>
+        <span
+          aria-hidden="true"
+          className={cn(
+            "absolute right-5 bottom-0 left-5 h-px origin-left bg-accent transition-transform duration-500 ease-[var(--ease-out-expo)]",
+            active || open ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+          )}
+        />
+      </button>
+
+      <div
+        id="resources-panel"
+        className={cn(
+          "absolute top-full left-0 w-[22rem] pt-3 transition-[opacity,transform] duration-500 ease-[var(--ease-out-expo)]",
+          open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
+        )}
+        inert={!open}
+      >
+        <ul className="border border-line-strong bg-ink/95 p-2 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl">
+          {resourceItems.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className="group flex items-center justify-between gap-4 px-4 py-3.5 transition-colors hover:bg-ink-2"
+              >
+                <span>
+                  <span
+                    className={cn(
+                      "block font-display text-base transition-colors",
+                      isActive(item.href) ? "text-accent" : "text-bone group-hover:text-accent",
+                    )}
+                  >
+                    {item.label}
+                  </span>
+                  <span className="mt-0.5 block font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">{item.note}</span>
+                </span>
+                <span aria-hidden="true" className="text-bone-dim transition-all duration-500 group-hover:rotate-45 group-hover:text-accent">
+                  ↗
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }

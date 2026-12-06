@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "@/lib/motion";
+import { loadMotion } from "@/lib/motion";
 import { currentTier } from "@/lib/mode";
 
 /**
@@ -25,7 +25,10 @@ export function ShowcaseStory() {
     const section = ref.current?.closest<HTMLElement>("[data-story]");
     const stage = section?.querySelector<HTMLElement>("[data-story-stage]");
     if (!section || !stage) return;
-    const { gsap, ScrollTrigger } = motion();
+    let cancelled = false;
+    let undo: (() => void) | undefined;
+    void loadMotion().then(({ gsap, ScrollTrigger }) => {
+    if (cancelled) return;
     const layer = (name: string) => section.querySelector<HTMLElement>(`[data-layer="${name}"]`);
 
     const ctx = gsap.context(() => {
@@ -51,7 +54,12 @@ export function ShowcaseStory() {
     }, section);
 
     ScrollTrigger.refresh();
-    return () => ctx.revert();
+    undo = () => ctx.revert();
+    });
+    return () => {
+      cancelled = true;
+      undo?.();
+    };
   }, []);
 
   return <span ref={ref} hidden />;

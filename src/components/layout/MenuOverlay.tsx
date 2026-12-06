@@ -47,6 +47,13 @@ export const menuItems = [
   },
 ] as const;
 
+/** The free tools and reading, grouped as "Resources" in both menus. */
+export const resourceItems = [
+  { href: "/website-check", label: "Free website check", note: "Score your site in 30 seconds" },
+  { href: "/guides", label: "Guides", note: "Straight answers, no jargon" },
+  { href: "/compare", label: "Builder vs agency vs me", note: "An honest comparison" },
+] as const;
+
 /**
  * The full-screen menu. It drops in from the top, the links rise in one
  * after another, and on wide screens a photograph beside them changes to
@@ -132,7 +139,7 @@ export function MenuOverlay({
             <ul>
               {menuItems.map((item, index) => (
                 <li key={item.href} className="border-b border-line">
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     onClick={onClose}
                     onMouseEnter={() => {
@@ -178,6 +185,53 @@ export function MenuOverlay({
                 </li>
               ))}
             </ul>
+
+            {/* Resources: the free tools and reading, a step smaller than
+                the main pages but in the same rising sequence. */}
+            <div className="mt-8">
+              <p
+                className={cn(
+                  "font-mono text-[10px] tracking-[0.24em] text-accent uppercase transition-opacity duration-700",
+                  open ? "opacity-100" : "opacity-0",
+                )}
+                style={{ transitionDelay: open ? `${180 + menuItems.length * 60}ms` : "0ms" }}
+              >
+                Resources
+              </p>
+              <ul className="mt-3 grid gap-x-8 sm:grid-cols-3">
+                {resourceItems.map((item, index) => (
+                  <li key={item.href} className="overflow-hidden border-t border-line">
+                    <Link
+                      prefetch={false}
+                      href={item.href}
+                      onClick={onClose}
+                      onMouseEnter={() => note(menuItems.length + index)}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={cn(
+                        "group flex items-start justify-between gap-4 py-3 transition-transform duration-[900ms] ease-[var(--ease-out-expo)]",
+                        open ? "translate-y-0" : "translate-y-full",
+                      )}
+                      style={{ transitionDelay: open ? `${240 + (menuItems.length + index) * 60}ms` : "0ms" }}
+                    >
+                      <span>
+                        <span
+                          className={cn(
+                            "block font-display text-xl leading-tight font-light transition-colors sm:text-2xl",
+                            isActive(item.href) ? "text-accent" : "text-bone group-hover:text-accent",
+                          )}
+                        >
+                          {item.label}
+                        </span>
+                        <span className="mt-1 block font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">{item.note}</span>
+                      </span>
+                      <span aria-hidden="true" className="mt-1 text-bone-dim transition-all duration-500 group-hover:rotate-45 group-hover:text-accent">
+                        ↗
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
 
           {/* The photograph panel, wide screens only. All five images are
@@ -214,7 +268,7 @@ export function MenuOverlay({
           </div>
         </div>
 
-        <div className="grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-6 border-t border-line pt-5 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Email</p>
             <a href={`mailto:${site.email}`} className="mt-1.5 inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent">
@@ -238,21 +292,10 @@ export function MenuOverlay({
             </a>
           </div>
           <div>
-            <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Free tools</p>
-            <p className="mt-1.5 flex flex-wrap gap-x-4">
-              <Link href="/website-check" onClick={onClose} className="inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent">
-                Website check
-              </Link>
-              <Link href="/guides" onClick={onClose} className="inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent">
-                Guides
-              </Link>
-            </p>
-          </div>
-          <div>
             <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Areas</p>
             <p className="mt-1.5 flex flex-wrap gap-x-4">
               {areas.map((area) => (
-                <Link
+                <Link prefetch={false}
                   key={area.slug}
                   href={`/${area.slug}`}
                   onClick={onClose}

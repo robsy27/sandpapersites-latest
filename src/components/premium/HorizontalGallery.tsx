@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { motion } from "@/lib/motion";
+import { loadMotion } from "@/lib/motion";
 import { currentTier } from "@/lib/mode";
 import { play } from "@/lib/sound";
 import { Frame, Eyebrow } from "./Frame";
@@ -45,7 +45,10 @@ export function HorizontalGallery({
     const pinned = pinRef.current;
     const track = trackRef.current;
     if (!section || !pinned || !track) return;
-    const { gsap, ScrollTrigger } = motion();
+    let cancelled = false;
+    let undo: (() => void) | undefined;
+    void loadMotion().then(({ gsap, ScrollTrigger }) => {
+    if (cancelled) return;
 
     let lastFrame = -2;
     const ctx = gsap.context(() => {
@@ -91,7 +94,12 @@ export function HorizontalGallery({
     }, section);
 
     ScrollTrigger.refresh();
-    return () => ctx.revert();
+    undo = () => ctx.revert();
+    });
+    return () => {
+      cancelled = true;
+      undo?.();
+    };
   }, []);
 
   return (

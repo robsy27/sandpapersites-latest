@@ -53,7 +53,9 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      /* Start just before the element reaches the screen, so it is already
+         arriving as it comes into view rather than appearing late. */
+      { threshold: 0, rootMargin: "0px 0px 8% 0px" },
     );
 
     observer.observe(node);
