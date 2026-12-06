@@ -143,7 +143,7 @@ export function Footer() {
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <p>&copy; {new Date().getFullYear()} {site.name}</p>
             <p className="flex gap-6">
-              <a href="/terms.html" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Terms</a>
+              <Link prefetch={false} href="/terms" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Terms</Link>
               <a href="/privacy.html" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Privacy</a>
             </p>
           </div>

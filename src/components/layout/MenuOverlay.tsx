@@ -52,6 +52,7 @@ export const resourceItems = [
   { href: "/website-check", label: "Free website check", note: "Score your site in 30 seconds" },
   { href: "/guides", label: "Guides", note: "Straight answers, no jargon" },
   { href: "/compare", label: "Builder vs agency vs me", note: "An honest comparison" },
+  { href: "/getting-started", label: "What I'll need from you", note: "The checklist, start to launch" },
 ] as const;
 
 /**
@@ -198,7 +199,7 @@ export function MenuOverlay({
               >
                 Resources
               </p>
-              <ul className="mt-3 grid gap-x-8 sm:grid-cols-3">
+              <ul className="mt-3 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-4">
                 {resourceItems.map((item, index) => (
                   <li key={item.href} className="overflow-hidden border-t border-line">
                     <Link

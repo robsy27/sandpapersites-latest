@@ -6,7 +6,7 @@ import { guides } from "@/content/guides";
 import { trades } from "@/content/trades";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/services", "/work", "/about", "/contact", "/website-check", "/guides", "/compare", "/getting-started"];
+  const routes = ["", "/services", "/work", "/about", "/contact", "/website-check", "/guides", "/compare", "/getting-started", "/terms"];
   const lastModified = new Date();
 
   return [

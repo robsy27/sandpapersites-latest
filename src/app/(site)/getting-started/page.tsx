@@ -5,6 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { Icon } from "@/components/ui/Icon";
+import { DEPOSIT_PERCENT } from "@/content/pricing";
 
 export const metadata: Metadata = {
   title: "Getting Started: What I'll Need From You",
@@ -30,6 +31,9 @@ const stages: { title: string; when: string; items: { text: string; optional?: b
     title: "For the build",
     when: "Once you say go",
     items: [
+      {
+        text: `The ${DEPOSIT_PERCENT}% deposit, if we have agreed the project together (a package bought on the website is already paid for)`,
+      },
       { text: "Your logo, in the best quality you have. No logo is fine; say so" },
       { text: "Photos of your work, premises or products. Phone photos are fine; I will pick the best" },
       { text: "Your services and prices, roughly. I write the words and send them to you to correct" },
@@ -42,6 +46,7 @@ const stages: { title: string; when: string; items: { text: string; optional?: b
     title: "For going live",
     when: "Near the end",
     items: [
+      { text: `The remaining ${100 - DEPOSIT_PERCENT}% of the build fee, invoiced the day your site goes live, if you paid a deposit` },
       { text: "Your domain: if you already own one, the login for where it is registered. If not, I register it in your name" },
       { text: "Manager access to your Google Business Profile, so I can link it to the site. I can set one up if you do not have one" },
       { text: "Login for your old website, if there is anything on it worth keeping", optional: true },

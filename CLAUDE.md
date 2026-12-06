@@ -14,7 +14,9 @@ One service, three separate fees: build, monthly hosting, edits.
 - Edits: from £25, always quoted and approved before any work starts
 - No contract, 30 days' notice on the monthly. The client's domain is registered in their name.
 
-All prices live in `src/content/pricing.ts` only. Change them there, never hard-code a figure elsewhere, and keep `public/terms.html` consistent with any pricing change.
+All prices live in `src/content/pricing.ts` only. Change them there, never hard-code a figure elsewhere, and keep the terms (`src/content/terms.ts`, shown at /terms) consistent with any pricing change.
+
+Paying the build fee: a package bought on the website is paid in full through its Stripe link (`checkoutUrl`, do not change). A project agreed directly with Tom is a 25% deposit on confirming and 75% when the site goes live (`DEPOSIT_PERCENT` in pricing.ts).
 
 ## Who it's for
 Sole traders and small local businesses (cafés, salons, barbers, groomers, trades, etc.) with no website or a poor one, who can't justify agency prices. Positioning: personal service from one person, fair price, no DIY builder, no agency overhead.

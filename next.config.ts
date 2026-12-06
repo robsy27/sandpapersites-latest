@@ -17,6 +17,13 @@ const nextConfig: NextConfig = {
     imageSizes: [256, 384],
   },
 
+  /* The terms used to be a standalone HTML file. It is now a page in the
+     site's own design; old links (including the privacy policy's) are sent
+     on permanently. */
+  async redirects() {
+    return [{ source: "/terms.html", destination: "/terms", permanent: true }];
+  },
+
   async headers() {
     /**
      * The immutable rule below is only safe once filenames are

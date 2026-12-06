@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { plans, type Plan } from "@/content/pricing";
+import { plans, depositFor, DEPOSIT_PERCENT, type Plan } from "@/content/pricing";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -48,6 +48,7 @@ function PlanHeader({ plan }: { plan: Plan }) {
           <Odometer value={plan.initialFee} className="tabular-nums" />
         </p>
         <p className="mt-2 font-mono text-[10px] tracking-[0.18em] uppercase">One-off, to build the site</p>
+
         <p className={cn("mt-5 font-display text-2xl font-medium tabular-nums", dark ? "text-accent" : "text-accent-ink")}>
           {plan.monthlyFee}
           <span className="text-base font-light">/month</span>
@@ -73,7 +74,7 @@ function PlanHeader({ plan }: { plan: Plan }) {
           <Link href="/contact" className="inline-flex min-h-11 items-center underline underline-offset-2 transition-colors hover:text-accent">
             Get in touch first
           </Link>
-          .
+          {" "}and start with a {DEPOSIT_PERCENT}% deposit ({depositFor(plan)}).
         </p>
       </div>
     </div>

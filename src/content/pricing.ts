@@ -7,7 +7,35 @@
  *   initialFee — one-off, covers design and build
  *   monthlyFee — hosting, domain, SSL, backups, monitoring
  *   editFee    — quoted per request, always agreed before any work starts
+ *
+ * How the build fee is paid (Section 3 of the terms, /terms) depends on
+ * how the client buys:
+ *   - buying a package directly on the website (the Stripe checkoutUrl):
+ *     the full build fee, upfront;
+ *   - a project agreed directly with Tom (after a call or a quote): a
+ *     deposit of DEPOSIT_PERCENT on confirming, the balance at go-live. The deposit and balance figures shown anywhere on the
+ * site are worked out from initialFee by depositFor() and balanceFor(), so
+ * a price change carries through to them automatically.
  */
+
+/** Share of the build fee paid up front, as a whole-number percentage. */
+export const DEPOSIT_PERCENT = 25;
+
+const toPounds = (fee: string) => Number(fee.replace(/[^0-9.]/g, ""));
+const formatPounds = (amount: number) =>
+  `£${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+
+/** The deposit due on going ahead, e.g. "£123.75". */
+export function depositFor(plan: { initialFee: string }) {
+  return formatPounds(Math.round(toPounds(plan.initialFee) * DEPOSIT_PERCENT) / 100);
+}
+
+/** The balance due when the site goes live, e.g. "£371.25". */
+export function balanceFor(plan: { initialFee: string }) {
+  const total = toPounds(plan.initialFee);
+  const deposit = Math.round(total * DEPOSIT_PERCENT) / 100;
+  return formatPounds(Math.round((total - deposit) * 100) / 100);
+}
 
 export type Plan = {
   id: string;
@@ -22,9 +50,11 @@ export type Plan = {
   features: string[];
   cta: string;
   /**
-   * Stripe payment link for the build fee. Opens in a new tab, so the site
-   * stays put behind the checkout. The build fee is payable in full upfront
-   * (Section 2 of public/terms.html), which is what these collect.
+   * Stripe payment link for buying a package directly from the website.
+   * Opens in a new tab, so the site stays put behind the checkout. Bought
+   * this way, the build fee is paid in full upfront (Section 3 of /terms).
+   * Projects agreed directly with Tom instead start with a deposit; see
+   * DEPOSIT_PERCENT above.
    */
   checkoutUrl: string;
 };

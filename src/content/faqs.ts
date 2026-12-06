@@ -6,9 +6,12 @@
  *
  * NOTE: the edit price examples below are drafts — confirm they match what
  * you actually offer before this goes in front of anyone, since they are a
- * commitment. The build fee is payable in full upfront, matching Section 2
- * of public/terms.html; keep the two in step if either changes.
+ * commitment. The build fee is paid in full when a package is bought on
+ * the website, or as a deposit then a balance at launch for a project
+ * agreed directly, matching Section 3 of the terms (/terms).
  */
+
+import { DEPOSIT_PERCENT } from "./pricing";
 
 export type Faq = {
   question: string;
@@ -44,7 +47,7 @@ export const faqs: Faq[] = [
   {
     question: "When do I pay the build fee?",
     answer:
-      "In full before I start. You get the exact figure on the first call and it does not move, so there is nothing left to settle once the site goes live. The monthly hosting fee only begins when you are live.",
+      `That depends on how you go ahead. If you buy a package straight from the website, you pay the build fee in full at checkout. If we agree it together after a call or a quote, it is ${DEPOSIT_PERCENT}% when you confirm you want to go ahead and the remaining ${100 - DEPOSIT_PERCENT}% when your site goes live. Either way the figure is fixed before I start, and the monthly hosting fee only begins once you are live.`,
   },
   {
     question: "Do you only work with businesses in Shropshire and Cheshire?",
