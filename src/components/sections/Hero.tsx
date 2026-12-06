@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HERO_SIZES } from "@/lib/page-images";
 import { booking, googleRating, site } from "@/content/site";
 import { Icon } from "@/components/ui/Icon";
 import { plans } from "@/content/pricing";
@@ -33,10 +34,8 @@ export function Hero() {
               fill
               preload
               fetchPriority="high"
-              /* On a phone the photo sits under grain and a dark gradient, so
-                 two-thirds of the screen-width density is plenty and saves
-                 the first screen a large download. */
-              sizes="(min-width: 1024px) 50vw, 66vw"
+              /* See lib/page-images.ts for why 66vw on a phone. */
+              sizes={HERO_SIZES}
               quality={90}
               className="object-cover object-[50%_35%]"
             />

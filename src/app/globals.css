@@ -418,7 +418,7 @@
    until the intro has lifted, and is zero on a repeat visit.
    ========================================================================== */
 html {
-  --intro-wait: 520ms;
+  --intro-wait: 900ms;
 }
 html.intro-seen,
 html.motion-minimal {
@@ -462,44 +462,217 @@ html.motion-minimal {
 }
 
 /* ==========================================================================
-   Intro. About a second, once per visit.
+   Intro. About a second and a quarter, once per visit.
 
-   The overlay is in the server HTML so it covers the first paint, and its
-   exit is a CSS animation rather than a script: if JavaScript is slow or
-   off, it still leaves on time instead of hiding the page. The head script
-   marks a repeat visit in the same session with `intro-seen`, which removes
-   it before it is ever drawn. Reduced motion skips it entirely.
+   The overlay is in the server HTML so it covers the first paint, and every
+   part of it runs on CSS animations rather than script: if JavaScript is
+   slow or off, it still plays and leaves on time instead of hiding the
+   page. The head script marks a repeat visit in the same session with
+   `intro-seen`, which removes it before it is ever drawn. Reduced motion
+   skips it entirely.
+
+   Timeline (ms):
+     0    panel up; the logo's square starts to draw; the bottom line fills
+     120  the two sweeps draw; the name fades in as rough grain
+     220  the sanding edge crosses the name, smoothing it, throwing dust
+     460  the dot lands in the logo
+     520  Build · Host · Edit settles in
+     880  the panel lifts; the name and tagline rise out with it
+     800  the logo glides to the header logo (lands at 1320)
    ========================================================================== */
+html {
+  /* Logo size, and where things sit relative to the middle of the screen.
+     The flying logo and the panel's name both read these. */
+  --mk: 4.75rem;
+  --mk-y: -5.25rem;
+  --wm-y: -0.75rem;
+  --wm-size: clamp(2.6rem, 12.4vw, 4.5rem);
+}
+@media (min-width: 640px) {
+  html {
+    --mk: 6rem;
+    --mk-y: -6.75rem;
+    --wm-y: -1.25rem;
+    --wm-size: clamp(4.5rem, 10.5vw, 8.75rem);
+  }
+}
+
 .intro {
-  animation: intro-out 440ms var(--ease-out-expo) 560ms forwards;
+  animation: intro-out 520ms cubic-bezier(0.76, 0, 0.24, 1) 880ms forwards;
+}
+@keyframes intro-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+
+/* A teal light behind the logo, which brightens as it draws. */
+.intro-glow {
+  background: radial-gradient(38rem 26rem at 50% calc(50% + var(--mk-y)), rgb(45 212 191 / 0.16), transparent 65%);
+  animation: intro-glow 900ms ease-out both;
+}
+@keyframes intro-glow {
+  from { opacity: 0; transform: scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The name. Two copies on top of each other: underneath, the letters as
+   rough grain; on top, smooth bone letters uncovered left to right behind
+   the sanding edge. */
+.intro-word {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--wm-y));
+  transform: translateX(-50%);
+  font-size: var(--wm-size);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  animation: intro-rise-out 520ms cubic-bezier(0.76, 0, 0.24, 1) 860ms forwards;
+}
+.intro-word-rough {
+  display: block;
+  color: transparent;
+  /* Bone-coloured specks with see-through gaps: fractal noise turned into
+     alpha. Clipped to the letters, so they read as unfinished, gritty. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.9 0 0 0 0 0.85 0 0 0 2.4 -0.9'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: intro-rough-in 260ms ease-out 100ms both;
+}
+@keyframes intro-rough-in {
+  from { opacity: 0; filter: blur(6px); }
+  to { opacity: 0.7; filter: blur(0.4px); }
+}
+.intro-word-smooth {
+  position: absolute;
+  inset: 0;
+  color: var(--color-bone);
+  clip-path: inset(-10% 100% -10% 0);
+  animation: intro-sand 600ms cubic-bezier(0.45, 0, 0.2, 1) 220ms forwards;
+}
+@keyframes intro-sand {
+  to { clip-path: inset(-10% 0 -10% 0); }
+}
+/* The sanding edge: a bright teal line with a glow, riding the boundary
+   between rough and smooth, gone once it has crossed. */
+.intro-edge {
+  position: absolute;
+  top: -14%;
+  bottom: -14%;
+  left: 0;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--color-accent);
+  box-shadow: 0 0 18px 3px rgb(45 212 191 / 0.55), 0 0 60px 10px rgb(45 212 191 / 0.18);
+  opacity: 0;
+  animation: intro-edge 600ms cubic-bezier(0.45, 0, 0.2, 1) 220ms forwards;
+}
+@keyframes intro-edge {
+  0% { left: 0; opacity: 0; }
+  8% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+/* Dust, thrown back and down off the edge as it passes each point. The
+   sweep is eased, so the delay for a point roughly follows the same curve. */
+.intro-dust {
+  position: absolute;
+  left: calc(var(--x) * 100%);
+  top: var(--y);
+  opacity: 0;
+  animation: intro-dust 640ms cubic-bezier(0.2, 0.7, 0.3, 1) calc(220ms + var(--x) * 520ms) forwards;
+}
+@keyframes intro-dust {
+  0% { opacity: 0; transform: translate(0, 0); }
+  12% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(90deg); }
+}
+
+.intro-tag {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + var(--wm-y) + var(--wm-size) * 0.95 + 1.4rem);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  animation:
+    intro-tag 420ms var(--ease-out-expo) 520ms both,
+    intro-rise-out 520ms cubic-bezier(0.76, 0, 0.24, 1) 860ms forwards;
+}
+@media (min-width: 640px) {
+  .intro-tag { font-size: 13px; }
+}
+@keyframes intro-tag {
+  from { opacity: 0; letter-spacing: 1.4em; }
+  to { opacity: 1; letter-spacing: 0.5em; }
+}
+@keyframes intro-rise-out {
+  to { opacity: 0; translate: 0 -3rem; }
+}
+
+.intro-foot {
+  animation: intro-foot 400ms ease-out both;
+}
+@keyframes intro-foot {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .intro-bar {
   transform-origin: left;
-  animation: intro-bar 560ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: intro-bar 860ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes intro-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* The logo draws itself: square, then the two sweeps, then the dot lands. */
+.intro-mark .intro-mark-box {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: intro-draw 560ms var(--ease-out-soft) forwards;
 }
 .intro-mark path {
   stroke-dasharray: 40;
   stroke-dashoffset: 40;
-  animation: intro-draw 560ms var(--ease-out-soft) forwards;
+  animation: intro-draw 480ms var(--ease-out-soft) 120ms forwards;
 }
 .intro-mark path:nth-of-type(2) {
-  animation-delay: 120ms;
+  animation-delay: 240ms;
 }
-/* The flying mark: starts where the panel's mark sits (centre, a little
-   above the middle), then glides to exactly where the header logo is —
-   the header's left padding, inside the 96rem frame, vertically centred
-   in the 4.5rem bar — shrinking from 3.5rem to the logo's 2rem. Left/top
-   are percentages of the fixed layer, which excludes any scrollbar, so it
-   lands on the logo rather than near it. */
+.intro-mark-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: intro-dot 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 460ms both;
+}
+@keyframes intro-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes intro-dot {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* The flying logo: starts in the middle of the screen above the name, then
+   glides to exactly where the header logo is — the header's left padding,
+   inside the 96rem frame, vertically centred in the 4.5rem bar — shrinking
+   to the logo's 2rem. Left/top are percentages of the fixed layer, which
+   excludes any scrollbar, so it lands on the logo rather than near it. */
 .intro-mark-pos {
   --pad: 1.25rem;
   position: absolute;
   left: 50%;
-  top: calc(50% - 1.8rem);
-  width: 3.5rem;
-  height: 3.5rem;
+  top: calc(50% + var(--mk-y));
+  width: var(--mk);
+  height: var(--mk);
   transform: translate(-50%, -50%);
-  animation: intro-glide 520ms cubic-bezier(0.76, 0, 0.24, 1) 470ms forwards;
+  filter: drop-shadow(0 0 22px rgb(45 212 191 / 0.35));
+  animation: intro-glide 520ms cubic-bezier(0.76, 0, 0.24, 1) 800ms forwards;
 }
 @media (min-width: 640px) {
   .intro-mark-pos { --pad: 2rem; }
@@ -513,12 +686,13 @@ html.motion-minimal {
     top: calc(var(--spacing-header) / 2);
     width: 2rem;
     height: 2rem;
+    filter: drop-shadow(0 0 0 rgb(45 212 191 / 0));
   }
 }
 
-/* The flying mark leaves after it has landed on the header logo. */
+/* The flying logo leaves after it has landed on the header logo. */
 .intro-fly {
-  animation: intro-fly-out 180ms ease-out 1000ms forwards;
+  animation: intro-fly-out 160ms ease-out 1320ms forwards;
 }
 @keyframes intro-fly-out {
   to {
@@ -531,19 +705,6 @@ html.motion-minimal .intro,
 html.intro-seen .intro-fly,
 html.motion-minimal .intro-fly {
   display: none;
-}
-@keyframes intro-bar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-@keyframes intro-draw {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes intro-out {
-  to {
-    clip-path: inset(0 0 100% 0);
-    visibility: hidden;
-  }
 }
 
 /* ==========================================================================

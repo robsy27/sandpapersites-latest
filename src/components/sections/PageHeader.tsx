@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HEADER_SIZES } from "@/lib/page-images";
 import { VideoBackdrop } from "@/components/chrome/VideoBackdrop";
 import { Frame } from "@/components/premium/Frame";
 import { SplitLines } from "@/components/premium/SplitLines";
@@ -59,7 +60,7 @@ export function PageHeader({
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1024px) 46vw, 100vw"
+              sizes={HEADER_SIZES}
               quality={90}
               className="object-cover"
             />

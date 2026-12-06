@@ -23,7 +23,7 @@ import { sand as sandSound } from "@/lib/sound";
  */
 export function SandGrain({
   /** Delay before the sweep starts, in ms: lines it up with the intro. */
-  sweepDelay = 520,
+  sweepDelay = 980,
   className,
 }: {
   sweepDelay?: number;

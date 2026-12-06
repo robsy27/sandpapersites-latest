@@ -4,6 +4,7 @@ import { BrandSchema, StructuredData } from "@/components/layout/StructuredData"
 import { SmoothScroll } from "@/components/chrome/SmoothScroll";
 import { Atmosphere } from "@/components/premium/Atmosphere";
 import { IntroLoader } from "@/components/premium/IntroLoader";
+import { Warmup } from "@/components/chrome/Warmup";
 import { PointerEffects } from "@/components/premium/PointerEffects";
 import { PageTransition } from "@/components/premium/PageTransition";
 import { MobileActionBar } from "@/components/premium/MobileActionBar";
@@ -43,6 +44,7 @@ export default function SiteLayout({
       <ModeWatcher />
       <SmoothScroll />
       <Choreography />
+      <Warmup />
 
       <Header />
       {/* Offsets the fixed header so it never overlaps page content. */}
