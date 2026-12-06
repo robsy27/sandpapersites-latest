@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { booking, navLinks, site } from "@/content/site";
+import { booking, navLinks, resourceItems, site } from "@/content/site";
 import { areas } from "@/content/areas";
 import { trades } from "@/content/trades";
 import { Icon } from "@/components/ui/Icon";
@@ -43,6 +43,31 @@ export function Footer() {
                 <span className="font-display text-lg text-bone transition-colors group-hover:text-accent">{link.label}</span>
               </Link>
             ))}
+
+            {/* Resources is a group rather than a page, so it gets the full
+                width under the four page tiles, with each tool linked. */}
+            <div className="col-span-2 bg-ink p-4 sm:col-span-4">
+              <p className="flex items-baseline justify-between gap-4">
+                <span className="font-display text-lg text-bone">Resources</span>
+                <span className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Free tools</span>
+              </p>
+              <ul className="mt-3 grid gap-x-6 sm:grid-cols-2">
+                {resourceItems.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      prefetch={false}
+                      href={item.href}
+                      className="group flex min-h-11 items-center justify-between gap-3 border-t border-line text-[0.9375rem] text-mist-300 transition-colors hover:text-accent"
+                    >
+                      {item.label}
+                      <span aria-hidden="true" className="text-bone-dim transition-all duration-500 group-hover:rotate-45 group-hover:text-accent">
+                        ↗
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -65,10 +90,7 @@ export function Footer() {
             <h2 className="font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">Resources</h2>
             <ul className="mt-4">
               {[
-                ["/website-check", "Free website check"],
-                ["/guides", "Guides"],
-                ["/compare", "Builder vs agency vs me"],
-                ["/getting-started", "What I'll need from you"],
+                ...resourceItems.map((r) => [r.href, r.label] as [string, string]),
                 ...trades.map((t) => [`/websites-for/${t.slug}`, `Websites for ${t.plural}`] as [string, string]),
               ].map(([href, label]) => (
                 <li key={href}>

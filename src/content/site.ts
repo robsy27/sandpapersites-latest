@@ -69,6 +69,18 @@ export const googleRating = {
   checked: "5 December 2026",
 } as const;
 
+/**
+ * The free tools and reading, grouped as "Resources" in the header, the
+ * full-screen menu and the footer. Kept here rather than in a component so
+ * every one of those can read it.
+ */
+export const resourceItems = [
+  { href: "/website-check", label: "Free website check", note: "Score your site in 30 seconds" },
+  { href: "/guides", label: "Guides", note: "Straight answers, no jargon" },
+  { href: "/compare", label: "Builder vs agency vs me", note: "An honest comparison" },
+  { href: "/getting-started", label: "What I'll need from you", note: "The checklist, start to launch" },
+] as const;
+
 export const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/work", label: "Work" },

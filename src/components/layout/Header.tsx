@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { site } from "@/content/site";
 import { Logo } from "./Logo";
-import { MenuOverlay, menuItems, resourceItems } from "./MenuOverlay";
+import { MenuOverlay, menuItems } from "./MenuOverlay";
+import { resourceItems } from "@/content/site";
 import { SoundToggle } from "@/components/premium/SoundToggle";
 import { play } from "@/lib/sound";
 

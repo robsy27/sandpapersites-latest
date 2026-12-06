@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { resourceItems } from "@/content/site";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
@@ -47,13 +48,6 @@ export const menuItems = [
   },
 ] as const;
 
-/** The free tools and reading, grouped as "Resources" in both menus. */
-export const resourceItems = [
-  { href: "/website-check", label: "Free website check", note: "Score your site in 30 seconds" },
-  { href: "/guides", label: "Guides", note: "Straight answers, no jargon" },
-  { href: "/compare", label: "Builder vs agency vs me", note: "An honest comparison" },
-  { href: "/getting-started", label: "What I'll need from you", note: "The checklist, start to launch" },
-] as const;
 
 /**
  * The full-screen menu. It drops in from the top, the links rise in one
