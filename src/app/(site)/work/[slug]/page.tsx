@@ -15,8 +15,6 @@ import { BreadcrumbSchema } from "@/components/layout/StructuredData";
 import { ButtonLink } from "@/components/ui/Button";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { SandSlider } from "@/components/premium/SandSlider";
-import { testimonials } from "@/content/testimonials";
-import { cn } from "@/lib/cn";
 
 /** Pre-render every project at build time. */
 export function generateStaticParams() {
@@ -48,11 +46,6 @@ export default async function ProjectPage({
   const project = getProject(slug);
   if (!project) notFound();
 
-  /* The client's own review, if they have left one, and the next case
-     study along (wrapping round), so a reader can go straight on. */
-  const quote = testimonials.find((t) => t.project === project.slug);
-  const real = projects.filter((p) => !p.concept);
-  const next = real.length > 1 ? real[(real.findIndex((p) => p.slug === project.slug) + 1) % real.length] : undefined;
 
   return (
     <>
@@ -79,7 +72,7 @@ export default async function ProjectPage({
           </Reveal>
 
           <div className="mt-6 grid items-center gap-12 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-6">
+            <div className="lg:col-span-6">
               <Reveal delay={70}>
                 <div className="flex flex-wrap items-center gap-3">
                   <p className="flex items-center gap-4 font-mono text-[10px] tracking-[0.24em] text-bone-dim uppercase">
@@ -97,14 +90,7 @@ export default async function ProjectPage({
                     </span>
                   )}
                 </div>
-                {/* A web address as a name runs long, so it steps down a size
-                    rather than spilling off a phone screen. */}
-                <h1
-                  className={cn(
-                    "mt-8 font-display leading-[0.95] font-bold tracking-[-0.045em] break-words text-bone",
-                    project.name.length > 14 ? "text-[2.1rem] sm:text-[3.4rem] lg:text-5xl xl:text-6xl" : "text-6xl sm:text-7xl lg:text-8xl",
-                  )}
-                >
+                <h1 className="mt-8 font-display text-6xl leading-[0.95] font-bold tracking-[-0.045em] text-bone sm:text-7xl lg:text-8xl">
                   {project.name}
                 </h1>
                 <p className="mt-6 text-lg leading-relaxed text-mist-300">
@@ -149,7 +135,7 @@ export default async function ProjectPage({
                     fill
                     priority
                     sizes="(min-width: 1024px) 50vw, 100vw"
-                    className={cn("object-cover", project.imageFocus)}
+                    className="object-cover"
                   />
                 ) : (
                   <Scene name={project.scene} />
@@ -248,32 +234,6 @@ export default async function ProjectPage({
         </Section>
       )}
 
-      {/* In their words: the client's real review, exactly as written, with
-          a link to where it was posted. Only shown when there is one. */}
-      {quote && (
-        <Section tone="deep">
-          <Reveal>
-            <figure className="max-w-4xl">
-              <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">
-                {project.gallery && project.gallery.length > 0 ? "03" : "02"} — In their words
-              </p>
-              <blockquote className="mt-8 font-display text-2xl leading-[1.45] font-light tracking-[-0.015em] text-bone sm:text-3xl">
-                &ldquo;{quote.quote}&rdquo;
-              </blockquote>
-              <figcaption className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] tracking-[0.2em] text-bone-dim uppercase">
-                <span className="text-bone">{quote.name}</span>
-                <span>{quote.role}</span>
-                {quote.sourceUrl && (
-                  <a href={quote.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-accent transition-colors hover:text-bone">
-                    {quote.sourceLabel ?? "Read the original"} ↗
-                  </a>
-                )}
-              </figcaption>
-            </figure>
-          </Reveal>
-        </Section>
-      )}
-
       {/* Results: only real, sourced figures, and only once they exist. */}
       {project.results && project.results.length > 0 && (
         <Section>
@@ -320,25 +280,6 @@ export default async function ProjectPage({
         </ol>
       </Section>
 
-      {next && next.slug !== project.slug && (
-        <Section tone="deep">
-          <Reveal>
-            <Link
-              href={`/work/${next.slug}`}
-              className="group flex flex-wrap items-end justify-between gap-6 border-t border-line pt-10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              <span>
-                <span className="block font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">Next case study</span>
-                <span className="mt-3 block font-display text-4xl font-bold tracking-[-0.03em] break-words text-bone transition-colors group-hover:text-accent sm:text-5xl">
-                  {next.name}
-                </span>
-                <span className="mt-2 block text-body text-mist-300">{next.sector}</span>
-              </span>
-              <Icon name="arrowRight" className="size-8 text-accent transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
-          </Reveal>
-        </Section>
-      )}
 
       <FinalCta
         title={`Need something like ${project.name}?`}

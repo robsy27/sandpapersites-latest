@@ -22,9 +22,6 @@ export type Testimonial = {
    */
   sourceUrl?: string;
   sourceLabel?: string;
-  /** The case study this client's site has, by slug, so the quote can be
-   *  shown on it. */
-  project?: string;
 };
 
 /** Real client quotes. Never invented, never edited for flattery. */
@@ -38,7 +35,6 @@ export const testimonials: Testimonial[] = [
        against each other. */
     role: "Dan\u2019s Cafe, Whitchurch",
     initials: "DB",
-    project: "dans-cafe",
     sourceUrl: "https://maps.google.com/?cid=4613831360892109151",
     sourceLabel: "Read it on Google",
   },
@@ -46,11 +42,8 @@ export const testimonials: Testimonial[] = [
     quote:
       "Working with Tom on my new website was an absolute pleasure from start to finish. From our very first conversation, he took the time to truly listen to what I wanted and talked me through every single step of the process. His personal touch and attention to detail made all the difference. He didn't just build a website — he made it great. I couldn't be happier with the end result and would recommend Tom to anyone looking for a developer who genuinely cares.",
     name: "Bob",
-    /* The client behind the second case study, named by his site for the
-       same reason as Dan's above. */
-    role: "bathroomfurniture.uk",
+    role: "Google review",
     initials: "B",
-    project: "bathroomfurniture-uk",
     sourceUrl: "https://maps.google.com/?cid=4613831360892109151",
     sourceLabel: "Read it on Google",
   },

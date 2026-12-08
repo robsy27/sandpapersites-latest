@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Work: Websites for Local Businesses",
   description:
-    "Real websites for real clients: Dan's Cafe in Whitchurch and bathroomfurniture.uk, a UK-wide guide to Salgar bathroom furniture. See the brief and the thinking behind each one.",
+    "Concept builds for small local businesses — cafés, trades, salons, trainers, garages and landscapers. See the thinking behind each one.",
   alternates: { canonical: "/work" },
 };
 
@@ -18,23 +18,27 @@ export default function WorkPage() {
       <PageHeader
         eyebrow="Work"
         title="Sites built the way local businesses actually get found."
-        lead="Real work for real businesses, with the reasoning behind every decision. Click through to see what each brief was and what got built."
+        lead="Real work for a real business, with the reasoning behind every decision. Click through to see what the brief was and what got built."
         image="/images/graded/menu-work.jpg"
         imageAlt="A black-and-white timber-framed building in Whitchurch"
         path="/work"
       />
 
-      {/* Every real client, one row each. No card grid of concept work:
-          only sites someone paid for and you can go and look at. */}
+      {/* The same treatment that was briefly on the home page. It belongs
+          here: this is the work section, and it gives the one project the
+          room it deserves before the card grid below. */}
       <WorkTeaser />
 
+      {/* The card grid that used to sit here showed the same single project
+          the teaser above already covers — Dan's Cafe twice on one page. With
+          one client the teaser is the better of the two, so only the note
+          survives. Restore a grid here when there is a second project. */}
       <Section tone="deep" className="py-12 sm:py-14">
         <Reveal>
           <p className="mx-auto max-w-2xl border border-line bg-ink-2/40 p-6 text-center text-body leading-relaxed text-mist-300">
-            A cafe on a market-town street and a UK-wide guide for a bathroom
-            furniture agent: very different jobs, the same approach. Both are
-            live and working, and I&rsquo;d rather show you those than a
-            portfolio padded with work nobody paid for.
+            One client so far, and it is a real one you can go and look at.
+            I&rsquo;d rather show you a single site that is live and working
+            than a portfolio padded with work nobody paid for.
           </p>
         </Reveal>
       </Section>

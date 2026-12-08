@@ -28,7 +28,7 @@ export const menuItems = [
   {
     href: "/work",
     label: "Work",
-    note: "Two live client sites",
+    note: "Dan's Cafe",
     image: "/images/graded/menu-work.jpg",
     alt: "A black-and-white timber-framed building in Whitchurch",
   },

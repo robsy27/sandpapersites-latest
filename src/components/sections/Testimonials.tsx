@@ -3,19 +3,16 @@ import { Icon } from "@/components/ui/Icon";
 import { Reveal } from "@/components/ui/Reveal";
 import { Frame, Eyebrow } from "@/components/premium/Frame";
 import { googleRating, site } from "@/content/site";
-import { projects } from "@/content/portfolio";
 
 /**
- * The reviews that are not already shown beside their client's site in the
- * home page showcase (Dan's is), each set as one large quote, with the
- * Google rating above.
+ * The reviews that are not Dan's (his sits beside his site in the
+ * showcase), each set as one large quote, with the Google rating above.
  *
  * Quotes come only from content/testimonials.ts and are shown exactly as
  * written, each linked to where it was posted.
  */
 export function Testimonials() {
-  const besideTheirSite = new Set(projects.filter((p) => p.showcase?.quote).map((p) => p.slug));
-  const others = testimonials.filter((t) => !t.project || !besideTheirSite.has(t.project));
+  const others = testimonials.filter((t) => !t.role.includes("Dan"));
   if (others.length === 0) return null;
 
   return (

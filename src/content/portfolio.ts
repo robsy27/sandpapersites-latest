@@ -1,8 +1,7 @@
 import type { SceneName } from "@/components/ui/Scene";
 
 /**
- * Portfolio entries, newest real work last. Every entry here is a real,
- * paying client with a live site.
+ * Portfolio entries.
  *
  * The six concept builds that used to live here are gone. They were honest —
  * labelled as concepts throughout — but a real client beats six imagined ones
@@ -31,9 +30,6 @@ export type Project = {
   results?: { value: string; label: string; source: string }[];
   /** A real desktop screenshot of the live home page, for the sand slider. */
   homeScreenshot?: string;
-  /** Which part of `image` to keep when a frame crops it, as a Tailwind
-   *  object-position class, e.g. "object-left". Centre if not set. */
-  imageFocus?: string;
   /** Describes the photograph for screen readers and when it fails to load. */
   imageAlt?: string;
   /**
@@ -47,24 +43,6 @@ export type Project = {
   concept: boolean;
   liveUrl?: string;
   tags: string[];
-  /**
-   * How the project appears in the home page's "Selected work" showcase:
-   * the two-part title, the four facts under it, and the three layered
-   * pictures (desktop behind, a second picture in the middle, the phone in
-   * front). `desktop` is also what floats over the photograph in the hero.
-   * `quote` puts the client's review beside the site there, and takes it out
-   * of the reviews section further down so it is not shown twice.
-   */
-  showcase?: {
-    title: [string, string];
-    facts: [string, string][];
-    middle: { src: string; alt: string; label: string; credit?: string };
-    phone: string;
-    phoneAlt: string;
-    quote?: boolean;
-  };
-  /** The address as people would type it, for the browser bar in the hero. */
-  domain?: string;
   /** Shown on the detail page. */
   brief: string;
   decisions: { title: string; body: string }[];
@@ -82,24 +60,6 @@ export const projects: Project[] = [
     imageAlt:
       "Inside Dan's Cafe: a window bar lined with wooden stools under pendant bulbs, plants along the sill and the coffee board behind",
     preview: "cafe",
-    domain: "danscafe.co.uk",
-    showcase: {
-      title: ["Dan's Cafe,", "Whitchurch."],
-      facts: [
-        ["Sector", "Café"],
-        ["Place", "Whitchurch"],
-        ["Built", "Design & build"],
-        ["Looked after", "Hosting & edits"],
-      ],
-      middle: {
-        src: "/images/work-dans-cafe.jpg",
-        alt: "Inside Dan's Cafe: a window bar lined with wooden stools under pendant bulbs, plants along the sill and the coffee board behind",
-        label: "Inside the cafe",
-      },
-      phone: "/images/work-dans-cafe-phone.jpg",
-      phoneAlt: "The Dan's Cafe website on a phone",
-      quote: true,
-    },
     summary:
       "A Whitchurch breakfast and brunch cafe that people could find, read the menu for, and order from — without ringing to ask.",
     concept: false,
@@ -142,92 +102,6 @@ export const projects: Project[] = [
       {
         title: "Fast on a phone, in a market town",
         body: "Most visits are someone standing outside deciding, often on patchy signal. The site is static HTML with compressed images and no page builder — it loads before they change their mind.",
-      },
-    ],
-  },
-  {
-    slug: "bathroomfurniture-uk",
-    name: "bathroomfurniture.uk",
-    sector: "Bathroom furniture, UK-wide",
-    scene: "trades",
-    image: "/images/work-bathroomfurniture.jpg",
-    /* The range name and price sit on the left of this capture. */
-    imageFocus: "object-left",
-    homeScreenshot: "/images/hero-screen-bathroomfurniture.jpg",
-    imageAlt:
-      "The Salgar Biba range page on bathroomfurniture.uk: a fluted walnut vanity unit, 'From £504 RRP inc VAT', with Build your Biba and Enquire now buttons",
-    domain: "bathroomfurniture.uk",
-    showcase: {
-      title: ["bathroom", "furniture.uk"],
-      facts: [
-        ["Sector", "Bathroom furniture"],
-        ["Reach", "UK-wide"],
-        ["Built", "Design & build"],
-        ["Looked after", "Hosting & edits"],
-      ],
-      middle: {
-        src: "/images/work-bathroomfurniture-mapcrop.jpg",
-        alt: "The showroom map on bathroomfurniture.uk, with authorised Salgar showrooms pinned from Preston to Cardiff",
-        label: "The showroom map",
-        credit: "Map © OpenStreetMap",
-      },
-      phone: "/images/work-bathroomfurniture-phone.jpg",
-      phoneAlt: "The bathroomfurniture.uk website on a phone",
-    },
-    summary:
-      "An independent UK guide to Salgar bathroom furniture: every range with its UK price and stock, and every enquiry passed to an authorised showroom near the customer.",
-    concept: false,
-    liveUrl: "https://bathroomfurniture.uk/",
-    gallery: [
-      {
-        src: "/images/work-bathroomfurniture-builder.jpg",
-        alt: "The Build your Biba section: three Biba vanity units, each with width and finish choices, the RRP, the stock status and the product code",
-        caption:
-          "Pick a width and a finish and the exact product code, the RRP and the stock status change with it.",
-      },
-      {
-        src: "/images/work-bathroomfurniture-compare.jpg",
-        alt: "The compare finishes section: one bathroom photo split down the middle by a handle, Terracota on the left and Montana Oak on the right",
-        caption:
-          "Two finishes in the same room, split by a handle you drag. Much easier than picturing it from a swatch.",
-      },
-      {
-        src: "/images/work-bathroomfurniture-map.jpg",
-        alt: "The Salgar showrooms page: a postcode search, filters for each range, a list of showrooms and a map of England and Wales with their pins",
-        caption:
-          "The showroom finder. Search by postcode, filter by the ranges each showroom has on display, and enquire from the result.",
-      },
-      {
-        src: "/images/work-bathroomfurniture-login.jpg",
-        alt: "The showroom login, shown on a phone: a new enquiry for a Biba 800 mm in Walnut Maya, with Accept, Contacted, Quoted and Sold steps",
-        caption:
-          "What the showrooms get: every enquiry in a login on their phone, accepted and tracked through to a sale.",
-      },
-    ],
-    tags: ["Product configurator", "Showroom finder", "Showroom login", "Paid listings"],
-    accent: "text-amber-300",
-    brief:
-      "Bob is an independent sales agent who represents bathroom brands to retailers, in the UK and abroad. One of them is Salgar, a family firm that has made bathroom furniture in Zaragoza since 1947 and sells only through authorised showrooms, never online. Finding clear, UK-specific information about a Spanish brand was hard: prices sat in different books, stock varied, and there was nowhere to see the whole range in one place. The showrooms that stock Salgar wanted customers who had come looking for it, rather than clicks that might never turn into a call. Bob needed one site that shows the range properly, sends every serious enquiry to a genuine showroom near the customer, and gives those showrooms a reason to sign up to it.",
-    decisions: [
-      {
-        title: "A guide, not a shop",
-        body: "Salgar can't be bought online, so the site doesn't pretend otherwise. Every range is there with its sizes, its finishes, its RRP including VAT and how quickly it arrives: a few days from UK stock, four to five weeks from Spain. Every route through the site ends in the same place, an enquiry to an authorised showroom. It also says plainly that it is an independent guide, not Salgar's own website.",
-      },
-      {
-        title: "Pick the exact piece",
-        body: "Each range page works like a configurator. Choose a width and a finish and you see the product code, the price and whether it is in UK stock. Tap the room photos to change the finish, or drag a handle to put two finishes side by side in the same room. Anything you like goes on a saved list, and the whole list goes off in one enquiry.",
-      },
-      {
-        title: "Every enquiry goes to a real showroom",
-        body: "Type a postcode and the site finds the nearest authorised Salgar showrooms, on a map you can filter by the ranges each one has on display. The customer chooses a showroom on the enquiry form, or the site sends it to the nearest one. Customers deal with a genuine Salgar dealer, and the dealer gets someone who already knows what they want.",
-      },
-      {
-        title: "A login for every showroom",
-        body: "Showrooms apply to be listed, are checked as approved Salgar dealers, and pay a monthly subscription through Stripe. Each one gets its own page, a pin on the map and a login with no password to remember: a sign-in link arrives by email. From there they accept an enquiry, ring the customer, and mark it contacted, quoted or sold. Places are spread by area, so each showroom has its own patch.",
-      },
-      {
-        title: "Answers before anyone has to ask",
-        body: "Guides comparing the ranges, FAQs, brochures, technical information, delivery times, and a Retailer of the Month feature that keeps the showrooms involved. Each page answers a question people actually search for, which is how a site like this gets found by someone halfway through planning a bathroom.",
       },
     ],
   },

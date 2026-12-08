@@ -98,7 +98,7 @@ export default async function TradePage({ params }: { params: Promise<{ trade: s
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal>
               <div data-ripple className="img-reveal relative aspect-[4/3] overflow-hidden border border-line-strong">
-                <Image src={project.homeScreenshot ?? project.image ?? "/images/hero-screen-danscafe.jpg"} alt={`The ${project.name} website`} fill sizes="(min-width: 1024px) 45vw, 100vw" quality={90} className="object-cover object-top" />
+                <Image src="/images/hero-screen-danscafe.jpg" alt={`The ${project.name} website`} fill sizes="(min-width: 1024px) 45vw, 100vw" quality={90} className="object-cover object-top" />
               </div>
             </Reveal>
             <Reveal delay={120}>
