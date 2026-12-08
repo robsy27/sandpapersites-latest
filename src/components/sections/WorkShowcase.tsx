@@ -16,10 +16,9 @@ import { cn } from "@/lib/cn";
  * phone in front. Everything in it is real: the businesses, their sites,
  * and the screenshots, captured from the live sites.
  *
- * The first is the scroll story (ShowcaseStory pins it on a desktop and
- * brings the layers in one by one). The ones after it are mirrored, with
- * the pictures on the left, and simply reveal, so the page does not hold
- * the reader in place twice in a row.
+ * Each panel is a scroll story: on a desktop ShowcaseStory pins it and
+ * brings the layers in one by one, then lets go for the next. Alternate
+ * panels are mirrored, with the pictures on the left.
  *
  * Every real project with `showcase` set appears here, in the order of
  * content/portfolio.ts.
@@ -42,25 +41,26 @@ export function WorkShowcase() {
 
 function Panel({ project, index, total }: { project: Project; index: number; total: number }) {
   const show = project.showcase!;
-  const story = index === 0;
   const flip = index % 2 === 1;
   /* The client's own words, from the real review, shown beside their site. */
   const quote = show.quote ? testimonials.find((t) => t.project === project.slug) : undefined;
-  const layer = (name: string) => (story ? { "data-layer": name } : {});
+  const layer = (name: string) => ({ "data-layer": name });
 
   return (
     <div
-      {...(story ? { "data-story-stage": "" } : {})}
+      data-story-stage=""
+      data-flip={flip ? "true" : "false"}
       className={cn(
         "grid gap-16 lg:grid-cols-12 lg:items-center lg:gap-10",
-        story ? "lg:min-h-[100svh] lg:py-24" : "mt-28 border-t border-line pt-24 sm:mt-32 lg:mt-0 lg:pt-28 lg:pb-32",
+        "lg:min-h-[100svh] lg:py-24",
+        index > 0 && "mt-28 border-t border-line pt-24 sm:mt-32 lg:mt-0",
       )}
     >
       <div className={cn("lg:col-span-5", flip && "lg:order-2 lg:col-start-8")}>
         <Reveal>
           <Eyebrow>{total > 1 ? `Selected work · ${String(index + 1).padStart(2, "0")} of ${String(total).padStart(2, "0")}` : "Selected work"}</Eyebrow>
           <SplitLines
-            as={story ? "h2" : "h3"}
+            as={index === 0 ? "h2" : "h3"}
             className="mt-7 font-display text-5xl leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl"
             lines={[
               { text: show.title[0], className: "font-bold text-bone" },
