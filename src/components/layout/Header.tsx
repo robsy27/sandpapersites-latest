@@ -98,7 +98,11 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label="Main" className="hidden items-stretch xl:flex">
+          {/* From 1440px: at 1280 and 1366 (common laptop widths) the links,
+              the sound switch and the button did not fit, and "Get in
+              touch" broke onto two lines. Below this, the Menu button
+              carries every link. */}
+          <nav aria-label="Main" className="hidden items-stretch min-[1440px]:flex">
             {barLinks.map((item) => (
               <Fragment key={item.href}>
               {item.href === "/contact" && <ResourcesMenu isActive={isActive} />}

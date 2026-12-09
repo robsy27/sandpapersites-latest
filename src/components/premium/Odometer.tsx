@@ -39,26 +39,53 @@ export function Odometer({
       strip.style.transform = "translateY(0)";
     });
 
+    let rolled = false;
     const roll = () => {
-        strips.forEach((strip, i) => {
-          const delay = (strips.length - i) * 120;
-          const digit = Number(strip.dataset.digit);
-          strip.style.transition = "";
-          strip.style.transitionDelay = `${delay}ms`;
-          strip.style.transform = `translateY(-${digit * 10}%)`;
-          /* A tiny click for each number rolling past, bunched at the start
-             and spreading out as the column slows, like the easing. */
-          for (let n = 1; n <= digit; n++) {
-            const t = 1 - Math.cbrt(1 - n / (digit + 0.5));
-            window.setTimeout(() => play("digit"), delay + t * 1500);
-          }
-        });
+      if (rolled) return;
+      rolled = true;
+      strips.forEach((strip, i) => {
+        const delay = (strips.length - i) * 120;
+        const digit = Number(strip.dataset.digit);
+        strip.style.transition = "";
+        strip.style.transitionDelay = `${delay}ms`;
+        strip.style.transform = `translateY(-${digit * 10}%)`;
+        /* A tiny click for each number rolling past, bunched at the start
+           and spreading out as the column slows, like the easing. */
+        for (let n = 1; n <= digit; n++) {
+          const t = 1 - Math.cbrt(1 - n / (digit + 0.5));
+          window.setTimeout(() => play("digit"), delay + t * 1500);
+        }
+      });
     };
 
     if (waitForCue && currentTier() === "full") {
       const onGo = () => roll();
       node.addEventListener("odometer:go", onGo, { once: true });
-      return () => node.removeEventListener("odometer:go", onGo);
+      /* A safety net: if the figure has been on screen for a few seconds
+         and no cue has come (the animation failed to load, say), roll
+         anyway, so a price never sits at zero. */
+      let timer = 0;
+      const watch = new IntersectionObserver(
+        ([entry]) => {
+          window.clearTimeout(timer);
+          if (!entry.isIntersecting) return;
+          /* Only once the figure can actually be seen (the pause fades
+             each phrase in); otherwise check again shortly. */
+          const check = () => {
+            const shown = Number(getComputedStyle(node.closest("[data-piece]") ?? node).opacity) > 0.5;
+            if (shown) roll();
+            else timer = window.setTimeout(check, 1000);
+          };
+          timer = window.setTimeout(check, 3000);
+        },
+        { threshold: 0.6 },
+      );
+      watch.observe(node);
+      return () => {
+        node.removeEventListener("odometer:go", onGo);
+        watch.disconnect();
+        window.clearTimeout(timer);
+      };
     }
 
     const observer = new IntersectionObserver(

@@ -40,6 +40,10 @@ export function Hero() {
                 src="/images/graded/hero-sky.jpg"
                 alt=""
                 fill
+                /* Small (about 12KB), and on screen from the start: load it
+                   with the page rather than lazily, so the sky is never
+                   briefly empty behind the roofs. */
+                loading="eager"
                 sizes={HERO_SIZES}
                 quality={80}
                 className="object-cover object-[50%_0%] lg:object-[50%_35%]"
