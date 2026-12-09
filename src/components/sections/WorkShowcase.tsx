@@ -2,6 +2,7 @@ import Image from "next/image";
 import { getProject } from "@/content/portfolio";
 import { testimonials } from "@/content/testimonials";
 import { ShowcaseStory } from "@/components/premium/ShowcaseStory";
+import { LiveScreen } from "@/components/premium/LiveScreen";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Frame, Eyebrow } from "@/components/premium/Frame";
@@ -93,14 +94,16 @@ export function WorkShowcase() {
                 <Reveal>
                   <div className="img-reveal border border-line-strong bg-ink p-1 shadow-2xl shadow-black/60">
                     <div className="relative aspect-[2560/1682]">
-                      <Image
-                        src="/images/hero-screen-danscafe.jpg"
-                        alt="The Dan's Cafe website on a desktop screen"
-                        fill
-                        sizes="(min-width: 1024px) 32rem, 80vw"
-                        quality={90}
-                        className="object-cover object-top"
-                      />
+                      <LiveScreen name="danscafe-scroll">
+                        <Image
+                          src="/images/hero-screen-danscafe.jpg"
+                          alt="The Dan's Cafe website on a desktop screen"
+                          fill
+                          sizes="(min-width: 1024px) 32rem, 80vw"
+                          quality={90}
+                          className="object-cover object-top"
+                        />
+                      </LiveScreen>
                     </div>
                   </div>
                 </Reveal>

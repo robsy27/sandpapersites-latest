@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SplitLines } from "@/components/premium/SplitLines";
 import { SandGrain } from "@/components/premium/SandGrain";
 import { HeroDepth } from "@/components/premium/HeroDepth";
+import { LiveScreen } from "@/components/premium/LiveScreen";
 import { Ticker } from "@/components/premium/Ticker";
 
 /**
@@ -82,14 +83,17 @@ export function Hero() {
                   <span className="ml-2 font-mono text-[9px] tracking-[0.14em] text-bone-dim">danscafe.co.uk</span>
                 </div>
                 <div className="relative aspect-[2560/1682] overflow-hidden">
-                  <Image
-                    src="/images/hero-screen-danscafe.jpg"
-                    alt="The home page of the Dan's Cafe website, built by Sandpaper Sites"
-                    fill
-                    sizes="(min-width: 1024px) 30rem, 60vw"
-                    quality={90}
-                    className="object-cover object-top"
-                  />
+                  {/* The real site, scrolling (a recording over the screenshot). */}
+                  <LiveScreen name="danscafe-scroll">
+                    <Image
+                      src="/images/hero-screen-danscafe.jpg"
+                      alt="The home page of the Dan's Cafe website, built by Sandpaper Sites"
+                      fill
+                      sizes="(min-width: 1024px) 30rem, 60vw"
+                      quality={90}
+                      className="object-cover object-top"
+                    />
+                  </LiveScreen>
                 </div>
                 <figcaption className="flex items-center justify-between px-2 pt-2 font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">
                   <span className="hidden sm:inline">Client site · live</span>
