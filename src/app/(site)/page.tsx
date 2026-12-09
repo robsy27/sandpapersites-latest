@@ -4,7 +4,6 @@ import { ServicesOverview } from "@/components/sections/ServicesOverview";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { PriceLine } from "@/components/sections/PriceLine";
 import { WorkShowcase } from "@/components/sections/WorkShowcase";
-import { MeetTom } from "@/components/sections/MeetTom";
 import { HighStreet } from "@/components/sections/HighStreet";
 import { CheckTeaser } from "@/components/sections/CheckTeaser";
 import { Testimonials } from "@/components/sections/Testimonials";
@@ -41,7 +40,6 @@ export default function HomePage() {
       <ServicesOverview />
       <CurveDivider />
       <WorkShowcase />
-      <MeetTom />
       <WhyChooseUs />
       <HighStreet />
       <CheckTeaser />
