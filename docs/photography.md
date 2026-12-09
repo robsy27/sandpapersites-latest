@@ -119,3 +119,19 @@ resolution.
 (`hero-laptop.jpg`, which carries a real screenshot on its screen) are
 still AI-generated. They illustrate build, host and edit rather than a
 place, so a photograph of Whitchurch would not replace them honestly.
+
+## The home page photograph in two planes
+
+The first screen's clock photograph is split into a sky plane and a town
+plane, so they can move apart a little as you scroll and move the pointer
+(`src/components/premium/HeroDepth.tsx`). The cut is made by the Mac's own
+"lift subject from background" (Apple's Vision framework), not by AI image
+generation, and nothing is added to the picture: the sky is only continued
+a few pixels below the rooflines with its own colour.
+
+```bash
+node scripts/hero-layers.mjs      # writes graded/hero-town.png and graded/hero-sky.jpg
+node scripts/optimise-images.mjs
+```
+
+Re-run both if `graded/hero-clock.jpg` changes.

@@ -6,6 +6,7 @@ import { plans } from "@/content/pricing";
 import { ButtonLink } from "@/components/ui/Button";
 import { SplitLines } from "@/components/premium/SplitLines";
 import { SandGrain } from "@/components/premium/SandGrain";
+import { HeroDepth } from "@/components/premium/HeroDepth";
 import { Ticker } from "@/components/premium/Ticker";
 
 /**
@@ -27,24 +28,42 @@ export function Hero() {
       <div className="relative grid flex-1 lg:grid-cols-12">
         {/* Photograph */}
         <div data-cursor="sand" className="relative order-1 h-[52svh] min-h-[20rem] lg:order-2 lg:col-span-6 lg:col-start-7 lg:h-auto lg:min-h-0">
-          <div className="absolute inset-0 overflow-hidden lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
-            <Image
-              src="/images/graded/hero-clock.jpg"
-              alt="The town clock in the square at Whitchurch, Shropshire, among red-brick shopfronts"
-              fill
-              preload
-              fetchPriority="high"
-              /* See lib/page-images.ts for why 66vw on a phone. */
-              sizes={HERO_SIZES}
-              quality={90}
-              className="object-cover object-[50%_35%]"
-            />
+          <div className="absolute inset-x-0 top-header bottom-0 overflow-hidden lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+            {/* The photograph in two planes: sky behind, town in front, cut
+                along the rooflines (scripts/hero-layers.mjs). Both boxes are
+                the same size and a little larger than the frame, so the
+                planes can move apart without showing an edge. HeroDepth
+                moves them. */}
+            <div data-depth="sky" className="absolute -inset-x-[3%] -inset-y-[5%] will-change-transform motion:[transform:translate3d(0,-14px,0)_scale(1.05)]" aria-hidden="true">
+              <Image
+                src="/images/graded/hero-sky.jpg"
+                alt=""
+                fill
+                sizes={HERO_SIZES}
+                quality={80}
+                className="object-cover object-[50%_0%] lg:object-[50%_35%]"
+              />
+            </div>
+            <div data-depth="town" className="absolute -inset-x-[3%] -inset-y-[5%] will-change-transform motion:[transform:translate3d(0,36px,0)_scale(1.035)]">
+              <Image
+                src="/images/graded/hero-town.png"
+                alt="The town clock in the square at Whitchurch, Shropshire, among red-brick shopfronts"
+                fill
+                preload
+                fetchPriority="high"
+                /* See lib/page-images.ts for why 66vw on a phone. */
+                sizes={HERO_SIZES}
+                quality={90}
+                className="object-cover object-[50%_0%] lg:object-[50%_35%]"
+              />
+            </div>
+            <HeroDepth />
             <SandGrain />
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-ink/40 lg:bg-gradient-to-r lg:from-ink/60 lg:via-transparent lg:to-transparent" />
           </div>
 
           {/* Place label, top right of the picture. */}
-          <div className="pointer-events-none absolute top-[calc(var(--spacing-header)+1.25rem)] right-5 text-right font-mono text-[10px] tracking-[0.22em] text-bone uppercase sm:right-8 lg:right-12">
+          <div className="pointer-events-none absolute top-[calc(var(--spacing-header)+1.25rem)] right-5 bg-ink/55 px-3 py-2 text-right font-mono text-[10px] tracking-[0.22em] text-bone uppercase backdrop-blur-sm sm:right-8 lg:right-12">
             <span className="block">Whitchurch, Shropshire</span>
             <span className="mt-1 block text-bone-dim">52.97° N · 2.68° W</span>
           </div>

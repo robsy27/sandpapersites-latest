@@ -19,7 +19,7 @@ export const HERO_SIZES = "(min-width: 1024px) 50vw, 66vw";
 export const HEADER_SIZES = "(min-width: 1024px) 46vw, 66vw";
 
 export const pageImages: Record<string, { src: string; sizes: string }> = {
-  "/": { src: "/images/graded/hero-clock.jpg", sizes: HERO_SIZES },
+  "/": { src: "/images/graded/hero-town.png", sizes: HERO_SIZES },
   "/services": { src: "/images/graded/menu-services.jpg", sizes: HEADER_SIZES },
   "/work": { src: "/images/graded/menu-work.jpg", sizes: HEADER_SIZES },
   "/about": { src: "/images/graded/about-park.jpg", sizes: HEADER_SIZES },
