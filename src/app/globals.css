@@ -256,6 +256,13 @@
     transform: none;
   }
 
+  /* The quiet version: no rise, just a slow arrival. Used where the page is
+     meant to go still (the reviews, before the sunrise at the end). */
+  .reveal-calm {
+    transform: none;
+    transition: opacity 1800ms var(--ease-out-soft);
+  }
+
   /* Headline word reveal. Each word sits in a clipping span and rises into
      place when its Reveal parent becomes visible, staggered by --i. The
      words are real text throughout, so nothing is lost to search engines

@@ -14,12 +14,15 @@ export function Reveal({
   delay = 0,
   className,
   as: Tag = "div",
+  calm = false,
 }: {
   children: React.ReactNode;
   /** Stagger offset in ms — keep list steps to 60–80ms. */
   delay?: number;
   className?: string;
   as?: "div" | "li" | "article" | "section";
+  /** A slow fade with no movement, for the quiet stretches of a page. */
+  calm?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -66,7 +69,7 @@ export function Reveal({
     <Tag
       ref={ref as React.Ref<never>}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
-      className={cn("reveal", className)}
+      className={cn("reveal", calm && "reveal-calm", className)}
     >
       {children}
     </Tag>

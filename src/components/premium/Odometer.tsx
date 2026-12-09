@@ -14,7 +14,18 @@ import { play } from "@/lib/sound";
  * and only if the figure is still off screen, are the columns wound back
  * to zero to roll up when it arrives.
  */
-export function Odometer({ value, className }: { value: string; className?: string }) {
+export function Odometer({
+  value,
+  className,
+  waitForCue = false,
+}: {
+  value: string;
+  className?: string;
+  /** On a desktop, roll when told to (an "odometer:go" event on the node)
+      rather than on arrival. Used where the page holds still and brings the
+      figures in one at a time. */
+  waitForCue?: boolean;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -28,9 +39,7 @@ export function Odometer({ value, className }: { value: string; className?: stri
       strip.style.transform = "translateY(0)";
     });
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
+    const roll = () => {
         strips.forEach((strip, i) => {
           const delay = (strips.length - i) * 120;
           const digit = Number(strip.dataset.digit);
@@ -44,16 +53,28 @@ export function Odometer({ value, className }: { value: string; className?: stri
             window.setTimeout(() => play("digit"), delay + t * 1500);
           }
         });
+    };
+
+    if (waitForCue && currentTier() === "full") {
+      const onGo = () => roll();
+      node.addEventListener("odometer:go", onGo, { once: true });
+      return () => node.removeEventListener("odometer:go", onGo);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        roll();
         observer.disconnect();
       },
       { threshold: 0.6 },
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, []);
+  }, [waitForCue]);
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} data-odometer className={className}>
       <span className="sr-only">{value}</span>
       {value.split("").map((char, i) =>
         /\d/.test(char) ? (

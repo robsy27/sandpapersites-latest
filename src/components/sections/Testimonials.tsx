@@ -10,15 +10,19 @@ import { googleRating, site } from "@/content/site";
  *
  * Quotes come only from content/testimonials.ts and are shown exactly as
  * written, each linked to where it was posted.
+ *
+ * This is the quiet stretch of the home page, on purpose: nothing moves,
+ * the quotes simply fade in slowly with room around them, so the sunrise
+ * in the closing section that follows has stillness to rise out of.
  */
 export function Testimonials() {
   const others = testimonials.filter((t) => !t.role.includes("Dan"));
   if (others.length === 0) return null;
 
   return (
-    <section id="testimonials" className="relative py-24 sm:py-28 lg:py-36">
+    <section id="testimonials" className="relative py-24 sm:py-32 lg:py-48">
       <Frame>
-        <Reveal className="flex flex-wrap items-end justify-between gap-6">
+        <Reveal calm className="flex flex-wrap items-end justify-between gap-6">
           <Eyebrow>Client feedback</Eyebrow>
           {site.social.google && (
             <a
@@ -40,7 +44,7 @@ export function Testimonials() {
         <ul className="mt-12 space-y-16">
           {others.map((testimonial, index) => (
             <li key={testimonial.name + index}>
-              <Reveal>
+              <Reveal calm delay={200}>
                 <figure className="grid gap-8 border-t border-line pt-12 lg:grid-cols-12">
                   <span aria-hidden="true" className="font-display text-8xl leading-[0.7] font-light text-accent lg:col-span-1">
                     &ldquo;
