@@ -14,7 +14,7 @@ import { Ticker } from "@/components/premium/Ticker";
  * The first screen.
  *
  * Words on the left; on the right, a real photograph of Whitchurch graded
- * into the brand's navy, with a live client site floating over it. The
+ * into the brand's navy, with two live client sites floating over it. The
  * photograph starts covered in grain and is sanded smooth as the page
  * opens — the business's name, acted out — and on a desktop the pointer
  * keeps sanding it.
@@ -22,6 +22,52 @@ import { Ticker } from "@/components/premium/Ticker";
  * On a phone the photograph comes first and the words follow, so the
  * screen opens on a picture rather than a wall of type.
  */
+/* Where each client site floats over the photograph: the back one first, so
+   the front one paints over it. The screenshots are real captures of the
+   live home pages (see content/portfolio.ts). */
+const heroSites: {
+  slug: string;
+  name: string;
+  domain: string;
+  label: string;
+  src: string;
+  sizes: string;
+  parallax: string;
+  delay: string;
+  compact: boolean;
+  place: string;
+  video?: string;
+}[] = [
+  {
+    slug: "flushplates",
+    name: "FlushPlates.com",
+    domain: "flushplates.com",
+    label: "FlushPlates.com",
+    src: "/images/hero-screen-flushplates.jpg",
+    sizes: "(min-width: 1024px) 23rem, 46vw",
+    parallax: "3",
+    delay: "700ms",
+    compact: true,
+    video: "flushplates-scroll",
+    place:
+      "absolute bottom-12 left-5 w-[44%] max-w-[18rem] sm:bottom-20 sm:left-8 lg:right-[5%] lg:bottom-[42%] lg:left-auto lg:w-[46%] lg:max-w-[23rem]",
+  },
+  {
+    slug: "dans-cafe",
+    name: "Dan's Cafe",
+    domain: "danscafe.co.uk",
+    label: "Dan\u2019s Cafe",
+    src: "/images/hero-screen-danscafe.jpg",
+    sizes: "(min-width: 1024px) 30rem, 60vw",
+    parallax: "6",
+    delay: "820ms",
+    compact: false,
+    video: "danscafe-scroll",
+    place:
+      "absolute right-5 -bottom-4 w-[50%] max-w-[22rem] sm:right-8 sm:bottom-6 lg:right-auto lg:bottom-[14%] lg:-left-[6%] lg:w-[62%] lg:max-w-[30rem]",
+  },
+];
+
 export function Hero() {
   const starter = plans[0];
   return (
@@ -73,40 +119,49 @@ export function Hero() {
             <span className="mt-1 block text-bone-dim">52.97° N · 2.68° W</span>
           </div>
 
-          {/* A real client site, live, floating over the town it is from. */}
-          <div
-            data-parallax="6"
-            className="absolute right-5 -bottom-4 w-[50%] max-w-[22rem] sm:right-8 sm:bottom-6 lg:right-auto lg:bottom-[14%] lg:-left-[6%] lg:w-[62%] lg:max-w-[30rem]"
-          >
-            <div className="rise" style={{ "--d": "700ms" } as React.CSSProperties}>
-              <figure className="border border-line-strong bg-ink/70 p-1.5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md">
-                <div className="flex items-center gap-1.5 px-2 pb-1.5" aria-hidden="true">
-                  <span className="size-1.5 rounded-full bg-bone-dim/50" />
-                  <span className="size-1.5 rounded-full bg-bone-dim/50" />
-                  <span className="size-1.5 rounded-full bg-bone-dim/50" />
-                  <span className="ml-2 font-mono text-[9px] tracking-[0.14em] text-bone-dim">danscafe.co.uk</span>
-                </div>
-                <div className="relative aspect-[2560/1682] overflow-hidden">
-                  {/* The real site, scrolling (a recording over the screenshot). */}
-                  <LiveScreen name="danscafe-scroll">
-                    <Image
-                      src="/images/hero-screen-danscafe.jpg"
-                      alt="The home page of the Dan's Cafe website, built by Sandpaper Sites"
-                      fill
-                      sizes="(min-width: 1024px) 30rem, 60vw"
-                      quality={90}
-                      className="object-cover object-top"
-                    />
-                  </LiveScreen>
-                </div>
-                <figcaption className="flex items-center justify-between px-2 pt-2 font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">
-                  <span className="hidden sm:inline">Client site · live</span>
-                  <span className="sm:hidden">Live</span>
-                  <span className="text-accent">Dan&rsquo;s Cafe</span>
-                </figcaption>
-              </figure>
+          {/* The real client sites, live, floating over the town. The newer
+              one sits behind and higher, drifting more slowly as you
+              scroll, so the pair reads as depth rather than clutter. Dan's
+              stays in front: it is the one most people here will
+              recognise. */}
+          {heroSites.map((card) => (
+            <div key={card.slug} data-parallax={card.parallax} className={card.place}>
+              <div className="rise" style={{ "--d": card.delay } as React.CSSProperties}>
+                <figure className="border border-line-strong bg-ink/70 p-1.5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md">
+                  <div className="flex items-center gap-1.5 px-2 pb-1.5" aria-hidden="true">
+                    <span className="size-1.5 rounded-full bg-bone-dim/50" />
+                    <span className="size-1.5 rounded-full bg-bone-dim/50" />
+                    <span className="size-1.5 rounded-full bg-bone-dim/50" />
+                    <span className="ml-2 truncate font-mono text-[9px] tracking-[0.06em] text-bone-dim sm:tracking-[0.14em]">{card.domain}</span>
+                  </div>
+                  <div className="relative aspect-[2560/1682] overflow-hidden">
+                    {(() => {
+                      const shot = (
+                        <Image
+                          src={card.src}
+                          alt={`The home page of the ${card.name} website, built by Sandpaper Sites`}
+                          fill
+                          sizes={card.sizes}
+                          quality={90}
+                          className="object-cover object-top"
+                        />
+                      );
+                      /* The real site, scrolling (a recording over the
+                         screenshot), where there is one. */
+                      return card.video ? <LiveScreen name={card.video}>{shot}</LiveScreen> : shot;
+                    })()}
+                  </div>
+                  <figcaption className="flex items-center justify-between gap-3 px-2 pt-2 font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">
+                    {/* The back card is narrower, so it keeps to "Live", and
+                        on a phone leaves its name to the address bar. */}
+                    <span className={card.compact ? "hidden" : "hidden sm:inline"}>Client site · live</span>
+                    <span className={card.compact ? "" : "sm:hidden"}>Live</span>
+                    <span className={card.compact ? "hidden truncate text-accent sm:inline" : "truncate text-accent"}>{card.label}</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
-          </div>
+          ))}
 
           <p className="pointer-events-none absolute right-12 bottom-6 hidden font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase full:lg:block">
             Run the cursor over the photo

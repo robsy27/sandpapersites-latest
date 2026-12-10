@@ -22,6 +22,9 @@ export type Testimonial = {
    */
   sourceUrl?: string;
   sourceLabel?: string;
+  /** The case study this client's site has, by slug, so the quote can be
+   *  shown on it. */
+  project?: string;
 };
 
 /** Real client quotes. Never invented, never edited for flattery. */
@@ -35,6 +38,7 @@ export const testimonials: Testimonial[] = [
        against each other. */
     role: "Dan\u2019s Cafe, Whitchurch",
     initials: "DB",
+    project: "dans-cafe",
     sourceUrl: "https://maps.google.com/?cid=4613831360892109151",
     sourceLabel: "Read it on Google",
   },
