@@ -8,7 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Work: Websites for Local Businesses",
   description:
-    "Real websites for real clients: Dan's Cafe in Whitchurch, and FlushPlates.com, a UK-wide finishing service for flush plates with its own enquiry portal and online payments. See the brief and the thinking behind each one.",
+    "Real websites for real clients: Dan's Cafe in Whitchurch and FlushPlates.com, with the brief and the thinking behind each one.",
   alternates: { canonical: "/work" },
 };
 

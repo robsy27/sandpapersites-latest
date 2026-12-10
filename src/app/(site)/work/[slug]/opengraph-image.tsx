@@ -103,11 +103,19 @@ export default async function CaseStudyOgImage({
           >
             {/* Trimmed rather than wrapped indefinitely: past roughly 150
                 characters the text starts crowding the title at this size. */}
-            {(project?.summary ?? "").slice(0, 150)}
+            {shorten(project?.summary ?? "", 150)}
           </div>
         </div>
       </div>
     ),
     size,
   );
+}
+
+/* Fits the summary on the card: whole words only, with an ellipsis when it
+   has to stop early, rather than cutting a word in half. */
+function shorten(text: string, max: number) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:.]$/, "") + "…";
 }
