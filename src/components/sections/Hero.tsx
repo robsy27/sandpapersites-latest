@@ -24,7 +24,14 @@ import { Ticker } from "@/components/premium/Ticker";
  */
 /* Where each client site floats over the photograph: the back one first, so
    the front one paints over it. The screenshots are real captures of the
-   live home pages (see content/portfolio.ts). */
+   live home pages (see content/portfolio.ts), each playing a recording of
+   the real site.
+
+   Both cards are the same size, and both keep clear of the town clock,
+   which sits just right of the middle of the photograph (48 to 57% across
+   it): on a desktop they stack down the left of it, and on a phone they
+   sit either side of its post. */
+const cardSize = "absolute w-[38%] sm:w-[36%] lg:w-[42%] lg:max-w-[30rem]";
 const heroSites: {
   slug: string;
   name: string;
@@ -34,7 +41,6 @@ const heroSites: {
   sizes: string;
   parallax: string;
   delay: string;
-  compact: boolean;
   place: string;
   video?: string;
 }[] = [
@@ -44,13 +50,11 @@ const heroSites: {
     domain: "flushplates.com",
     label: "FlushPlates.com",
     src: "/images/hero-screen-flushplates.jpg",
-    sizes: "(min-width: 1024px) 23rem, 46vw",
+    sizes: "(min-width: 1024px) 30rem, 40vw",
     parallax: "3",
     delay: "700ms",
-    compact: true,
     video: "flushplates-scroll",
-    place:
-      "absolute bottom-12 left-5 w-[44%] max-w-[18rem] sm:bottom-20 sm:left-8 lg:right-[5%] lg:bottom-[42%] lg:left-auto lg:w-[46%] lg:max-w-[23rem]",
+    place: `${cardSize} bottom-10 left-[3%] sm:bottom-14 sm:left-[4%] lg:top-[15%] lg:bottom-auto lg:left-0`,
   },
   {
     slug: "dans-cafe",
@@ -58,13 +62,11 @@ const heroSites: {
     domain: "danscafe.co.uk",
     label: "Dan\u2019s Cafe",
     src: "/images/hero-screen-danscafe.jpg",
-    sizes: "(min-width: 1024px) 30rem, 60vw",
+    sizes: "(min-width: 1024px) 30rem, 40vw",
     parallax: "6",
     delay: "820ms",
-    compact: false,
     video: "danscafe-scroll",
-    place:
-      "absolute right-5 -bottom-4 w-[50%] max-w-[22rem] sm:right-8 sm:bottom-6 lg:right-auto lg:bottom-[14%] lg:-left-[6%] lg:w-[62%] lg:max-w-[30rem]",
+    place: `${cardSize} -bottom-4 right-[3%] sm:bottom-6 sm:right-[4%] lg:right-auto lg:bottom-[11%] lg:-left-[6%]`,
   },
 ];
 
@@ -129,10 +131,12 @@ export function Hero() {
               <div className="rise" style={{ "--d": card.delay } as React.CSSProperties}>
                 <figure className="border border-line-strong bg-ink/70 p-1.5 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] backdrop-blur-md">
                   <div className="flex items-center gap-1.5 px-2 pb-1.5" aria-hidden="true">
-                    <span className="size-1.5 rounded-full bg-bone-dim/50" />
-                    <span className="size-1.5 rounded-full bg-bone-dim/50" />
-                    <span className="size-1.5 rounded-full bg-bone-dim/50" />
-                    <span className="ml-2 truncate font-mono text-[9px] tracking-[0.06em] text-bone-dim sm:tracking-[0.14em]">{card.domain}</span>
+                    {/* The window dots give way on a phone, so the whole
+                        address fits. */}
+                    <span className="hidden size-1.5 rounded-full bg-bone-dim/50 sm:block" />
+                    <span className="hidden size-1.5 rounded-full bg-bone-dim/50 sm:block" />
+                    <span className="hidden size-1.5 rounded-full bg-bone-dim/50 sm:block" />
+                    <span className="truncate sm:ml-2 font-mono text-[9px] tracking-[0.06em] text-bone-dim sm:tracking-[0.14em]">{card.domain}</span>
                   </div>
                   <div className="relative aspect-[2560/1682] overflow-hidden">
                     {(() => {
@@ -152,11 +156,12 @@ export function Hero() {
                     })()}
                   </div>
                   <figcaption className="flex items-center justify-between gap-3 px-2 pt-2 font-mono text-[9px] tracking-[0.2em] text-bone-dim uppercase">
-                    {/* The back card is narrower, so it keeps to "Live", and
-                        on a phone leaves its name to the address bar. */}
-                    <span className={card.compact ? "hidden" : "hidden sm:inline"}>Client site · live</span>
-                    <span className={card.compact ? "" : "sm:hidden"}>Live</span>
-                    <span className={card.compact ? "hidden truncate text-accent sm:inline" : "truncate text-accent"}>{card.label}</span>
+                    {/* The full wording only where the card is wide enough
+                        for it on one line; on a phone the name is left to
+                        the address bar above. */}
+                    <span className="hidden min-[1400px]:inline">Client site · live</span>
+                    <span className="min-[1400px]:hidden">Live</span>
+                    <span className="hidden truncate text-accent sm:inline">{card.label}</span>
                   </figcaption>
                 </figure>
               </div>

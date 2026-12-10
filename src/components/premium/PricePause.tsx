@@ -23,7 +23,8 @@ export function PricePause() {
 
   useEffect(() => {
     if (currentTier() !== "full") return;
-    const section = ref.current?.closest<HTMLElement>("section");
+    /* The stage inside the section, not the section: see PriceLine. */
+    const section = ref.current?.closest<HTMLElement>("[data-price-stage]");
     if (!section) return;
     let cancelled = false;
     let undo: (() => void) | undefined;
