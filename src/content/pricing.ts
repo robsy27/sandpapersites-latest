@@ -11,7 +11,7 @@
  * How the build fee is paid (Section 3 of the terms, /terms) depends on
  * how the client buys:
  *   - buying a package directly on the website (the Stripe checkoutUrl):
- *     the full build fee, upfront;
+ *     the full build fee plus the first month's hosting, upfront;
  *   - a project agreed directly with Tom (after a call or a quote): a
  *     deposit of DEPOSIT_PERCENT on confirming, the balance at go-live. The deposit and balance figures shown anywhere on the
  * site are worked out from initialFee by depositFor() and balanceFor(), so
@@ -37,6 +37,12 @@ export function balanceFor(plan: { initialFee: string }) {
   return formatPounds(Math.round((total - deposit) * 100) / 100);
 }
 
+/** What a package costs at checkout: the build fee plus the first month's hosting, e.g. "£520". */
+export function checkoutTotalFor(plan: { initialFee: string; monthlyFee: string }) {
+  const total = toPounds(plan.initialFee) + toPounds(plan.monthlyFee);
+  return `£${total.toLocaleString("en-GB", { maximumFractionDigits: 2 })}`;
+}
+
 export type Plan = {
   id: string;
   name: string;
@@ -52,7 +58,10 @@ export type Plan = {
   /**
    * Stripe payment link for buying a package directly from the website.
    * Opens in a new tab, so the site stays put behind the checkout. Bought
-   * this way, the build fee is paid in full upfront (Section 3 of /terms).
+   * this way, the build fee is paid in full upfront, with the first month's
+   * hosting as a one-off line (Section 3 of /terms). The link has no monthly
+   * subscription: later months are charged on the last working day of each
+   * month, separately.
    * Projects agreed directly with Tom instead start with a deposit; see
    * DEPOSIT_PERCENT above.
    */
@@ -121,7 +130,7 @@ export const feeExplainer = [
     icon: "server" as const,
     label: "Monthly fee",
     summary: "Keeps the site running",
-    body: "Hosting, your domain's renewal, SSL, daily backups, uptime monitoring, security updates and general fixes. No contract; 30 days' notice.",
+    body: "Hosting, your domain's renewal, SSL, daily backups, uptime monitoring, security updates and general fixes. Charged on the last working day of each month. No contract; 30 days' notice.",
   },
   {
     icon: "refresh" as const,

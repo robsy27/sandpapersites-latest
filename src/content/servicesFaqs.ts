@@ -23,7 +23,7 @@ export const servicesFaqs: Faq[] = [
   {
     question: "What does the monthly fee actually pay for?",
     answer:
-      "Fast, secure hosting, the SSL certificate (the padlock in the address bar), your domain and its yearly renewal, daily backups, uptime monitoring, security updates, and putting right anything that stops working. In short, everything that keeps the site online and safe without you ever logging into a control panel. Changes to the content are separate, and quoted first. Email accounts on your domain are not included.",
+      "Fast, secure hosting, the SSL certificate (the padlock in the address bar), your domain and its yearly renewal, daily backups, uptime monitoring, security updates, and putting right anything that stops working. In short, everything that keeps the site online and safe without you ever logging into a control panel. Changes to the content are separate, and quoted first. Email accounts on your domain are not included. It is charged on the last working day of each month, for the month ahead.",
   },
   {
     question: "Will my website show up on Google?",

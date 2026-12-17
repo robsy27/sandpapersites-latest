@@ -46,7 +46,7 @@ const stages: { title: string; when: string; items: { text: string; optional?: b
     title: "For going live",
     when: "Near the end",
     items: [
-      { text: `The remaining ${100 - DEPOSIT_PERCENT}% of the build fee, invoiced the day your site goes live, if you paid a deposit` },
+      { text: `The remaining ${100 - DEPOSIT_PERCENT}% of the build fee and your first month's hosting, invoiced the day your site goes live, if you paid a deposit` },
       { text: "Your domain: if you already own one, the login for where it is registered. If not, I register it in your name" },
       { text: "Manager access to your Google Business Profile, so I can link it to the site. I can set one up if you do not have one" },
       { text: "Login for your old website, if there is anything on it worth keeping", optional: true },
@@ -57,6 +57,7 @@ const stages: { title: string; when: string; items: { text: string; optional?: b
     when: "For good",
     items: [
       { text: "Nothing, most of the time. Hosting, security and backups are mine to look after" },
+      { text: "Your monthly hosting, charged on the last working day of each month" },
       { text: "When something needs changing, an email or a message. I quote it, you approve it, it goes live" },
     ],
   },

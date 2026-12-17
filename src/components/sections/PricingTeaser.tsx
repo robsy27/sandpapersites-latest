@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { plans, depositFor, DEPOSIT_PERCENT, type Plan } from "@/content/pricing";
+import { plans, depositFor, checkoutTotalFor, DEPOSIT_PERCENT, type Plan } from "@/content/pricing";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
@@ -69,6 +69,13 @@ function PlanHeader({ plan }: { plan: Plan }) {
         >
           {plan.cta}
         </ButtonLink>
+        <p className="mt-3 text-center text-xs">
+          {checkoutTotalFor(plan)} at checkout: the build fee and your first month&rsquo;s hosting.{" "}
+          <Link href="/terms" className="underline underline-offset-2 transition-colors hover:text-accent">
+            Terms apply
+          </Link>
+          .
+        </p>
         <p className="mt-2 text-center text-xs">
           Not ready to pay yet?{" "}
           <Link href="/contact" className="inline-flex min-h-11 items-center underline underline-offset-2 transition-colors hover:text-accent">

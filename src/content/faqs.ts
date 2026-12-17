@@ -47,7 +47,7 @@ export const faqs: Faq[] = [
   {
     question: "When do I pay the build fee?",
     answer:
-      `That depends on how you go ahead. If you buy a package straight from the website, you pay the build fee in full at checkout. If we agree it together after a call or a quote, it is ${DEPOSIT_PERCENT}% when you confirm you want to go ahead and the remaining ${100 - DEPOSIT_PERCENT}% when your site goes live. Either way the figure is fixed before I start, and the monthly hosting fee only begins once you are live.`,
+      `That depends on how you go ahead. If you buy a package straight from the website, you pay the build fee in full at checkout, along with your first month's hosting. If we agree it together after a call or a quote, it is ${DEPOSIT_PERCENT}% when you confirm you want to go ahead and the remaining ${100 - DEPOSIT_PERCENT}% when your site goes live. Either way the figure is fixed before I start. Your first month's hosting covers the month your site goes live in (paid at checkout, or with the balance if you paid a deposit), and after that hosting is charged on the last working day of each month, for the month ahead.`,
   },
   {
     question: "Do you only work with businesses in Shropshire and Cheshire?",

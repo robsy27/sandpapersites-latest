@@ -57,7 +57,7 @@ export default function TermsPage() {
               <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase">Bought on the website</p>
               <p className="mt-3 font-display text-2xl text-bone">Paid in full at checkout</p>
               <p className="mt-2 text-sm leading-relaxed text-mist-400">
-                Buy a package here and the build fee is paid in full through Stripe. Work is booked in once it has gone through.
+                Buy a package here and the build fee is paid in full through Stripe, with your first month&rsquo;s hosting. Work is booked in once it has gone through.
               </p>
             </div>
             <div className="bg-ink-2 p-7">
