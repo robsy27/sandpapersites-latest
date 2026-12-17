@@ -161,7 +161,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-line py-6 font-mono text-[10px] tracking-[0.18em] text-bone-dim uppercase lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative z-10 flex flex-col gap-4 border-t border-line py-6 font-mono text-[10px] tracking-[0.18em] text-bone-dim uppercase lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <p>&copy; {new Date().getFullYear()} {site.name}</p>
             <p className="flex gap-6">
@@ -176,8 +176,11 @@ export function Footer() {
         </div>
       </Frame>
 
-      {/* The name, full width, as the last thing on the page. */}
-      <div aria-hidden="true" className="relative -mb-[0.18em] flex items-center justify-center gap-[2vw] px-4 select-none">
+      {/* The name, full width, as the last thing on the page. Decoration
+          only, so it ignores the pointer: the letters are so tall that their
+          box reaches up over the Terms, Privacy and Back to top links above,
+          and without this it swallowed their clicks. */}
+      <div aria-hidden="true" className="pointer-events-none relative -mb-[0.18em] flex items-center justify-center gap-[2vw] px-4 select-none">
         <FooterMark className="size-[9vw] shrink-0 text-accent/40" />
         <span className="font-poster text-[13.5vw] leading-[0.8] tracking-[0.01em] whitespace-nowrap text-bone/[0.06] uppercase">
           {site.name}
