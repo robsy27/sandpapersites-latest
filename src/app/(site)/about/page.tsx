@@ -75,7 +75,7 @@ const inShort = [
     term: "Typical build",
     headline: "Two to three weeks",
     detail:
-      "From the first call to going live. The main variable is how quickly you can get me your photos and content.",
+      "Counted from when I have your photos and details, which is usually what sets the pace.",
   },
   {
     term: "Pricing",

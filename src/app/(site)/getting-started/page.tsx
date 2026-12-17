@@ -36,7 +36,7 @@ const stages: { title: string; when: string; items: { text: string; optional?: b
       },
       { text: "Your logo, in the best quality you have. No logo is fine; say so" },
       { text: "Photos of your work, premises or products. Phone photos are fine; I will pick the best" },
-      { text: "Your services and prices, roughly. I write the words and send them to you to correct" },
+      { text: "Your services and prices, roughly. I write the words; you check them and tell me what to change" },
       { text: "Opening hours, address and the phone number and email you want shown" },
       { text: "Links to your social pages", optional: true },
       { text: "Any reviews, qualifications or accreditations you want shown", optional: true },

@@ -34,7 +34,7 @@ export const services: Service[] = [
     details: [
       "Discovery call to understand your trade, customers and goals",
       "Custom design, built mobile-first from the ground up",
-      "Copywriting help so the words actually sell your service",
+      "The words written for you, and checked by you before launch",
       "Contact forms, maps, opening hours, galleries — whatever you need",
       "Two rounds of revisions included before launch",
     ],
@@ -49,9 +49,9 @@ export const services: Service[] = [
     summary:
       "Fast, secure hosting handled entirely by me. You never touch a control panel.",
     details: [
-      "Global CDN hosting — pages load in under a second",
+      "Fast, secure hosting, built to load quickly on a phone",
       "SSL certificate, renewed automatically, forever",
-      "Domain setup and management (or bring your own)",
+      "Your domain set up and renewed (or bring your own)",
       "Daily backups and uptime monitoring",
       "Security patches applied without you lifting a finger",
     ],
@@ -90,6 +90,6 @@ export const included = [
   {
     icon: "shield" as const,
     title: "Secure and maintained",
-    body: "SSL, daily backups and monitoring included. If something breaks, I fix it — usually before you notice.",
+    body: "SSL, daily backups and monitoring included. If something on your site stops working, putting it right is included too.",
   },
 ];

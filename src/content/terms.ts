@@ -19,7 +19,7 @@ export type TermsSection = {
 
 const balance = 100 - DEPOSIT_PERCENT;
 
-export const termsUpdated = "6 December 2026";
+export const termsUpdated = "17 December 2026";
 
 export const terms: TermsSection[] = [
   {
@@ -44,17 +44,19 @@ export const terms: TermsSection[] = [
     list: [
       "If you buy a package directly on this website, you pay the build fee in full at checkout, through a secure Stripe payment page. Work is booked in once payment has gone through.",
       `If we agree the project together, after a call or a quote, you pay a deposit of ${DEPOSIT_PERCENT}% of the build fee when you confirm you want to go ahead. Your project is booked in and work starts once the deposit has been received.`,
-      `For a project paid by deposit, the remaining ${balance}% is due when the website is delivered: that is, when it has been published and is live on the internet at your domain. I will invoice it on the day it goes live, and it is due within 7 days of the invoice.`,
+      `For a project paid by deposit, the remaining ${balance}% is due when the website is delivered: that is, when it has been published and is live on the internet at your domain. I will invoice it on the day it goes live, and it is due within 14 days of the invoice.`,
       `If a finished site is ready to publish and is held back for more than 30 days for reasons on your side (for example waiting for content, approval or access to your domain), the remaining ${balance}% becomes due at that point, and I will publish the site as soon as I am able to.`,
     ],
   },
   {
     title: "Hosting and other fees",
     list: [
-      "Hosting is a monthly fee. It starts when your website goes live and continues until either of us ends it as set out below. It covers hosting, the SSL certificate, domain management, backups, monitoring and security updates.",
-      "Edits after launch are quoted before I start and only done once you approve the price. They are invoiced when the edit is complete, and due within 7 days.",
+      "Hosting is a monthly fee. It starts when your website goes live and continues until either of us ends it as set out below. It covers hosting, the SSL certificate, your domain (including the yearly renewal of a domain I register for you), backups, monitoring, security updates and general fixes.",
+      "General fixes means putting right anything on your website that stops working as I built it. They are free while your hosting is active. Anything else, such as changes, new content, new features, or repairs needed after changes made by you or someone else, is priced on application and quoted before I start.",
+      "Email accounts on your domain are not included, and I do not provide them.",
+      "Edits after launch are quoted before I start and only done once you approve the price. They are invoiced when the edit is complete, and due within 14 days.",
       "You can pay by bank transfer or by card through a secure payment link.",
-      "All prices are in pounds sterling and exclude VAT unless stated otherwise.",
+      "All prices are in pounds sterling. I am not VAT registered, so no VAT is charged.",
     ],
   },
   {
@@ -78,8 +80,18 @@ export const terms: TermsSection[] = [
   {
     title: "What I need from you",
     body: [
-      "To deliver on time I need your content (words, photos, logo), feedback and approvals when I ask for them. Delays on your side can move the launch date. You are responsible for making sure you have the right to use anything you send me, such as photos and logos.",
+      "To deliver on time I need your photos, your logo and the details of your business (such as your services, prices, opening hours and contact details), and your feedback and approvals when I ask for them. Delays on your side can move the launch date. You are responsible for making sure you have the right to use anything you send me, such as photos and logos.",
+      "I write the words for your website from what you tell me, and send them to you to check. You must read them and tell me anything that is wrong or needs changing. Approving the design, or asking me to publish, confirms that you have checked them.",
       "A full list of what helps, and when, is on the getting started page.",
+    ],
+  },
+  {
+    title: "Accuracy of your website",
+    list: [
+      "You are responsible for making sure that the information on your website is accurate, complete, lawful and up to date. This includes prices, opening hours, contact details, services, qualifications, offers, reviews and any claims about your business.",
+      "When something changes, tell me. I do not check your information for you after launch.",
+      "You are responsible for the legal and regulatory rules that apply to your business and what it says, including licences, advertising rules and any information you must publish.",
+      "I am not liable for any loss or claim arising from information on your website that is wrong, out of date, misleading or unlawful, where you supplied it, approved it, or did not tell me it had changed.",
     ],
   },
   {
@@ -108,7 +120,7 @@ export const terms: TermsSection[] = [
   {
     title: "Domain names",
     body: [
-      "Where I register a domain for you, it is registered in your name and you own it. I may manage its renewal as part of your hosting. If you manage the domain yourself, keeping it renewed is your responsibility; a lapsed domain can be lost.",
+      "Where I register a domain for you, it is registered in your name and you own it. I renew it each year, and the renewal is included in your monthly hosting fee for as long as your hosting continues. If you manage a domain yourself, keeping it renewed is your responsibility; a lapsed domain can be lost.",
     ],
   },
   {

@@ -169,7 +169,7 @@ export function Footer() {
               <a href="/privacy.html" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Privacy</a>
             </p>
           </div>
-          <p>Built and hosted in-house — like yours would be.</p>
+          <p>Built and looked after in-house — like yours would be.</p>
           <a href="#main" className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-accent">
             Back to top <span aria-hidden="true">↑</span>
           </a>

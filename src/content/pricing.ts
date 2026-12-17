@@ -77,7 +77,8 @@ export const plans: Plan[] = [
       "Up to 4 pages",
       "Mobile-first custom design",
       "Contact form and click-to-call",
-      "Hosting, SSL and domain management",
+      "Words written for you, checked by you",
+      "Hosting, SSL and domain renewal",
       "Daily backups and uptime monitoring",
       "Google Business Profile setup",
       "Edits quoted and turned around in 2 working days",
@@ -99,7 +100,6 @@ export const plans: Plan[] = [
     features: [
       "Up to 10 pages",
       "Everything in Starter",
-      "Copywriting for every page",
       "Photo gallery or portfolio section",
       "Local SEO setup and structured data",
       "Reviews and testimonials section",
@@ -115,13 +115,13 @@ export const feeExplainer = [
     icon: "layers" as const,
     label: "Initial fee",
     summary: "One-off, covers the build",
-    body: "Design, build, copy and launch. Fixed before work starts — agreed on the first call and it does not move.",
+    body: "Design, build, the words and launch. Fixed before work starts, and it does not move.",
   },
   {
     icon: "server" as const,
     label: "Monthly fee",
     summary: "Keeps the site running",
-    body: "Hosting, domain, SSL, daily backups, uptime monitoring and security updates. No contract; 30 days' notice.",
+    body: "Hosting, your domain's renewal, SSL, daily backups, uptime monitoring, security updates and general fixes. No contract; 30 days' notice.",
   },
   {
     icon: "refresh" as const,

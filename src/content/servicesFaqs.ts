@@ -18,12 +18,12 @@ export const servicesFaqs: Faq[] = [
   },
   {
     question: `What is the difference between ${starter.name} and ${pro.name}?`,
-    answer: `${starter.name} is up to four pages and covers everything a small business needs to be found and contacted. ${pro.name} is up to ten pages and adds copywriting for every page, a photo gallery or portfolio, local SEO setup and structured data, a reviews section, booking or enquiry integration, and same-working-day edits. Most sole traders start on ${starter.name}.`,
+    answer: `${starter.name} is up to four pages and covers everything a small business needs to be found and contacted. ${pro.name} is up to ten pages and adds a photo gallery or portfolio, local SEO setup and structured data, a reviews section, booking or enquiry integration, and same-working-day edits. Most sole traders start on ${starter.name}.`,
   },
   {
     question: "What does the monthly fee actually pay for?",
     answer:
-      "Fast, secure hosting, the SSL certificate (the padlock in the address bar), domain management, daily backups, uptime monitoring and security updates. In short, everything that keeps the site online and safe without you ever logging into a control panel. Changes to the content are separate, and quoted first.",
+      "Fast, secure hosting, the SSL certificate (the padlock in the address bar), your domain and its yearly renewal, daily backups, uptime monitoring, security updates, and putting right anything that stops working. In short, everything that keeps the site online and safe without you ever logging into a control panel. Changes to the content are separate, and quoted first. Email accounts on your domain are not included.",
   },
   {
     question: "Will my website show up on Google?",
@@ -32,7 +32,7 @@ export const servicesFaqs: Faq[] = [
   },
   {
     question: "Do you write the words for the site?",
-    answer: `Yes. On ${pro.name}, I write the copy for every page. On ${starter.name}, I help shape the words so they sell your service. Either way you get a draft to correct rather than a blank page to fill.`,
+    answer: `Yes, on both ${starter.name} and ${pro.name}. I write the words from what you tell me and send them to you to check, so you get a draft to correct rather than a blank page to fill. You tell me anything that is wrong or needs changing before it goes live.`,
   },
   {
     question: "Can customers book or order online?",

@@ -216,7 +216,7 @@ export default function ServicesPage() {
         <SectionHeading
           eyebrow="How it works"
           title="Three steps from call to live."
-          lead="No lengthy onboarding, no 40-page proposal. Most sites go from first conversation to live in two to three weeks."
+          lead="No lengthy onboarding, no 40-page proposal. Most sites are live two to three weeks after I have your photos and details."
         />
 
         <ol className="mt-16 grid gap-px border border-line bg-line lg:mt-20 lg:grid-cols-3">

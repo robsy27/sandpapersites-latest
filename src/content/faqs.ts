@@ -22,7 +22,7 @@ export const faqs: Faq[] = [
   {
     question: "What do you actually need from me?",
     answer:
-      "Less than you would think. Your logo if you have one, a handful of photos, and a rough idea of your services and prices. I write the words and send you a draft to correct — most people find that far easier than starting from a blank page. No logo or no photos is not a problem; just say so on the call and we will work around it.",
+      "Less than you would think. Your logo if you have one, a handful of photos, and a rough idea of your services and prices. I write the words from what you tell me and send them to you to check; you tell me anything that is wrong or needs changing. Most people find that far easier than starting from a blank page. No logo or no photos is not a problem; just say so on the call and we will work around it.",
   },
   {
     question: "Can you update my existing site instead of building a new one?",
@@ -32,7 +32,7 @@ export const faqs: Faq[] = [
   {
     question: "How long does a site take?",
     answer:
-      "Two to three weeks for most builds, from the first call to going live. The main variable is how quickly you can get me your photos and content.",
+      "Two to three weeks for most builds, counted from when I have your photos and details. That part is in your hands, so it is usually what sets the pace.",
   },
   {
     question: "How much do edits usually cost?",
@@ -62,7 +62,7 @@ export const faqs: Faq[] = [
   {
     question: "Am I tied into a contract?",
     answer:
-      "No. The monthly rolls on 30 days' notice. There is nothing to get out of and no cancellation fee.",
+      "No. The monthly hosting rolls on 30 days' notice. There is nothing to get out of and no fee for leaving.",
   },
   {
     question: "What happens if I want to leave?",
