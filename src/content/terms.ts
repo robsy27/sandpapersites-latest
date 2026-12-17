@@ -92,6 +92,7 @@ export const terms: TermsSection[] = [
       "When something changes, tell me. I do not check your information for you after launch.",
       "You are responsible for the legal and regulatory rules that apply to your business and what it says, including licences, advertising rules and any information you must publish.",
       "I am not liable for any loss or claim arising from information on your website that is wrong, out of date, misleading or unlawful, where you supplied it, approved it, or did not tell me it had changed.",
+      "If someone else makes a claim against me because of content you supplied or approved, including photos, logos or words you did not have the right to use, you will cover my reasonable costs and losses from that claim.",
     ],
   },
   {
