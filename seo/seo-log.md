@@ -61,4 +61,6 @@ Still open: items 2 and 3 above (Tom).
 
 Requested indexing for 7 of the 11 discovered pages: /contact, /websites-for/cafes, /websites-for/salons, /websites-for/trades, /websites-nantwich, /websites-oswestry, /websites-wem. Each showed "URL is not on Google" before the request and "Indexing requested" after. /contact was requested twice by accident (harmless; uses one more of the daily allowance).
 
-Still to request, on another day: /compare, /getting-started, /terms, /website-check.
+Later the same day, also requested: /compare, /getting-started, /website-check (all three accepted). /terms hit Google's daily limit ("Quota exceeded") after 11 accepted requests.
+
+Still to request, from 30 December 2026: /terms.
