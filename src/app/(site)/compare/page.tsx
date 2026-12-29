@@ -7,9 +7,9 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
-  title: "Website Builder vs Agency vs Freelancer: An Honest Comparison",
+  title: "Website Builder vs Agency vs Freelancer",
   description:
-    "Wix or Squarespace, a web agency, or one person who builds and looks after it: an honest side-by-side for small businesses, including when each one is the right choice.",
+    "Wix or Squarespace, a web agency, or one person who builds and looks after it: an honest side-by-side for small businesses, and when each is right.",
   alternates: { canonical: "/compare" },
 };
 

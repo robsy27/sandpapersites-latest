@@ -10,7 +10,7 @@ import { DEPOSIT_PERCENT } from "@/content/pricing";
 export const metadata: Metadata = {
   title: "Getting Started: What I'll Need From You",
   description:
-    "Everything that goes into building your website, in the order it is needed: what to have ready for the first call, for the build, and for going live. Less than you think.",
+    "Everything that goes into building your website, in the order it's needed: what to have ready for the first call, the build and going live.",
   alternates: { canonical: "/getting-started" },
 };
 

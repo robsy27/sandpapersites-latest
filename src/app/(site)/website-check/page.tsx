@@ -9,7 +9,7 @@ import { WebsiteCheck } from "@/components/premium/WebsiteCheck";
 export const metadata: Metadata = {
   title: "Free Website Check for Small Businesses",
   description:
-    "Check how your website does on a phone in about 30 seconds: speed, how findable it is on Google, how usable it is, and what is holding it back. Free, using Google's own PageSpeed test.",
+    "Check how your website does on a phone in about 30 seconds: speed, how findable it is, and what's holding it back. Free, using Google's own PageSpeed test.",
   alternates: { canonical: "/website-check" },
 };
 

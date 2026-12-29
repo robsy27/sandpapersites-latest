@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { areas, getArea } from "@/content/areas";
+import { getGuide } from "@/content/guides";
+import { TextLink } from "@/components/ui/TextLink";
 import { PageHeader } from "@/components/sections/PageHeader";
 import { PricingTeaser } from "@/components/sections/PricingTeaser";
 import { FinalCta } from "@/components/sections/FinalCta";
@@ -46,11 +49,11 @@ export async function generateMetadata({
   if (!area) return {};
 
   return {
-    title: area.title,
+    title: area.metaTitle ? { absolute: area.metaTitle } : area.title,
     description: area.description,
     alternates: { canonical: `/${area.slug}` },
     openGraph: {
-      title: area.title,
+      title: area.metaTitle ?? area.title,
       description: area.description,
       url: `/${area.slug}`,
     },
@@ -65,6 +68,18 @@ export default async function AreaPage({
   const { area: slug } = await params;
   const area = getArea(slug);
   if (!area) notFound();
+
+  /* Places named in the covered list that have a page of their own are
+     linked to it. */
+  const pageFor = (place: string) =>
+    areas.find((other) => other.place === place && other.slug !== area.slug)?.slug;
+  const neighbours = area.nearby.flatMap((nearbySlug) => {
+    const other = getArea(nearbySlug);
+    return other ? [other] : [];
+  });
+  const guide = getGuide(area.guide);
+  const nearbyTowns = neighbours.filter((other) => other.kind === "town");
+  const nearbyCounties = neighbours.filter((other) => other.kind === "county");
 
   return (
     <>
@@ -142,13 +157,43 @@ export default async function AreaPage({
         <ul className="mt-10 flex flex-wrap gap-3">
           {area.towns.map((town, index) => (
             <Reveal as="li" key={town} delay={index * 40}>
-              <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/50 px-4 py-2 text-body text-mist-300">
-                <Icon name="check" className="size-3.5 shrink-0 text-accent" />
-                {town}
-              </span>
+              {pageFor(town) ? (
+                <Link
+                  href={`/${pageFor(town)}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-ink-2/50 px-4 py-2 text-body text-bone underline decoration-accent/60 underline-offset-4 transition-colors hover:border-accent hover:text-accent"
+                >
+                  <Icon name="check" className="size-3.5 shrink-0 text-accent" />
+                  {town}
+                </Link>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/50 px-4 py-2 text-body text-mist-300">
+                  <Icon name="check" className="size-3.5 shrink-0 text-accent" />
+                  {town}
+                </span>
+              )}
             </Reveal>
           ))}
         </ul>
+
+        <Reveal>
+          <p className="mt-10 max-w-3xl text-body leading-relaxed text-mist-300">
+            I also work with businesses
+            {nearbyTowns.length > 0 && <> in {linkList(nearbyTowns)}</>}
+            {nearbyTowns.length > 0 && nearbyCounties.length > 0 && ","}
+            {nearbyCounties.length > 0 && <> {nearbyTowns.length > 0 && "and "}across {linkList(nearbyCounties)}</>}
+            .{" "}
+            {guide && (
+              <>
+                Before you get in touch, it’s worth reading{" "}
+                <TextLink href={`/guides/${guide.slug}`}>{guide.linkLabel}</TextLink>.{" "}
+              </>
+            )}
+            You can also see <TextLink href="/work">the sites I’ve built</TextLink>, and what a site includes for{" "}
+            <TextLink href="/websites-for/cafes">cafés</TextLink>,{" "}
+            <TextLink href="/websites-for/trades">trades</TextLink> or{" "}
+            <TextLink href="/websites-for/salons">salons</TextLink>.
+          </p>
+        </Reveal>
       </Section>
 
       <PricingTeaser />
@@ -159,4 +204,14 @@ export default async function AreaPage({
       />
     </>
   );
+}
+
+/* "Whitchurch, Wem and Nantwich", each linked to its page. */
+function linkList(places: { slug: string; place: string }[]) {
+  return places.map((other, index) => (
+    <span key={other.slug}>
+      {index > 0 && (index === places.length - 1 ? " and " : ", ")}
+      <TextLink href={`/${other.slug}`}>{other.place}</TextLink>
+    </span>
+  ));
 }

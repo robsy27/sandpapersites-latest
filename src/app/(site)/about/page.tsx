@@ -14,7 +14,7 @@ import { HorizontalGallery } from "@/components/premium/HorizontalGallery";
 import { TakeACard } from "@/components/sections/TakeACard";
 
 export const metadata: Metadata = {
-  title: "About Tom Robinson, Whitchurch Web Designer",
+  title: "Tom Robinson, Whitchurch Web Designer",
   description:
     "Why Sandpaper Sites exists: small local businesses deserve a professional website without agency prices or DIY builder frustration. Here’s the story.",
   alternates: { canonical: "/about" },

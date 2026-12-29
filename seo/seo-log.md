@@ -42,3 +42,17 @@ Full report: `seo/audit-2026-12-29.md`. Script output: `seo/script-audit-2026-12
 ### Next check
 
 Late January 2027 (30 days): Search Console figures, indexing count, and whether the redirect and new titles took. Every third month (next: March 2027), also run the AI-assistant questions in the audit.
+
+## 29 December 2026: code fixes (made locally, waiting for Tom's OK to go live)
+
+Done in code, checked on a local production build:
+- www.sandpapersites.co.uk now 301-redirects every page to the main address (`next.config.ts`). Re-check on the live site once deployed: `curl -I https://www.sandpapersites.co.uk/contact`.
+- New titles: Market Drayton "Web Design Market Drayton | Local Websites from £495"; Whitchurch "Web Design Whitchurch, Shropshire | Websites from £495" (prices read from pricing.ts).
+- Every title is now 60 characters or fewer and every description 155 or fewer.
+- Body-text links added: homepage "who this is for", Services "how it works", every town page (neighbouring towns, a guide, Work and the trade pages, plus the covered-towns chips that have a page), every guide (Services, trades, Compare, About, Guides).
+- Share pictures for the 7 town and county pages and the 3 guides.
+- /privacy.html now links to /terms.
+
+Audit script on the local build: one remaining FAIL, the homepage, which is linked from the logo and menu on every page rather than from body text. Left as is.
+
+Still open: items 2 and 3 above (Tom).

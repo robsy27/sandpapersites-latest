@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { included, services } from "@/content/services";
-import { feeExplainer, pricingNotes } from "@/content/pricing";
+import { feeExplainer, plans, pricingNotes } from "@/content/pricing";
+import { TextLink } from "@/components/ui/TextLink";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PageHeader } from "@/components/sections/PageHeader";
@@ -19,7 +20,7 @@ import { FaqSchema } from "@/components/layout/StructuredData";
 export const metadata: Metadata = {
   title: "Website Design Services & Pricing",
   description:
-    "Build, host and edit — explained. A one-off build fee from £495, monthly hosting from £25, and edits quoted per request so you only pay for what you need.",
+    `Build, host and edit — explained. A one-off build fee from ${plans[0].initialFee}, monthly hosting from ${plans[0].monthlyFee}, and edits quoted per request so you only pay for what you need.`,
   alternates: { canonical: "/services" },
 };
 
@@ -238,6 +239,18 @@ export default function ServicesPage() {
             </li>
           ))}
         </ol>
+
+        <Reveal>
+          <p className="mt-12 max-w-3xl text-body leading-relaxed text-mist-300">
+            Before the first call, <TextLink href="/getting-started">here’s what I’ll need from you</TextLink>.
+            You can see <TextLink href="/work">the sites I’ve built</TextLink>, and what a site includes for{" "}
+            <TextLink href="/websites-for/cafes">cafés and restaurants</TextLink>,{" "}
+            <TextLink href="/websites-for/trades">trades</TextLink> or{" "}
+            <TextLink href="/websites-for/salons">salons and barbers</TextLink>. Still weighing up Wix, an agency
+            and me? <TextLink href="/compare">The honest comparison</TextLink> sets them side by side, and{" "}
+            <TextLink href="/guides">the guides</TextLink> cover what a website should cost.
+          </p>
+        </Reveal>
       </Section>
 
       {/* Questions about price and packages. Marked up as FAQPage here only;

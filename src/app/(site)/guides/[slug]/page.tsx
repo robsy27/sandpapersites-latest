@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TextLink } from "@/components/ui/TextLink";
 import { notFound } from "next/navigation";
 import { getGuide, guides, readingMinutes } from "@/content/guides";
 import { site } from "@/content/site";
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const guide = getGuide(slug);
   if (!guide) return {};
   return {
-    title: guide.title,
+    title: guide.metaTitle ?? guide.title,
     description: guide.description,
     alternates: { canonical: `/guides/${guide.slug}` },
     openGraph: { type: "article", title: guide.title, description: guide.description },
@@ -71,7 +72,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <aside className="lg:col-span-3">
               <div className="lg:sticky lg:top-[calc(var(--spacing-header)+2rem)]">
                 <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">
-                  By Tom Robinson · {readingMinutes(guide)} min read
+                  By{" "}
+                  <Link href="/about" className="text-bone-dim underline underline-offset-4 transition-colors hover:text-accent">
+                    Tom Robinson
+                  </Link>{" "}
+                  · {readingMinutes(guide)} min read
                 </p>
                 <p className="mt-2 font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">
                   Updated {date(guide.updated)}
@@ -121,6 +126,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 </Reveal>
               ))}
 
+              {/* Links on to the pages a reader of any guide is likely to
+                  want next, in a sentence rather than a list of buttons. */}
+              <Reveal>
+                <p className="text-[1.0625rem] leading-[1.75] text-mist-300">
+                  If you’d like me to build it, <TextLink href="/services">how the build, hosting and edits work</TextLink>{" "}
+                  sets out every fee. I build for <TextLink href="/websites-for/cafes">cafés and restaurants</TextLink>,{" "}
+                  <TextLink href="/websites-for/trades">tradespeople</TextLink> and{" "}
+                  <TextLink href="/websites-for/salons">salons and barbers</TextLink>, and if you’re still choosing,{" "}
+                  <TextLink href="/compare">a builder, an agency or me</TextLink> are compared side by side.
+                </p>
+              </Reveal>
+
               <Reveal className="mt-16 border border-accent/40 bg-accent/5 p-8">
                 <p className="font-display text-2xl text-bone">How does your own site do?</p>
                 <p className="mt-3 text-[0.9375rem] leading-relaxed text-mist-300">
@@ -138,7 +155,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
               {others.length > 0 && (
                 <div className="mt-16 border-t border-line pt-10">
-                  <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">More guides</p>
+                  <p className="font-mono text-[10px] tracking-[0.22em] text-bone-dim uppercase">
+                    <Link href="/guides" className="inline-flex min-h-9 items-center underline underline-offset-4 transition-colors hover:text-accent">
+                      More guides
+                    </Link>
+                  </p>
                   <ul className="mt-4 divide-y divide-line">
                     {others.map((other) => (
                       <li key={other.slug}>

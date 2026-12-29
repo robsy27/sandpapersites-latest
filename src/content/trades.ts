@@ -35,7 +35,7 @@ export const trades: Trade[] = [
     plural: "cafés and restaurants",
     title: "Websites for Cafés and Restaurants",
     description:
-      "Websites for cafés, coffee shops and restaurants: the menu on the page, opening hours that are right, and ordering for collection. Built and looked after by one person in Whitchurch.",
+      "Websites for cafés, coffee shops and restaurants: the menu on the page, opening hours that are right, and ordering for collection. Built in Whitchurch.",
     heading: "Websites for cafés that put the menu first.",
     lead: "People deciding where to eat want three things: the menu, the hours, and how to get there. A café site that answers those in one screen on a phone wins the visit.",
     image: "/images/work-dans-cafe.jpg",
@@ -64,7 +64,7 @@ export const trades: Trade[] = [
     plural: "trades and home services",
     title: "Websites for Tradespeople",
     description:
-      "Websites for plumbers, electricians, builders, roofers and other trades in Shropshire and Cheshire: your areas covered, your work shown, and a phone number that is one tap away.",
+      "Websites for plumbers, electricians, builders and other trades in Shropshire and Cheshire: your areas covered, your work shown, one tap to call.",
     heading: "Websites for trades that make the phone ring.",
     lead: "When a boiler fails or a roof leaks, people search the trade and the town, ring the first credible name, and stop. The job of a trade site is to be that name.",
     image: "/images/graded/farm-gate.jpg",

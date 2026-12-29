@@ -22,6 +22,14 @@ export type GuideSection = {
 export type Guide = {
   slug: string;
   title: string;
+  /**
+   * A shorter title for the browser tab and Google, which shows about 60
+   * characters including " | Sandpaper Sites". The full `title` stays as
+   * the page heading.
+   */
+  metaTitle?: string;
+  /** How the guide is named when linked in the middle of a sentence. */
+  linkLabel: string;
   /** Meta description and the line under the title. */
   description: string;
   /** Short label for cards. */
@@ -38,9 +46,11 @@ export const guides: Guide[] = [
   {
     slug: "small-business-website-cost-uk",
     title: "What should a small business website cost in the UK?",
+    metaTitle: "Small Business Website Costs in the UK",
+    linkLabel: "what a small business website should cost",
     kicker: "Pricing",
     description:
-      "The three ways a small business gets a website, what each really costs once your time is counted, and the hidden charges to ask about before you pay anyone.",
+      "The three ways a small business gets a website, what each really costs once your time is counted, and the hidden charges to ask about before you pay.",
     published: "2026-12-05",
     updated: "2026-12-05",
     sections: [
@@ -108,6 +118,8 @@ export const guides: Guide[] = [
   {
     slug: "google-business-profile-checklist",
     title: "A Google Business Profile checklist for Shropshire traders",
+    metaTitle: "Google Business Profile Checklist",
+    linkLabel: "the Google Business Profile checklist",
     kicker: "Local search",
     description:
       "The free Google listing that puts you on the map. What to fill in, what to leave alone, how to ask for reviews properly, and the myths to ignore.",
@@ -192,6 +204,8 @@ export const guides: Guide[] = [
   {
     slug: "do-i-need-a-website-if-i-have-facebook",
     title: "Do I need a website if I already have a Facebook page?",
+    metaTitle: "Do I Need a Website If I Have Facebook?",
+    linkLabel: "whether you need a website if you have a Facebook page",
     kicker: "Getting started",
     description:
       "Plenty of small businesses run on a Facebook page alone. Where that works, where it quietly costs you customers, and why the answer is usually both.",

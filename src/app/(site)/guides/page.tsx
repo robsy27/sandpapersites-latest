@@ -9,7 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Guides for Small Business Owners",
   description:
-    "Plain-English guides for small businesses in Shropshire, Cheshire and beyond: what a website should cost, getting found on Google Maps, and whether you need a site at all.",
+    "Plain-English guides for small businesses: what a website should cost, getting found on Google Maps, and whether you need a website at all.",
   alternates: { canonical: "/guides" },
 };
 

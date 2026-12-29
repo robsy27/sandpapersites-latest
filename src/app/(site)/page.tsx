@@ -9,6 +9,7 @@ import { CheckTeaser } from "@/components/sections/CheckTeaser";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { CurveDivider } from "@/components/premium/CurveDivider";
+import { plans } from "@/content/pricing";
 
 /**
  * The brand name is written out in full here on purpose: without it the
@@ -28,8 +29,8 @@ export const metadata: Metadata = {
   title: {
     absolute: "Sandpaper Sites | Websites for Shropshire & Cheshire",
   },
-  description:
-    "Affordable custom websites for small businesses across Shropshire and Cheshire. Built, hosted and maintained by one person — a one-off build fee from £495, hosting from £25 a month, and edits quoted before any work starts.",
+  /* Under 155 characters, or Google cuts it off. Prices from pricing.ts. */
+  description: `Affordable custom websites for small businesses in Shropshire and Cheshire, built and looked after by one person. Builds from ${plans[0].initialFee}, hosting ${plans[0].monthlyFee} a month.`,
   alternates: { canonical: "/" },
 };
 

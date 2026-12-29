@@ -16,6 +16,11 @@
  */
 
 import type { MosaicPhoto } from "@/components/ui/PhotoMosaic";
+import { plans } from "@/content/pricing";
+
+/* Prices in titles and descriptions come from pricing.ts, never typed in. */
+const fromBuild = plans[0].initialFee;
+const fromMonthly = plans[0].monthlyFee;
 
 export type Area = {
   slug: string;
@@ -32,6 +37,14 @@ export type Area = {
    */
   towns: string[];
   title: string;
+  /**
+   * The full browser-tab and Google title, used instead of
+   * "{title} | Sandpaper Sites" when set. For a page already shown in
+   * Google for a particular search, so the title can lead with the words
+   * people actually typed. Keep it under 60 characters.
+   */
+  metaTitle?: string;
+  /** Under 155 characters, or Google cuts it off. */
   description: string;
   eyebrow: string;
   heading: string;
@@ -42,6 +55,14 @@ export type Area = {
   needs: { title: string; body: string }[];
   /** Closing paragraph before the pricing block. */
   close: string;
+  /**
+   * Slugs of the neighbouring town and county pages, linked in a sentence
+   * near the end of the page so each place page links to the ones around
+   * it. Only pages that exist.
+   */
+  nearby: string[];
+  /** Slug of the guide most useful to a business here, linked the same way. */
+  guide: string;
   /** Looping aerial clip behind the page header, full tier only. */
   video?: string;
   /**
@@ -82,9 +103,9 @@ export const areas: Area[] = [
       "Whitchurch",
       "Wem",
     ],
-    title: "Websites for Small Businesses in Shropshire",
+    title: "Small Business Websites in Shropshire",
     description:
-      "Affordable custom websites for small businesses across Shropshire — Shrewsbury, Telford, Oswestry, Bridgnorth, Ludlow and the market towns between. Built, hosted and maintained by one person.",
+      "Affordable custom websites for small businesses across Shropshire, from Shrewsbury and Telford to Ludlow and Oswestry. Built by one person.",
     eyebrow: "Shropshire",
     heading: "Websites for Shropshire businesses that need to be found.",
     lead: "From Shrewsbury to Ludlow, and every market town in between. A proper website, built once and looked after properly — for a price a small Shropshire business can actually justify.",
@@ -113,6 +134,8 @@ export const areas: Area[] = [
     ],
     close:
       "The same fees apply wherever you are in Shropshire — a one-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. No travel surcharge for being at the far end of the county.",
+    nearby: ["websites-whitchurch", "websites-market-drayton", "websites-wem", "websites-oswestry", "websites-cheshire"],
+    guide: "small-business-website-cost-uk",
   },
   {
     slug: "websites-cheshire",
@@ -131,7 +154,7 @@ export const areas: Area[] = [
     ],
     title: "Websites for Small Businesses in Cheshire",
     description:
-      "Affordable custom websites for small businesses across Cheshire — Chester, Crewe, Nantwich, Northwich, Macclesfield and Congleton. Built, hosted and maintained by one person.",
+      "Affordable custom websites for small businesses across Cheshire: Chester, Crewe, Nantwich, Northwich, Macclesfield and Congleton. Built by one person.",
     eyebrow: "Cheshire",
     heading: "Websites for Cheshire businesses, without Cheshire agency prices.",
     lead: "Chester to Macclesfield, Crewe to Nantwich. A professional site that stands up next to far bigger competitors — built and looked after by the person you actually speak to.",
@@ -160,6 +183,8 @@ export const areas: Area[] = [
     ],
     close:
       "Same fees across Cheshire — a one-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. Agency standard of work, without the agency overhead paying for it.",
+    nearby: ["websites-nantwich", "websites-whitchurch", "websites-shropshire"],
+    guide: "small-business-website-cost-uk",
   },
   {
     slug: "websites-whitchurch",
@@ -203,8 +228,8 @@ export const areas: Area[] = [
       "Wrenbury",
     ],
     title: "Website Design in Whitchurch, Shropshire",
-    description:
-      "Website design in Whitchurch, Shropshire, by someone based in the town. Custom-built, hosted and maintained — a one-off build fee from \u00a3495 and hosting from \u00a325 a month.",
+    metaTitle: `Web Design Whitchurch, Shropshire | Websites from ${fromBuild}`,
+    description: `Website design in Whitchurch, Shropshire, by someone based in the town. Custom-built and looked after, from ${fromBuild} plus ${fromMonthly} a month hosting.`,
     eyebrow: "Whitchurch",
     heading: "Website design in Whitchurch, by someone who lives here.",
     lead: "The town is small enough that I can come and sit in your shop to talk about it. No agency account manager, no travel charge, and no explaining where Whitchurch is.",
@@ -233,6 +258,8 @@ export const areas: Area[] = [
     ],
     close:
       "Same fees as anywhere else \u2014 a one-off build fee from \u00a3495, hosting from \u00a325 a month, and edits quoted before any work starts. Being in the town does not cost you extra; it just means I can meet you in person.",
+    nearby: ["websites-market-drayton", "websites-wem", "websites-nantwich", "websites-shropshire"],
+    guide: "google-business-profile-checklist",
   },
   {
     slug: "websites-market-drayton",
@@ -241,8 +268,8 @@ export const areas: Area[] = [
     video: "/video/shrewsbury.mp4",
     towns: ["Market Drayton", "Hodnet", "Cheswardine", "Woore", "Child's Ercall", "Loggerheads"],
     title: "Website Design in Market Drayton",
-    description:
-      "Affordable custom websites for small businesses in Market Drayton and the villages around it. Built, hosted and looked after by one person based just up the road in Whitchurch.",
+    metaTitle: `Web Design Market Drayton | Local Websites from ${fromBuild}`,
+    description: `Websites for Market Drayton businesses from ${fromBuild}, built and looked after by one person just up the road in Whitchurch. No agency prices, no contract.`,
     eyebrow: "Market Drayton",
     heading: "Websites for Market Drayton businesses, from just up the road.",
     lead: "A proper website for a market-town business, built and looked after by someone local enough to come and see you, at a price that makes sense for a small business.",
@@ -271,6 +298,8 @@ export const areas: Area[] = [
     ],
     close:
       "The same fees as everywhere: a one-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. And since Market Drayton is close to Whitchurch, I can come and see you in person.",
+    nearby: ["websites-whitchurch", "websites-nantwich", "websites-wem", "websites-shropshire"],
+    guide: "google-business-profile-checklist",
   },
   {
     slug: "websites-wem",
@@ -280,7 +309,7 @@ export const areas: Area[] = [
     towns: ["Wem", "Prees", "Clive", "Loppington", "Lee Brockhurst", "Whixall"],
     title: "Website Design in Wem",
     description:
-      "Affordable custom websites for small businesses in Wem and the villages of north Shropshire. Built, hosted and looked after by one person a few miles away in Whitchurch.",
+      "Affordable custom websites for small businesses in Wem and north Shropshire. Built, hosted and looked after by one person a few miles away in Whitchurch.",
     eyebrow: "Wem",
     heading: "Websites for Wem businesses, by someone a few miles away.",
     lead: "Wem is close enough to Whitchurch that I can sit down with you and talk it through. A proper site, a fair price, and the same person looking after it afterwards.",
@@ -309,6 +338,8 @@ export const areas: Area[] = [
     ],
     close:
       "One-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. No travel charge for coming out to Wem.",
+    nearby: ["websites-whitchurch", "websites-oswestry", "websites-market-drayton", "websites-shropshire"],
+    guide: "google-business-profile-checklist",
   },
   {
     slug: "websites-nantwich",
@@ -318,7 +349,7 @@ export const areas: Area[] = [
     towns: ["Nantwich", "Crewe", "Audlem", "Wybunbury", "Wrenbury", "Acton"],
     title: "Website Design in Nantwich",
     description:
-      "Affordable custom websites for small businesses in Nantwich and south Cheshire. Built, hosted and looked after by one person, without Cheshire agency prices.",
+      "Affordable custom websites for small businesses in Nantwich and south Cheshire. Built and looked after by one person, without Cheshire agency prices.",
     eyebrow: "Nantwich",
     heading: "Websites for Nantwich businesses that hold their own.",
     lead: "Nantwich has a busy, high-standard independent scene. A site that looks the part, built by someone just over the border, at a price a small business can justify.",
@@ -347,6 +378,8 @@ export const areas: Area[] = [
     ],
     close:
       "The same fees as everywhere: a one-off build fee, a small monthly cost for hosting, and edits quoted before any work starts. Nantwich is a short drive from Whitchurch, so meeting in person is easy.",
+    nearby: ["websites-whitchurch", "websites-market-drayton", "websites-cheshire"],
+    guide: "small-business-website-cost-uk",
   },
   {
     slug: "websites-oswestry",
@@ -385,6 +418,8 @@ export const areas: Area[] = [
     ],
     close:
       "One-off build fee, a small monthly cost for hosting, and edits quoted before any work starts, wherever you are on the border.",
+    nearby: ["websites-wem", "websites-whitchurch", "websites-shropshire"],
+    guide: "do-i-need-a-website-if-i-have-facebook",
   },
 ];
 

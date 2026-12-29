@@ -21,7 +21,19 @@ const nextConfig: NextConfig = {
      site's own design; old links (including the privacy policy's) are sent
      on permanently. */
   async redirects() {
-    return [{ source: "/terms.html", destination: "/terms", permanent: true }];
+    return [
+      { source: "/terms.html", destination: "/terms", permanent: true },
+      /* www.sandpapersites.co.uk used to serve the whole site as a second
+         copy, and Google had indexed pages at both addresses, splitting
+         them between two URLs. Every www request now goes to the same page
+         on the main address, with a 301 so search engines move it over. */
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.sandpapersites.co.uk" }],
+        destination: "https://sandpapersites.co.uk/:path*",
+        statusCode: 301,
+      },
+    ];
   },
 
   async headers() {

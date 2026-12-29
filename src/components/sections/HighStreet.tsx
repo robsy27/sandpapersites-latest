@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/Reveal";
 import { Frame, Eyebrow } from "@/components/premium/Frame";
 import { SplitLines } from "@/components/premium/SplitLines";
+import { TextLink } from "@/components/ui/TextLink";
 
 /**
  * Who the sites are for, beside a real Whitchurch shopfront.
@@ -50,9 +51,20 @@ export function HighStreet() {
             </Reveal>
             <Reveal delay={140}>
               <p className="mt-8 max-w-measure text-base leading-relaxed text-mist-300 sm:text-lg">
-                Cafés, trades, salons, garages, instructors — the ones people find
-                by searching a trade and a town. That search is the whole job, and
+                <TextLink href="/websites-for/cafes">Cafés</TextLink>,{" "}
+                <TextLink href="/websites-for/trades">trades</TextLink>,{" "}
+                <TextLink href="/websites-for/salons">salons</TextLink>, garages, instructors — the ones
+                people find by searching a trade and a town. That search is the whole job, and
                 it is what every site I build is pointed at.
+              </p>
+            </Reveal>
+            <Reveal delay={200}>
+              <p className="mt-5 max-w-measure text-base leading-relaxed text-mist-300">
+                I’m Tom, and I <TextLink href="/about">build every site myself</TextLink>, from
+                Whitchurch. If you’re still deciding, read{" "}
+                <TextLink href="/guides/small-business-website-cost-uk">what a website should cost</TextLink>,
+                see <TextLink href="/compare">how I compare with Wix and agencies</TextLink>, or{" "}
+                <TextLink href="/getting-started">what I need from you to start</TextLink>.
               </p>
             </Reveal>
           </div>
