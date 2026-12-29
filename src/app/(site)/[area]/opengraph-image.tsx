@@ -1,4 +1,4 @@
-import { getArea } from "@/content/areas";
+import { areas, getArea } from "@/content/areas";
 import { site } from "@/content/site";
 import { brandCard, ogSize } from "@/lib/og-card";
 
@@ -7,6 +7,11 @@ import { brandCard, ogSize } from "@/lib/og-card";
 export const alt = `${site.name}: website design for small local businesses`;
 export const size = ogSize;
 export const contentType = "image/png";
+
+/* Drawn once per page when the site is built, not on each request. */
+export function generateStaticParams() {
+  return areas.map((area) => ({ area: area.slug }));
+}
 
 export default async function AreaOgImage({
   params,

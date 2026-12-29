@@ -32,11 +32,19 @@ export async function brandCard({
   /** Top-right label. */
   corner?: string;
 }) {
+  /* The brand faces. If the font files cannot be read (a server that
+     runs from another folder), the card is still drawn, in the default
+     face, rather than failing and leaving the link with no picture. */
   const dir = join(process.cwd(), "src/app/og-fonts");
-  const [grotesk, inter] = await Promise.all([
+  const fonts = await Promise.all([
     readFile(join(dir, "spacegrotesk-700.ttf")),
     readFile(join(dir, "inter-400.ttf")),
-  ]);
+  ])
+    .then(([grotesk, inter]) => [
+      { name: "Space Grotesk", data: grotesk, weight: 700 as const, style: "normal" as const },
+      { name: "Inter", data: inter, weight: 400 as const, style: "normal" as const },
+    ])
+    .catch(() => undefined);
 
   const starter = plans[0];
   const bone = "#ece6da";
@@ -115,12 +123,6 @@ export async function brandCard({
         </div>
       </div>
     ),
-    {
-      ...ogSize,
-      fonts: [
-        { name: "Space Grotesk", data: grotesk, weight: 700, style: "normal" },
-        { name: "Inter", data: inter, weight: 400, style: "normal" },
-      ],
-    },
+    { ...ogSize, ...(fonts ? { fonts } : {}) },
   );
 }

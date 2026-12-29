@@ -1,4 +1,4 @@
-import { getGuide } from "@/content/guides";
+import { getGuide, guides } from "@/content/guides";
 import { site } from "@/content/site";
 import { brandCard, ogSize } from "@/lib/og-card";
 
@@ -7,6 +7,11 @@ import { brandCard, ogSize } from "@/lib/og-card";
 export const alt = `A guide for small business owners from ${site.name}`;
 export const size = ogSize;
 export const contentType = "image/png";
+
+/* Drawn once per guide when the site is built, not on each request. */
+export function generateStaticParams() {
+  return guides.map((guide) => ({ slug: guide.slug }));
+}
 
 export default async function GuideOgImage({
   params,
