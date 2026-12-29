@@ -56,3 +56,9 @@ Done in code, checked on a local production build:
 Audit script on the local build: one remaining FAIL, the homepage, which is linked from the logo and menu on every page rather than from body text. Left as is.
 
 Still open: items 2 and 3 above (Tom).
+
+## 29 December 2026: indexing requested (Search Console)
+
+Requested indexing for 7 of the 11 discovered pages: /contact, /websites-for/cafes, /websites-for/salons, /websites-for/trades, /websites-nantwich, /websites-oswestry, /websites-wem. Each showed "URL is not on Google" before the request and "Indexing requested" after. /contact was requested twice by accident (harmless; uses one more of the daily allowance).
+
+Still to request, on another day: /compare, /getting-started, /terms, /website-check.
