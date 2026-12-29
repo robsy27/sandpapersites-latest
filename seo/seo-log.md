@@ -43,7 +43,7 @@ Full report: `seo/audit-2026-12-29.md`. Script output: `seo/script-audit-2026-12
 
 Late January 2027 (30 days): Search Console figures, indexing count, and whether the redirect and new titles took. Every third month (next: March 2027), also run the AI-assistant questions in the audit.
 
-## 29 December 2026: code fixes (made locally, waiting for Tom's OK to go live)
+## 29 December 2026: code fixes (live 29 Dec 2026, commits 8b3c774 and f8b31a0; www redirect and all share pictures checked on the live site)
 
 Done in code, checked on a local production build:
 - www.sandpapersites.co.uk now 301-redirects every page to the main address (`next.config.ts`). Re-check on the live site once deployed: `curl -I https://www.sandpapersites.co.uk/contact`.
