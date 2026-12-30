@@ -64,3 +64,5 @@ Requested indexing for 7 of the 11 discovered pages: /contact, /websites-for/caf
 Later the same day, also requested: /compare, /getting-started, /website-check (all three accepted). /terms hit Google's daily limit ("Quota exceeded") after 11 accepted requests.
 
 Still to request, from 30 December 2026: /terms.
+
+30 December 2026: tried /terms again (one request). Google refused it with "Quota exceeded" and said to try again tomorrow. /terms is still not indexed and still to request, from 31 December 2026.
