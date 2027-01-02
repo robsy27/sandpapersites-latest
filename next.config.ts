@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  /* Not telling visitors (or scanners) what the site is built with. */
+  poweredByHeader: false,
+
   images: {
     /**
      * Photographs are resized ahead of time by scripts/optimise-images.mjs
